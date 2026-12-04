@@ -1,0 +1,1466 @@
+{
+  "__TCA:ExportVersion": "3.11.36.0",
+  "__TCA:ExportedAt": "2026-06-23T22:52:49.592457Z",
+  "name": "Valheim",
+  "shortName": "Valheim",
+  "description": "",
+  "operatingSystem": "Linux",
+  "iconImage": "https://shared.fastly.steamstatic.com/community_assets/images/apps/892970/2f64c9a826e2c6cf3253fea4834c2e612db09143.jpg",
+  "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/ss_a600a7d4ca954543e22f571a9629521a13f82143.1920x1080.jpg?t=1765967243",
+  "minSlots": 2,
+  "maxSlots": 128,
+  "defaultSlots": 10,
+  "startedUntilResponding": false,
+  "startingTimeout": "00:00:00",
+  "categoryId": 1,
+  "editableExtensions": [
+    ".txt",
+    ".cfg",
+    ".json",
+    ".xml"
+  ],
+  "logExtensions": [
+    "Steam/logs/*.txt"
+  ],
+  "queryRconProtocolConfig": {
+    "queryProtocol": "custom_script",
+    "rconProtocol": "",
+    "privateRule": "password",
+    "privateRuleValue": "1",
+    "hiddenRules": [],
+    "eosClientId": "",
+    "eosClientSecret": "",
+    "eosDeploymentId": "",
+    "eosGrantType": ""
+  },
+  "consoleConfig": {
+    "enabled": true,
+    "outputSource": "Terminal",
+    "logFile": "",
+    "inputSource": "None",
+    "printRconResponse": false,
+    "outputFilters": "C:\\buildslave\\unity\\build\\Runtime/Export/Debug/Debug.bindings.h",
+    "stopCommand": "^C",
+    "waitAfterStopCommand": 10000,
+    "screenCaptureTitleBar": false,
+    "screenCaptureQuality": 25,
+    "screenCaptureFPS": 10,
+    "screenCaptureAllowMouse": false,
+    "screenCaptureAllowKeys": false,
+    "screenCaptureMouseHardware": true
+  },
+  "ipPortAllocationConfig": {
+    "usePrimaryIpOnly": true,
+    "useDefaultPortsOnly": false,
+    "supportsIpv6": false,
+    "uniquePort": "ServerIp",
+    "customPorts": [
+      {
+        "id": "GamePort",
+        "port": 2456,
+        "expression": ""
+      },
+      {
+        "id": "QueryPort",
+        "port": 2457,
+        "expression": "GamePort+1"
+      }
+    ],
+    "portIncrement": 10
+  },
+  "fileAndDirectoryConfig": {
+    "relativeExecutable": "valheim_server.x86_64",
+    "relativeWorkingDirectory": "",
+    "autoSetupFolderName": "valheim",
+    "failOnMissingExecutable": true,
+    "externalDownloadEnable": false,
+    "externalDownloadUrl": ""
+  },
+  "steamConfig": {
+    "steamUpdate": true,
+    "appId": 896660,
+    "runAsServiceUser": false,
+    "branch": "",
+    "storeId": 892970,
+    "extraParameters": "",
+    "steamUsername": "anonymous",
+    "steamPassword": "",
+    "steamDownloadRetries": 5,
+    "updateAfterCreateOrReinstall": true,
+    "verifyAll": true,
+    "steamTool": "DepotDownloader"
+  },
+  "gameCommandlineConfig": {
+    "privateCommandline": "",
+    "privateCustomCommandline": ""
+  },
+  "commandlineConfig": {
+    "enableSelection": true,
+    "defaultCommandline": "-nographics -batchmode -port ${GamePort} -name \"${Hostname}\" -world \"${world}\" -password \"${PrivatePassword}\" -public 1 -savedir ${RootDirectory} ${crossplay}",
+    "defaultCustomCommandline": "-nographics -batchmode -port ${GamePort} -name \"${Hostname}\" -world \"${world}\" -password \"${PrivatePassword}\" -public 1 -savedir ${RootDirectory} ${crossplay}",
+    "predefinedCommandlines": [
+      {
+        "id": 1,
+        "name": "Default",
+        "commandLine": "-nographics -batchmode -port ${GamePort} -name \"${Hostname}\" -world \"${world}\" -password \"${PrivatePassword}\" -public 1 -savedir ${RootDirectory} ${crossplay}"
+      }
+    ]
+  },
+  "runAsConfig": {
+    "runAs": "OperatingSystemUserPerService",
+    "specificUsername": "",
+    "specificPassword": "",
+    "interactWithDesktop": true,
+    "elevated": false
+  },
+  "gameVariables": [
+    {
+      "name": "admin",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${admin}",
+      "createdDate": "2026-06-18T00:00:13.752907",
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "name": "banned",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${banned}",
+      "createdDate": "2026-06-18T00:00:13.753046",
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "name": "branch",
+      "defaultValue": "public",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": true,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${branch}",
+      "editor": {
+        "items": [
+          {
+            "text": "Public",
+            "value": "public"
+          },
+          {
+            "text": "Public Testing",
+            "value": "public-testing"
+          }
+        ],
+        "id": "branch",
+        "defaultValue": "public",
+        "label": "Branch",
+        "description": "Select a branch for your server.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "",
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-06-18T00:00:13.753402",
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "name": "crossplay",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": true,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": true,
+      "template": "${crossplay}",
+      "editor": {
+        "valueType": "bool",
+        "checkedValue": "-crossplay",
+        "uncheckedValue": "",
+        "id": "crossplay",
+        "defaultValue": "",
+        "label": "Crossplay",
+        "description": "Enable Crossplay on the server.",
+        "required": false,
+        "requiredMessage": "",
+        "controlType": "DynamicCheckBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-06-18T00:00:13.753518",
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "name": "permitted",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${permitted}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "",
+        "inputType": 0,
+        "id": "permitted",
+        "defaultValue": "",
+        "label": "",
+        "description": "",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "",
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-06-18T00:00:13.753595",
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "name": "world",
+      "defaultValue": "Dedicated",
+      "required": true,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": true,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${world}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^([a-zA-Z0-9])+",
+        "inputType": 0,
+        "id": "world",
+        "defaultValue": "Dedicated",
+        "label": "World name",
+        "description": "",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-06-18T00:00:13.753921",
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "name": "PrivatePassword",
+      "defaultValue": null,
+      "required": false,
+      "requiredMessage": "A server password of at least 5 characters is required — Valheim refuses to create a public (-public 1) world without one.",
+      "scriptParameter": false,
+      "commandlineParameter": true,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${PrivatePassword}",
+      "editor": {
+        "maxLength": 32,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "\\A(?=[\\s\\S]{5})[^\\r\\n\"\\\\`$]{1,32}\\z",
+        "inputType": 1,
+        "id": "PrivatePassword",
+        "defaultValue": null,
+        "label": "Private Password",
+        "description": "At least 5 characters. Up to 32 characters. Not allowed: double quotes, backslashes, ` or $, line breaks.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "A server password of at least 5 characters is required — Valheim refuses to create a public (-public 1) world without one.",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-06-21T16:13:26.651",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "name": "Hostname",
+      "defaultValue": null,
+      "required": false,
+      "requiredMessage": "Value is required",
+      "scriptParameter": false,
+      "commandlineParameter": true,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${Hostname}",
+      "editor": {
+        "maxLength": 64,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "\\A[^\\r\\n\"\\\\`$]{1,64}\\z",
+        "inputType": 0,
+        "id": "Hostname",
+        "defaultValue": null,
+        "label": "Hostname",
+        "description": "Up to 64 characters. Not allowed: double quotes, backslashes, ` or $, line breaks.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-11-12T20:23:43.226506",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    }
+  ],
+  "configFiles": [
+    {
+      "id": 229,
+      "relativePath": "adminlist.txt",
+      "description": "Configure admins",
+      "template": "// List admin players ID  ONE per line\n${admin}",
+      "order": 0,
+      "enableEditor": true,
+      "editor": [
+        {
+          "id": "Header_1",
+          "label": "Admin Configuration",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "controlType": "DynamicHeader",
+          "sm": 12,
+          "xs": 12,
+          "requiresAnyVisible": []
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "relativePath": "bannedlist.txt",
+      "description": "Banned players",
+      "template": "// List banned players ID  ONE per line\n${banned}",
+      "order": 0,
+      "enableEditor": true,
+      "editor": [
+        {
+          "id": "Header_1",
+          "label": "Banned Players",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "controlType": "DynamicHeader",
+          "sm": 12,
+          "xs": 12,
+          "requiresAnyVisible": []
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "relativePath": "permittedlist.txt",
+      "description": "Permitted players",
+      "template": "// List permitted players ID ONE per line\n${permitted}",
+      "order": 0,
+      "enableEditor": true,
+      "editor": [
+        {
+          "maxLength": 0,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "",
+          "inputType": 0,
+          "id": "permitted",
+          "defaultValue": "",
+          "label": "",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "",
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "relativePath": "BepInEx\\config\\valheim_plus.cfg",
+      "description": "Main configuration file",
+      "template": "",
+      "order": 0,
+      "enableEditor": false,
+      "editor": []
+    }
+  ],
+  "fileSystemPermissions": [
+    {
+      "roleId": 2,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "skipListingSecurityCheck": false,
+        "additionalPermissions": []
+      }
+    },
+    {
+      "roleId": 3,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "skipListingSecurityCheck": false,
+        "additionalPermissions": []
+      }
+    }
+  ],
+  "gamesScripts": [
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows",
+          "Linux"
+        ],
+        "scriptEvents": [
+          "BeforeServiceCreated",
+          "AfterServiceReinstalled"
+        ],
+        "name": "Set private password",
+        "description": "Set private password",
+        "code": "using System;\nusing System.Linq;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// V2: if the PrivatePassword variable is empty, generate a 10-char password from\n// uppercase letters + digits and ThisService.Save(). V3 has no GameService.Save();\n// mutate ThisService.Variables then persist with ServiceManager.UpdateAsync (the\n// ServiceManager global shares the same DbContext scope that loaded ThisService).\nstring current = ThisService.Variables.Parse<string>(\"PrivatePassword\");\nif (string.IsNullOrEmpty(current))\n{\n    const string alphabet = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\";\n    var random = new Random();\n    string password = new string(Enumerable.Range(0, 10)\n        .Select(_ => alphabet[random.Next(alphabet.Length)])\n        .ToArray());\n\n    ThisService.Variables[\"PrivatePassword\"] = password;\n    await ServiceManager.UpdateAsync(ThisService, true, ThisCancellationToken);\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "identifier": "e19041b9-c994-4411-a0e5-90e34925fa98"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "Batch",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "AfterServiceCreated",
+          "AfterServiceReinstalled"
+        ],
+        "name": "Correct steamclient.so",
+        "description": "Correct steamclient.so",
+        "code": "rm -f steamclient.so\ncp linux64/steamclient.so .",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": true,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "identifier": "98d044f2-68c8-42b6-88b5-ebf35ab95df7"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows",
+          "Linux"
+        ],
+        "scriptEvents": [
+          "CustomServiceIcon"
+        ],
+        "name": "Switch update branch",
+        "description": "Switch branch to either Staging or Public. Will not take effect before the server has been updated.",
+        "code": "using System;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// CustomServiceIcon. The user picks a branch (Public/Staging) from the icon's input form;\n// V3 already persists that input into ThisService.Variables[\"branch\"] before this script runs\n// (ServiceController.VerifyInputVariables, saveVariableValues:true on the web hub path).\n// We persist again explicitly so the behaviour matches V2's ThisService.Save() even if the\n// variable isn't flagged to auto-save, then tell the user to run the Steam update.\nstring branch = ThisService.Variables.Parse<string>(\"branch\");\n\nawait ServiceManager.UpdateAsync(ThisService, true, ThisCancellationToken);\n\nScriptConsole.WriteLine($\"Branch switched to {branch}. Please run the Steam Update to update the server.\");\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [
+          {
+            "roleId": 2
+          },
+          {
+            "roleId": 3
+          }
+        ],
+        "editor": [],
+        "identifier": "45377a3f-9cfd-4f0e-83ee-cd3de0066a04"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows",
+          "Linux"
+        ],
+        "scriptEvents": [
+          "CustomServiceIcon"
+        ],
+        "name": "Wipe server",
+        "description": "Wipe map and player data",
+        "code": "using System;\nusing System.IO;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// CustomServiceIcon, stop-service = true (the framework stops the service before this runs).\n// Deletes the Valheim world save folder. Faithful port of the V2 wipe: existence check,\n// recursive delete, wrap failures in a clear exception so the icon action reports an error.\nstring worldFolder = Path.Combine(ThisService.RootDirectory, \"worlds\");\n\nif (Directory.Exists(worldFolder))\n{\n    try\n    {\n        Directory.Delete(worldFolder, true);\n        ScriptConsole.WriteLine(\"Server has been wiped\");\n    }\n    catch (IOException e)\n    {\n        throw new Exception($\"Could not wipe data. Error was: {e.Message}\", e);\n    }\n}\nelse\n{\n    ScriptConsole.WriteLine(\"No files to delete\");\n}\n",
+        "runImpersonated": false,
+        "stopService": true,
+        "ignoreErrors": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [
+          {
+            "roleId": 2
+          },
+          {
+            "roleId": 3
+          }
+        ],
+        "editor": [],
+        "identifier": "d23fa3d5-0289-4c38-b7a9-509fcdb6b536"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows",
+          "Linux"
+        ],
+        "scriptEvents": [
+          "AfterSteamUpdate"
+        ],
+        "name": "Update Valheim Plus after update",
+        "description": "Update Valheim Plus after update",
+        "code": "//refAssemblies: TCAdmin.Web.Shared.dll\nusing System;\nusing System.IO;\nusing System.Net.Http;\nusing System.Threading.Tasks;\nusing TCAdmin.SDK.Misc.Compression;\nusing TCAdmin.Web.Shared.Models.Enums;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// DownloadGameFiles event — runs after the game files are updated. If ValheimPlus is\n// installed, re-download the matching release archive and extract it over the service root.\n//\n// V2 chose the archive by HOST OS (Environment.OSVersion.Platform). That is the exact\n// latent bug the V3 playbook warns about: a Windows Valheim server can run on a Linux host\n// (Wine) and vice versa (WSL), so the archive must follow the GAME's OS, not the host's.\nScriptConsole.WriteLine(\"Checking if Valheim Plus is installed...\");\n\nstring modZipFile = ThisGame.OperatingSystem == EOperatingSystem.Windows\n    ? \"WindowsServer.zip\"\n    : \"UnixServer.tar.gz\";\n\nstring pluginDll = Path.Combine(ThisService.RootDirectory, \"BepInEx\", \"plugins\", \"ValheimPlus.dll\");\nif (!File.Exists(pluginDll))\n{\n    ScriptConsole.WriteLine(\"Valheim Plus not installed.\");\n    return;\n}\n\nstring archivePath = Path.Combine(ThisService.RootDirectory, modZipFile);\nif (File.Exists(archivePath))\n    File.Delete(archivePath);\n\nScriptConsole.WriteLine(\"Found Valheim Plus installation... Updating mod.\");\nstring url = \"https://github.com/valheimPlus/ValheimPlus/releases/latest/download/\" + modZipFile;\nScriptConsole.WriteLine($\"Downloading File {archivePath} from {url}...\\n\\n\");\n\nusing (var httpClient = new HttpClient())\n{\n    httpClient.Timeout = TimeSpan.FromMinutes(10);\n    using var response = await httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ThisCancellationToken);\n    response.EnsureSuccessStatusCode();\n    using var httpStream = await response.Content.ReadAsStreamAsync(ThisCancellationToken);\n    using var fileStream = new FileStream(archivePath, FileMode.Create, FileAccess.Write, FileShare.None);\n    await httpStream.CopyToAsync(fileStream, ThisCancellationToken);\n}\n\nif (File.Exists(archivePath))\n{\n    // V2 used TCAdmin.SDK.Misc.CompressionTools().Decompress(zip, root). V3's CompressionTools\n    // takes the IOperatingSystem (the OperatingSystem global) and the overload that builds its\n    // own VirtualDirectoryRoot handles the extraction target.\n    var compressionTools = new CompressionTools(OperatingSystem)\n    {\n        SetFileOwnerAutomatically = true,\n        ThrowException = true\n    };\n    compressionTools.Decompress(archivePath, ThisService.RootDirectory, ThisCancellationToken);\n    File.Delete(archivePath);\n    ScriptConsole.WriteLine(\"Valheim Plus updated.\");\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "identifier": "f8ccabe7-9f04-4f40-b977-82eb32136008"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "IronPython3",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "AfterModInstall"
+        ],
+        "name": "Change exe",
+        "description": "Change exe",
+        "code": "import clr\nclr.AddReference(\"TCAdmin.SDK\")\nfrom TCAdmin.SDK.Database.Entities import GameService\n\nctx = ServiceManager.TCAdminDbContext\nsvc = ctx.Find[GameService](ThisService.ServiceId)\nsvc.Executable = \"start_server_bepinex.sh\"\nctx.SaveChanges()",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "identifier": "77ef22a2-bea0-4859-a6ab-b40edd0c085c"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "IronPython3",
+        "operatingSystem": [
+          "Windows",
+          "Linux"
+        ],
+        "scriptEvents": [
+          "BeforeModUninstall"
+        ],
+        "name": "Delete ValheimPlus.dll",
+        "description": "Delete ValheimPlus.dll",
+        "code": "from System.IO import File, Path\n\nif File.Exists(Path.Combine(ThisService.RootDirectory, 'BepInEx', 'plugins', 'ValheimPlus.dll')):\n  File.Delete(Path.Combine(ThisService.RootDirectory, 'BepInEx', 'plugins', 'ValheimPlus.dll'))",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "identifier": "cd41af3f-510a-49ff-9d50-2f0b40ecf867"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "IronPython3",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "AfterModUninstall"
+        ],
+        "name": "Change exe",
+        "description": "Change exe",
+        "code": "import clr\nclr.AddReference(\"TCAdmin.SDK\")\nfrom TCAdmin.SDK.Database.Entities import GameService\n\nctx = ServiceManager.TCAdminDbContext\nsvc = ctx.Find[GameService](ThisService.ServiceId)\nsvc.Executable = \"valheim_server.x86_64\"\nctx.SaveChanges()",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "identifier": "6684469c-1528-4f14-8c8e-5198dbab9af8"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows",
+          "Linux"
+        ],
+        "scriptEvents": [
+          "CustomQueryProtocol"
+        ],
+        "name": "Query (Steam or crossplay)",
+        "description": "Query protocol: Steam A2S while crossplay is off, the PlayFab lobby when the command line has -crossplay.",
+        "code": "//refAssemblies: TCAdmin.SDK.dll, TCAdmin.GameHosting.SDK.dll, TCAdmin.Scripting.dll, TCAdmin.Monitor.dll, System.Net.Http.dll, System.Net.Sockets.dll, System.Net.Primitives.dll, System.Text.Json.dll, System.Text.RegularExpressions.dll, System.Security.Cryptography.dll, System.Collections.dll\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Net;\nusing System.Net.Http;\nusing System.Net.Sockets;\nusing System.Security.Cryptography;\nusing System.Text;\nusing System.Text.Json;\nusing System.Text.RegularExpressions;\nusing System.Threading;\nusing TCAdmin.SDK.Hubs.Models.GameQuery;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// Valheim answers the Steam (A2S) query only while crossplay is off. With -crossplay the\n// server registers a PlayFab lobby instead, the same list the in-game browser and join codes\n// use, so the query follows the service\u0027s current command line.\n//\n// To report \u0022offline\u0022 this script throws; the monitor shows the exception message.\n\nconst string PlayFabTitleId = \u00226E223\u0022;      // Valheim\u0027s PlayFab title\nconst string TokenCacheKey = \u0022tca.valheim.playfab.token\u0022;\nconst string HttpCacheKey = \u0022tca.valheim.playfab.http\u0022;\nconst int FreshSeconds = 15;                // reuse a good PlayFab answer this long\nconst int StaleSeconds = 180;               // ...and this long when PlayFab itself fails\n\nvar address = Globals.GetValue\u003Cstring\u003E(\u0022Address\u0022);\nvar queryPort = Globals.GetValue\u003Cint\u003E(\u0022Port\u0022);\nvar commandLine = ThisService.Commandline ?? \u0022\u0022;\n\nstring CommandLineValue(string name)\n{\n    var m = Regex.Match(commandLine, @\u0022(?:^|\\s)-\u0022 \u002B name \u002B @\u0022\\s\u002B(?:\u0022\u0022([^\u0022\u0022]*)\u0022\u0022|(\\S\u002B))\u0022, RegexOptions.IgnoreCase);\n    return m.Success ? (m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value) : \u0022\u0022;\n}\n\nstring ReadCString(byte[] data, ref int pos)\n{\n    var start = pos;\n    while (pos \u003C data.Length \u0026\u0026 data[pos] != 0) pos\u002B\u002B;\n    var text = Encoding.UTF8.GetString(data, start, pos - start);\n    pos\u002B\u002B;\n    return text;\n}\n\nvar crossplay = Regex.IsMatch(commandLine, @\u0022(?:^|\\s)-crossplay(?:\\s|$)\u0022, RegexOptions.IgnoreCase);\nvar hasPassword = CommandLineValue(\u0022password\u0022).Length \u003E 0;\nvar response = new GameQueryResponse { QueriedAtUtc = DateTime.UtcNow, Hostname = address \u002B \u0022:\u0022 \u002B queryPort };\n\nif (!crossplay)\n{\n    // ---- Steam A2S_INFO --------------------------------------------------------------\n    using (var udp = new UdpClient())\n    using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(4)))\n    {\n        var request = new List\u003Cbyte\u003E { 0xFF, 0xFF, 0xFF, 0xFF, 0x54 };\n        request.AddRange(Encoding.ASCII.GetBytes(\u0022Source Engine Query\u0022));\n        request.Add(0);\n        var endpoint = new IPEndPoint(IPAddress.Parse(address), queryPort);\n\n        await udp.SendAsync(request.ToArray(), endpoint, cts.Token);\n        var reply = (await udp.ReceiveAsync(cts.Token)).Buffer;\n        if (reply.Length \u003E= 9 \u0026\u0026 reply[4] == 0x41)\n        {\n            // The server answered with a challenge: repeat the request with it appended.\n            request.AddRange(reply.Skip(5).Take(4));\n            await udp.SendAsync(request.ToArray(), endpoint, cts.Token);\n            reply = (await udp.ReceiveAsync(cts.Token)).Buffer;\n        }\n        if (reply.Length \u003C 6 || reply[4] != 0x49)\n            throw new Exception(\u0022Unexpected A2S reply from \u0022 \u002B address \u002B \u0022:\u0022 \u002B queryPort);\n\n        var pos = 6;                                   // header (4) \u002B type (1) \u002B protocol (1)\n        response.Name = ReadCString(reply, ref pos);\n        response.Map = ReadCString(reply, ref pos);\n        var folder = ReadCString(reply, ref pos);\n        var game = ReadCString(reply, ref pos);\n        pos \u002B= 2;                                      // app id\n        response.NumPlayers = reply[pos\u002B\u002B];\n        response.MaxPlayers = reply[pos\u002B\u002B];\n        pos\u002B\u002B;                                         // bots\n        var serverType = (char)reply[pos\u002B\u002B];\n        var environment = (char)reply[pos\u002B\u002B];\n        var visibility = reply[pos\u002B\u002B];\n        var secure = reply[pos\u002B\u002B];\n        var version = pos \u003C reply.Length ? ReadCString(reply, ref pos) : \u0022\u0022;\n\n        response.GameType = folder;\n        response.Rules[\u0022gamedir\u0022] = folder;\n        response.Rules[\u0022gamename\u0022] = game;\n        response.Rules[\u0022dedicated\u0022] = serverType == \u0027d\u0027 ? \u00221\u0022 : \u00220\u0022;\n        response.Rules[\u0022sv_os\u0022] = environment.ToString();\n        response.Rules[\u0022password\u0022] = visibility == 1 ? \u00221\u0022 : \u00220\u0022;\n        response.Rules[\u0022secure\u0022] = secure == 1 ? \u00221\u0022 : \u00220\u0022;\n        response.Rules[\u0022version\u0022] = version;\n        response.Rules[\u0022crossplay\u0022] = \u00220\u0022;\n        response.Rules[\u0022query_source\u0022] = \u0022a2s\u0022;\n    }\n}\nelse\n{\n    // ---- PlayFab lobby ---------------------------------------------------------------\n    var gamePort = ThisService.GamePort;\n    // A stopped or crashed server leaves its lobby listed for a while, so only a lobby created\n    // by the current server process counts. Both times come from this host\u0027s clock.\n    long minCreatedTicks = 0;\n    try\n    {\n        if (ThisService.ProcessId.HasValue)\n        {\n            using (var process = System.Diagnostics.Process.GetProcessById(ThisService.ProcessId.Value))\n                minCreatedTicks = process.StartTime.ToUniversalTime().AddSeconds(-5).Ticks;\n        }\n    }\n    catch (Exception)\n    {\n        // The process is not visible from here: fall back to the newest lobby.\n    }\n    var resultCacheKey = \u0022tca.valheim.playfab.result.\u0022 \u002B ThisService.ServiceId;\n    var cacheStamp = commandLine \u002B \u0022|\u0022 \u002B minCreatedTicks;\n    var cached = AppDomain.CurrentDomain.GetData(resultCacheKey) as Tuple\u003CDateTime, string, string\u003E;\n    var cacheAge = cached == null ? double.MaxValue : (DateTime.UtcNow - cached.Item1).TotalSeconds;\n    // The cache is only valid for the command line and server start it was built from.\n    if (cached != null \u0026\u0026 cached.Item2 != cacheStamp) cacheAge = double.MaxValue;\n\n    string lobbyJson = null;\n    if (cacheAge \u003C= FreshSeconds)\n    {\n        lobbyJson = cached.Item3;\n    }\n    else\n    {\n        try\n        {\n            var http = AppDomain.CurrentDomain.GetData(HttpCacheKey) as HttpClient;\n            if (http == null)\n            {\n                http = new HttpClient { BaseAddress = new Uri(\u0022https://\u0022 \u002B PlayFabTitleId \u002B \u0022.playfabapi.com\u0022), Timeout = TimeSpan.FromSeconds(8) };\n                AppDomain.CurrentDomain.SetData(HttpCacheKey, http);\n            }\n\n            using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(8)))\n            {\n                // One anonymous PlayFab identity per monitor host, the same login a dedicated\n                // server uses. The entity token lasts about a day and is kept in memory.\n                var token = AppDomain.CurrentDomain.GetData(TokenCacheKey) as Tuple\u003CDateTime, string\u003E;\n                for (var attempt = 0; attempt \u003C 2 \u0026\u0026 lobbyJson == null; attempt\u002B\u002B)\n                {\n                    if (token == null || token.Item1 \u003C= DateTime.UtcNow)\n                    {\n                        var customId = \u0022tcadmin-query-\u0022 \u002B Convert.ToHexString(\n                            SHA256.HashData(Encoding.UTF8.GetBytes(\u0022valheim|\u0022 \u002B Environment.MachineName))).Substring(0, 24).ToLowerInvariant();\n                        var loginBody = JsonSerializer.Serialize(new { TitleId = PlayFabTitleId, CustomId = customId, CreateAccount = true });\n                        using (var loginReply = await http.PostAsync(\u0022/Client/LoginWithCustomID\u0022,\n                                   new StringContent(loginBody, Encoding.UTF8, \u0022application/json\u0022), cts.Token))\n                        {\n                            var loginText = await loginReply.Content.ReadAsStringAsync(cts.Token);\n                            if (!loginReply.IsSuccessStatusCode)\n                                throw new Exception(\u0022PlayFab login failed: HTTP \u0022 \u002B (int)loginReply.StatusCode);\n                            using (var loginDoc = JsonDocument.Parse(loginText))\n                            {\n                                var entityToken = loginDoc.RootElement.GetProperty(\u0022data\u0022).GetProperty(\u0022EntityToken\u0022).GetProperty(\u0022EntityToken\u0022).GetString();\n                                token = Tuple.Create(DateTime.UtcNow.AddHours(20), entityToken);\n                                AppDomain.CurrentDomain.SetData(TokenCacheKey, token);\n                            }\n                        }\n                    }\n\n                    // First by the address the lobby advertises; a host that reaches PlayFab\n                    // through a different outbound address is found by name and game port.\n                    var filters = new List\u003Cstring\u003E { \u0022string_key10 eq \u0027\u0022 \u002B address \u002B \u0022:\u0022 \u002B gamePort \u002B \u0022\u0027 and string_key7 eq \u0027True\u0027\u0022 };\n                    var serverName = CommandLineValue(\u0022name\u0022);\n                    if (serverName.Length \u003E 0)\n                        filters.Add(\u0022string_key5 eq \u0027\u0022 \u002B serverName.Replace(\u0022\u0027\u0022, \u0022\u0027\u0027\u0022) \u002B \u0022\u0027 and string_key7 eq \u0027True\u0027\u0022);\n\n                    var unauthorized = false;\n                    for (var f = 0; f \u003C filters.Count \u0026\u0026 lobbyJson == null \u0026\u0026 !unauthorized; f\u002B\u002B)\n                    {\n                        var findRequest = new HttpRequestMessage(HttpMethod.Post, \u0022/Lobby/FindLobbies\u0022)\n                        {\n                            Content = new StringContent(JsonSerializer.Serialize(new { Filter = filters[f] }), Encoding.UTF8, \u0022application/json\u0022)\n                        };\n                        findRequest.Headers.Add(\u0022X-EntityToken\u0022, token.Item2);\n                        using (var findReply = await http.SendAsync(findRequest, cts.Token))\n                        {\n                            var findText = await findReply.Content.ReadAsStringAsync(cts.Token);\n                            if (findReply.StatusCode == HttpStatusCode.Unauthorized)\n                            {\n                                // Token rejected: log in again once.\n                                unauthorized = true;\n                                token = null;\n                                AppDomain.CurrentDomain.SetData(TokenCacheKey, null);\n                                continue;\n                            }\n                            if (!findReply.IsSuccessStatusCode)\n                                throw new Exception(\u0022PlayFab lobby search failed: HTTP \u0022 \u002B (int)findReply.StatusCode);\n\n                            using (var findDoc = JsonDocument.Parse(findText))\n                            {\n                                JsonElement best = default;\n                                long bestCreated = -1;\n                                foreach (var lobby in findDoc.RootElement.GetProperty(\u0022data\u0022).GetProperty(\u0022Lobbies\u0022).EnumerateArray())\n                                {\n                                    var search = lobby.GetProperty(\u0022SearchData\u0022);\n                                    var ip = search.TryGetProperty(\u0022string_key10\u0022, out var ipValue) ? ipValue.GetString() ?? \u0022\u0022 : \u0022\u0022;\n                                    // A match by name must at least be on this service\u0027s game port.\n                                    if (f \u003E 0 \u0026\u0026 !ip.EndsWith(\u0022:\u0022 \u002B gamePort)) continue;\n                                    long created = 0;\n                                    if (search.TryGetProperty(\u0022string_key9\u0022, out var createdValue)) long.TryParse(createdValue.GetString(), out created);\n                                    if (created \u003C minCreatedTicks) continue;\n                                    if (created \u003E bestCreated) { bestCreated = created; best = lobby; }\n                                }\n                                if (bestCreated \u003E= 0) lobbyJson = best.GetRawText();\n                            }\n                        }\n                    }\n                    if (!unauthorized) break;\n                }\n            }\n\n            if (lobbyJson != null)\n                AppDomain.CurrentDomain.SetData(resultCacheKey, Tuple.Create(DateTime.UtcNow, cacheStamp, lobbyJson));\n        }\n        catch (Exception) when (cacheAge \u003C= StaleSeconds)\n        {\n            // PlayFab is unreachable or throttling: keep the last good answer for a short while\n            // so a PlayFab hiccup does not read as a dead game server.\n            lobbyJson = cached.Item3;\n        }\n    }\n\n    if (lobbyJson == null)\n        throw new Exception(\u0022No PlayFab lobby found for \u0022 \u002B address \u002B \u0022:\u0022 \u002B gamePort \u002B \u0022 (the crossplay server has not registered yet)\u0022);\n\n    using (var lobbyDoc = JsonDocument.Parse(lobbyJson))\n    {\n        var lobby = lobbyDoc.RootElement;\n        var search = lobby.GetProperty(\u0022SearchData\u0022);\n        string Key(string name) =\u003E search.TryGetProperty(name, out var value) ? value.GetString() ?? \u0022\u0022 : \u0022\u0022;\n\n        var world = CommandLineValue(\u0022world\u0022);\n        response.Name = Key(\u0022string_key5\u0022);\n        response.Map = world.Length \u003E 0 ? world : response.Name;\n        response.GameType = \u0022valheim\u0022;\n        // The server itself holds one lobby seat.\n        response.NumPlayers = Math.Max(0, lobby.GetProperty(\u0022CurrentPlayers\u0022).GetInt32() - 1);\n        response.MaxPlayers = Math.Max(0, lobby.GetProperty(\u0022MaxPlayers\u0022).GetInt32() - 1);\n        response.Rules[\u0022gamedir\u0022] = \u0022valheim\u0022;\n        response.Rules[\u0022dedicated\u0022] = Key(\u0022string_key7\u0022) == \u0022True\u0022 ? \u00221\u0022 : \u00220\u0022;\n        response.Rules[\u0022password\u0022] = hasPassword ? \u00221\u0022 : \u00220\u0022;\n        response.Rules[\u0022version\u0022] = Key(\u0022string_key6\u0022);\n        response.Rules[\u0022network_version\u0022] = Key(\u0022number_key13\u0022);\n        response.Rules[\u0022join_code\u0022] = Key(\u0022string_key4\u0022);\n        response.Rules[\u0022advertised_address\u0022] = Key(\u0022string_key10\u0022);\n        response.Rules[\u0022platform_restriction\u0022] = Key(\u0022string_key12\u0022);\n        response.Rules[\u0022crossplay\u0022] = \u00221\u0022;\n        response.Rules[\u0022query_source\u0022] = \u0022playfab\u0022;\n    }\n}\n\nresponse.Status = \u0022online\u0022;\nGlobals.ReturnValue = response;\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "181fdf99-37d8-427f-aaa2-017efc0adc5a"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "AfterServiceCreated",
+          "AfterServiceReinstalled"
+        ],
+        "name": "Install crossplay libraries",
+        "description": "Installs the system library Valheim crossplay needs on Linux (libpulse-mainloop-glib0).",
+        "code": "using System;\nusing System.Diagnostics;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// Crossplay needs the PulseAudio glib library: Valheim\u0027s PlayFab plugin (libparty.so) links to it.\n// Without it the server starts but never registers with PlayFab, so nobody can join.\n// This is a C# script because it must run as the monitor (root) to install a system package;\n// a shell script of this blueprint runs as the service user.\nvar shell = @\u0022\nif ldconfig -p | grep -q \u0027libpulse-mainloop-glib\\.so\\.0\u0027; then\n    echo \u0022\u0022Crossplay libraries are already installed.\u0022\u0022\nelif [ \u0022\u0022$(id -u)\u0022\u0022 != \u0022\u00220\u0022\u0022 ]; then\n    echo \u0022\u0022Crossplay libraries are missing and the monitor is not running as root. Install libpulse-mainloop-glib0 on this server.\u0022\u0022\nelif command -v apt-get \u003E/dev/null 2\u003E\u00261; then\n    export DEBIAN_FRONTEND=noninteractive\n    packages=\u0022\u0022libpulse-mainloop-glib0 libpulse0 libatomic1\u0022\u0022\n    # The package lists may be stale or empty on a fresh host: refresh them once and retry.\n    apt-get -q -o DPkg::Lock::Timeout=120 install -y --no-install-recommends $packages || { apt-get -q -o DPkg::Lock::Timeout=120 update \u0026\u0026 apt-get -q -o DPkg::Lock::Timeout=120 install -y --no-install-recommends $packages; }\n    if ldconfig -p | grep -q \u0027libpulse-mainloop-glib\\.so\\.0\u0027; then\n        echo \u0022\u0022Crossplay libraries installed.\u0022\u0022\n    else\n        echo \u0022\u0022Could not install the crossplay libraries. Install libpulse-mainloop-glib0 on this server.\u0022\u0022\n    fi\nelse\n    echo \u0022\u0022Crossplay libraries are missing and this server has no apt-get. Install the package that provides libpulse-mainloop-glib.so.0.\u0022\u0022\nfi\n\u0022;\n\nvar startInfo = new ProcessStartInfo(\u0022/bin/bash\u0022)\n{\n    RedirectStandardOutput = true,\n    UseShellExecute = false\n};\nstartInfo.ArgumentList.Add(\u0022-c\u0022);\n// stderr is folded into stdout, so there is one pipe to read and nothing can block.\nstartInfo.ArgumentList.Add(\u0022{ \u0022 \u002B shell.Replace(((char)13).ToString(), \u0022\u0022) \u002B (char)10 \u002B \u0022} 2\u003E\u00261\u0022);\n\nusing (var process = Process.Start(startInfo))\n{\n    string line;\n    while ((line = process.StandardOutput.ReadLine()) != null)\n        ScriptConsole.WriteLine(line);\n    process.WaitForExit();\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": true,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "71910f55-0f8f-4559-8d59-6d7e972b0965"
+      }
+    }
+  ],
+  "customModProviderConfigs": [],
+  "gamesCustomLinks": [],
+  "updates": [
+    {
+      "name": "Latest Valheim Plus",
+      "source": "https://github.com/valheimPlus/ValheimPlus/releases/latest/download/UnixServer.tar.gz",
+      "reinstallable": true,
+      "defaultInstall": false,
+      "viewOrder": 0,
+      "icon": "https://staticdelivery.nexusmods.com/mods/3667/images/thumbnails/4/4-1613398423-1464233609.png",
+      "identifier": "3a512bb5-3628-4545-ae09-7a1eb2a2416e",
+      "updateRoles": [],
+      "updateScripts": []
+    }
+  ],
+  "createdDate": "2026-06-18T00:00:13.768818",
+  "metadata": {},
+  "backupConfig": {
+    "enabled": false,
+    "backupType": "Full",
+    "compressBackup": true,
+    "includedPaths": []
+  },
+  "rolePermissions": [
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": true
+    }
+  ],
+  "mods": [
+    {
+      "name": "Valheim Plus",
+      "homepageUrl": "https://github.com/valheimPlus/ValheimPlus",
+      "helpUrl": "https://github.com/valheimPlus/ValheimPlus",
+      "icon": "https://staticdelivery.nexusmods.com/mods/3667/images/thumbnails/4/4-1613398423-1464233609.png",
+      "source": "https://github.com/valheimPlus/ValheimPlus/releases/latest/download/UnixServer.tar.gz",
+      "installType": "Silent",
+      "version": "0",
+      "updateVisible": false,
+      "uninstallable": true,
+      "defaultInstall": false,
+      "disableRestart": false,
+      "trackInstalledFiles": true,
+      "viewOrder": 0,
+      "identifier": "312f8ea4-e0f9-478b-a339-adbbe8cfa164",
+      "addLines": [],
+      "removeLines": [],
+      "requiredModNames": [],
+      "requiredUpdateNames": [],
+      "incompatibleModNames": [],
+      "configFileRelativePaths": [
+        "BepInEx\\config\\valheim_plus.cfg"
+      ],
+      "modRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ],
+      "modScripts": [
+        {
+          "scriptIdentifier": "77ef22a2-bea0-4859-a6ab-b40edd0c085c"
+        },
+        {
+          "scriptIdentifier": "cd41af3f-510a-49ff-9d50-2f0b40ecf867"
+        },
+        {
+          "scriptIdentifier": "6684469c-1528-4f14-8c8e-5198dbab9af8"
+        }
+      ]
+    }
+  ],
+  "queryMonitoringConfig": {
+    "enabled": true,
+    "checkInterval": "00:05:00",
+    "startupGracePeriod": "00:10:00",
+    "retryDelay": "00:00:30",
+    "failureThreshold": 3,
+    "failureAction": "Restart",
+    "maxFailureAction": "None",
+    "logActivityOnFailure": true,
+    "slotDetectionEnabled": false,
+    "slotDetectionAction": "None",
+    "additionalAllowedSlots": 0,
+    "privateDetectionEnabled": true,
+    "privateDetectionAction": "Stop",
+    "brandDetectionEnabled": true,
+    "brandDetectionAction": "Stop",
+    "brandedText": "",
+    "brandedTextAtEnd": false,
+    "brandedTextAddSpace": false,
+    "brandRegex": "",
+    "brandRegexCaseInsensitive": false,
+    "rules": []
+  },
+  "fastDLConfig": {
+    "enabled": false,
+    "relativeRoot": "",
+    "urlExpression": "${FastDownloadBaseUrl}/",
+    "includePatterns": [],
+    "excludePatterns": [],
+    "syncOnServiceCreate": false,
+    "autoSyncOnFileChange": false,
+    "compression": "None",
+    "requiresHttps": false,
+    "stripPaths": [
+      "addons/"
+    ]
+  },
+  "environmentVariables": [
+    {
+      "id": 44,
+      "blueprintId": 90,
+      "name": "LD_LIBRARY_PATH",
+      "value": "linux64",
+      "valueType": "Static"
+    }
+  ]
+}
