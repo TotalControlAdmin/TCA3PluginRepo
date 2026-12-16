@@ -1,0 +1,1349 @@
+{
+  "__TCA:ExportVersion": "3.26.9.36415",
+  "__TCA:ExportedAt": "2026-12-16T01:42:33.7409183Z",
+  "name": "Scum",
+  "shortName": "Scum",
+  "description": "",
+  "aiCustomPrompt": "SCUM dedicated server: two things that are easy to misread.\n\nServer FPS\n- An empty SCUM server idles at 5 FPS on purpose. Lines such as \"LogSCUM: Global Stats: 199.5ms (  5.0FPS)\" in SCUM\\Saved\\Logs\\SCUM.log while nobody is connected are normal. The idle rate is scum.MinServerTickRate=5 in SCUM\\Saved\\Config\\WindowsServer\\ServerSettings.ini.\n- When a player joins, the rate rises toward scum.MaxServerTickRate (30 by default). Judge performance only from Global Stats lines written while players were online.\n- Do not call 5 FPS on an empty server slow, do not restart or move the server because of it, and do not suggest raising MinServerTickRate to fix it.\n- One \"LogNet: ... Very long time between ticks. DeltaTime: 75\" line about a minute after every start is the world loading, not a fault.\n\nPorts\n- The port shown for this service (its Game Port) is the one players type to join: IP:GamePort.\n- The server itself is started with -port= set to Game Port minus 2 (the CustomPort1 port). Never give players that port or the query port as the address to join.\n- Firewall: open the -port= value through the Game Port (three ports) and the query port, UDP and TCP.",
+  "operatingSystem": "Windows",
+  "iconImage": "https://shared.fastly.steamstatic.com/community_assets/images/apps/513710/960a5d5c5b6dc60226b3a52954990269919261ed.ico",
+  "backgroundImage": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/513710/ss_62f56143b1c35cb843a4f3e29290a09176532ee5.jpg",
+  "minSlots": 4,
+  "maxSlots": 64,
+  "defaultSlots": 4,
+  "startedUntilResponding": false,
+  "startingTimeout": "00:00:00",
+  "defaultDiskSpace": null,
+  "categoryId": 1,
+  "editableExtensions": [
+    ".txt",
+    ".cfg",
+    ".json",
+    ".xml"
+  ],
+  "logExtensions": [
+    ".log"
+  ],
+  "maxEditableSize": null,
+  "maxConcurrentScriptRuns": 5,
+  "restartNeededNotice": "Banner",
+  "queryRconProtocolConfig": {
+    "queryProtocol": "custom_script",
+    "rconProtocol": "",
+    "privateRule": "password",
+    "privateRuleValue": "1",
+    "hiddenRules": [],
+    "eosClientId": "",
+    "eosClientSecret": "",
+    "eosDeploymentId": "",
+    "eosGrantType": ""
+  },
+  "consoleConfig": {
+    "enabled": true,
+    "outputSource": "MemoryWrapper",
+    "logFile": "SCUM/Saved/Logs/SCUM.log",
+    "inputSource": "ConsoleCommands",
+    "printRconResponse": false,
+    "outputFilters": "",
+    "stopCommand": "",
+    "waitAfterStopCommand": 180000,
+    "screenCaptureTitleBar": false,
+    "screenCaptureQuality": 25,
+    "screenCaptureFPS": 10,
+    "screenCaptureAllowMouse": false,
+    "screenCaptureAllowKeys": false,
+    "screenCaptureMouseHardware": true
+  },
+  "ipPortAllocationConfig": {
+    "usePrimaryIpOnly": true,
+    "useDefaultPortsOnly": false,
+    "supportsIpv6": false,
+    "uniquePort": "ServerIp",
+    "customPorts": [
+      {
+        "id": "GamePort",
+        "port": 7002,
+        "expression": "",
+        "description": null,
+        "uriTemplate": null
+      },
+      {
+        "id": "QueryPort",
+        "port": 27015,
+        "expression": "",
+        "description": null,
+        "uriTemplate": null
+      },
+      {
+        "id": "RConPort",
+        "port": 0,
+        "expression": "",
+        "description": null,
+        "uriTemplate": null
+      },
+      {
+        "id": "CustomPort1",
+        "port": 7000,
+        "expression": "GamePort - 2",
+        "description": null,
+        "uriTemplate": null
+      }
+    ],
+    "portIncrement": 10
+  },
+  "fileAndDirectoryConfig": {
+    "relativeExecutable": "SCUM\\Binaries\\Win64\\SCUMServer.exe",
+    "relativeWorkingDirectory": "SCUM\\Binaries\\Win64\\",
+    "autoSetupFolderName": "scum",
+    "failOnMissingExecutable": false,
+    "externalDownloadEnable": false,
+    "externalDownloadUrl": "",
+    "externalDownloadFileName": null
+  },
+  "steamConfig": {
+    "steamUpdate": true,
+    "appId": 3792580,
+    "runAsServiceUser": false,
+    "branch": "public",
+    "branchPassword": null,
+    "storeId": 513710,
+    "extraParameters": "",
+    "steamUsername": "anonymous",
+    "steamPassword": "",
+    "steamDownloadRetries": 5,
+    "updateAfterCreateOrReinstall": true,
+    "verifyAll": false,
+    "steamTool": "DepotDownloader"
+  },
+  "gameCommandlineConfig": {
+    "privateCommandline": "",
+    "privateCustomCommandline": ""
+  },
+  "commandlineConfig": {
+    "enableSelection": true,
+    "defaultCommandline": "-port=${CustomPort1} -queryport=${QueryPort} -MaxPlayers=${Slots} -log",
+    "defaultCustomCommandline": "",
+    "predefinedCommandlines": [
+      {
+        "id": 1,
+        "name": "Default",
+        "commandLine": "-port=${CustomPort1} -queryport=${QueryPort} -MaxPlayers=${Slots} -log"
+      }
+    ]
+  },
+  "runAsConfig": {
+    "runAs": "OperatingSystemUserPerService",
+    "specificUsername": "",
+    "specificPassword": "",
+    "interactWithDesktop": true,
+    "elevated": false
+  },
+  "identifier": "9f0a270d-d803-11f1-8d5f-00505654dd15",
+  "hostingConfig": {
+    "role": "None",
+    "hostedGameIds": [],
+    "pendingHostedGames": [],
+    "maxHostedServices": 0
+  },
+  "hostedGames": [],
+  "hostedGameNames": [],
+  "gameVariables": [
+    {
+      "identifier": "0d5833c8-e225-11f1-9efd-00505654dd15",
+      "name": "Hostname",
+      "defaultValue": null,
+      "required": false,
+      "requiredMessage": "Value is required",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${Hostname}",
+      "editor": {
+        "maxLength": 64,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "\\A[^\\r\\n]{1,64}\\z",
+        "inputType": 0,
+        "id": "Hostname",
+        "defaultValue": null,
+        "label": "Hostname",
+        "description": "Up to 64 characters. Not allowed: line breaks.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-11-12T19:01:31.721789",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    }
+  ],
+  "configFiles": [
+    {
+      "id": 243,
+      "identifier": "0d5f8d8f-e225-11f1-9efd-00505654dd15",
+      "relativePath": "SCUM\\Saved\\Config\\WindowsServer\\AdminUsers.ini",
+      "description": "Main configuration file",
+      "template": "",
+      "order": 0,
+      "enableEditor": false,
+      "editor": []
+    },
+    {
+      "id": 244,
+      "identifier": "0d5f8e06-e225-11f1-9efd-00505654dd15",
+      "relativePath": "SCUM\\Saved\\Config\\WindowsServer\\BannedUsers.ini",
+      "description": "Main configuration file",
+      "template": "",
+      "order": 0,
+      "enableEditor": false,
+      "editor": []
+    },
+    {
+      "id": 245,
+      "identifier": "0d5f8e59-e225-11f1-9efd-00505654dd15",
+      "relativePath": "SCUM\\Saved\\Config\\WindowsServer\\EconomyOverride.json",
+      "description": "Main configuration file",
+      "template": "\n{\n\t\"economy-override\":\n\t{\n\t\t\"economy-reset-time-hours\" : \"-1.0\",\n\t\t\"prices-randomization-time-hours\" : \"-1.0\",\n\t\t\"tradeable-rotation-time-ingame-hours-min\" : \"48.0\",\n\t\t\"tradeable-rotation-time-ingame-hours-max\" : \"96.0\",\n\t\t\"tradeable-rotation-time-of-day-min\" : \"8.0\",\n\t\t\"tradeable-rotation-time-of-day-max\" : \"16.0\",\n\t\t\"fully-restock-tradeable-hours\" : \"2.0\",\n\t\t\"trader-funds-change-rate-per-hour-multiplier\" : \"1.0\",\n\t\t\"prices-subject-to-player-count\" : \"0\",\n\t\t\"gold-price-subject-to-global-multiplier\" : \"1\",\n\t\t\"gold-base-price\" : \"-1\",\n\t\t\"gold-sale-price-modifier\" : \"-1.0\",\n\t\t\"gold-price-change-percentage-step\" : \"-1.0\",\n\t\t\"gold-price-change-per-step\" : \"-1.0\",\n\t\t\"economy-logging\" : \"1\",\n\t\t\"traders-unlimited-funds\" : \"0\",\n\t\t\"traders-unlimited-stock\" : \"0\",\n\t\t\"tradeable-rotation-enabled\" : \"1\",\n\t\t\"enable-fame-point-requirement\" : \"1\",\n\t\t\"traders\" :\n\t\t{ \n\t\t\t\"A_0_Armory\": \n\t\t\t[\n\t\t\t\t{\"tradeable-code\" : \"Frag_Grenade\", \"base-purchase-price\" : \"-1\", \"base-sell-price\" : \"-1\", \"delta-price\" : \"-1.0\", \"can-be-purchased\" : \"default\", \"required-famepoints\" : \"-1\"},\n\t\t\t\t{\"tradeable-code\" : \"Weapon_AK47\", \"base-purchase-price\" : \"-1\", \"base-sell-price\" : \"-1\", \"delta-price\" : \"-1.0\", \"can-be-purchased\" : \"default\", \"required-famepoints\" : \"-1\"}\n\t\t\t],\n\t\t\t\"A_0_BoatShop\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"A_0_Hospital\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"A_0_Mechanic\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"A_0_Saloon\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"A_0_Trader\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"B_4_Armory\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"B_4_BoatShop\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"B_4_Hospital\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"B_4_Mechanic\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"B_4_Saloon\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"B_4_Trader\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"C_2_Armory\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"C_2_BoatShop\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"C_2_Hospital\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"C_2_Mechanic\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"C_2_Saloon\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"C_2_Trader\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"Z_3_Armory\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"Z_3_BoatShop\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"Z_3_Hospital\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"Z_3_Mechanic\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"Z_3_Saloon\":\n\t\t\t[\n\t\t\t],\n\t\t\t\"Z_3_Trader\":\n\t\t\t[\n\t\t\t]\n\t\t}\t\n\t}\n}\n",
+      "order": 0,
+      "enableEditor": false,
+      "editor": []
+    },
+    {
+      "id": 246,
+      "identifier": "0d5f8fb3-e225-11f1-9efd-00505654dd15",
+      "relativePath": "SCUM\\Saved\\Config\\WindowsServer\\RaidTimes.json",
+      "description": "Main configuration file",
+      "template": "{\n\t\"raiding-times\": [\n\t\t{\n\t\t\t\"day\": \"Weekdays\",\n\t\t\t\"time\": \"17:00-19:00\",\n\t\t\t\"start-announcement-time\": \"30\",\n\t\t\t\"end-announcement-time\": \"30\"\n\t\t},\n\t\t{\n\t\t\t\"day\": \"Weekend\",\n\t\t\t\"time\": \"12:00-15:00\",\n\t\t\t\"start-announcement-time\": \"30\",\n\t\t\t\"end-announcement-time\": \"30\"\n\t\t},\n\t\t{\n\t\t\t\"day\": \"Monday-Wednesday\",\n\t\t\t\"time\": \"10:00-11:30\",\n\t\t\t\"start-announcement-time\": \"30\",\n\t\t\t\"end-announcement-time\": \"15\"\n\t\t},\n\t\t{\n\t\t\t\"day\": \"Monday,Wednesday,Friday\",\n\t\t\t\"time\": \"07:12-09:01\",\n\t\t\t\"start-announcement-time\": \"30\",\n\t\t\t\"end-announcement-time\": \"20\"\n\t\t},\n\t\t{\n\t\t\t\"day\": \"Thursday\",\n\t\t\t\"time\": \"21:00-23:45\",\n\t\t\t\"start-announcement-time\": \"30\",\n\t\t\t\"end-announcement-time\": \"30\"\n\t\t}\n\t]\n}",
+      "order": 0,
+      "enableEditor": false,
+      "editor": []
+    },
+    {
+      "id": 247,
+      "identifier": "0d5f910e-e225-11f1-9efd-00505654dd15",
+      "relativePath": "SCUM\\Saved\\Config\\WindowsServer\\ServerSettings.ini",
+      "description": "Main configuration file",
+      "template": "[General]\nscum.ServerName=${Hostname}\nscum.ServerDescription=Server Description\nscum.ServerPassword=\nscum.MaxPlayers=${Slots}\nscum.ServerBannerUrl=\nscum.ServerPlaystyle=PVE\nscum.WelcomeMessage=Welcome to our SCUM Server\nscum.MessageOfTheDay=This is the Message of the Day.\nscum.MessageOfTheDayCooldown=10.000000\nscum.MinServerTickRate=5\nscum.MaxServerTickRate=30\nscum.MaxPing=200.000000\nscum.LogoutTimer=60.000000\nscum.LogoutTimerWhileCaptured=120.000000\nscum.LogoutTimerInBunker=30000.000000\nscum.AllowFirstPerson=1\nscum.AllowThirdPerson=1\nscum.AllowCrosshair=1\nscum.AllowVoting=1\nscum.AllowMapScreen=1\nscum.AllowKillClaiming=1\nscum.AllowComa=1\nscum.AllowMinesAndTraps=1\nscum.AllowSkillGainInSafeZones=0\nscum.AllowEvents=1\nscum.LimitGlobalChat=0\nscum.AllowGlobalChat=1\nscum.AllowLocalChat=1\nscum.AllowSquadChat=1\nscum.AllowAdminChat=1\nscum.RustyLocksLogging=0\nscum.HideKillNotification=1\nscum.DisableTimedGifts=0\nscum.UseMapBaseBuildingRestriction=1\nscum.DisableBaseBuilding=0\nscum.VotingDuration=60.000000\nscum.PlayerMinimalVotingInterest=0.500000\nscum.PlayerPositiveVotePercentage=0.500000\nscum.MasterServerEndpoints=\nscum.MasterServerUpdateSendInterval=60.000000\nscum.PartialWipe=0\nscum.GoldWipe=0\nscum.FullWipe=0\nscum.ItemVirtualizationRelevancyUpdatePeriod=1.000000\nscum.ItemVirtualizationEventProcessingTimeBudget=5.000000\nscum.ItemVirtualizationVisitorDistanceTravelledForUpdate=100.000000\nscum.ItemVirtualizationVisitorBounds=10000.000000\nscum.VirtualizedItemBounds=100.000000\nscum.FameGainMultiplier=1.000000\nscum.FamePointPenaltyOnDeath=0.100000\nscum.FamePointPenaltyOnKilled=0.500000\nscum.FamePointRewardOnKill=0.250000\nscum.LogSuicides=0\nscum.EnableSpawnOnGround=0\nscum.DeleteInactiveUsers=1\nscum.DaysSinceLastLoginToBecomeInactive=180\nscum.DeleteBannedUsers=0\nscum.MaximumTimeForChestsInForbiddenZones=02:00:00\nscum.LogChestOwnership=1\nscum.SettingsVersion=3\n\n[World]\nscum.MaxAllowedBirds=15\nscum.MaxAllowedCharacters=-1\nscum.MaxAllowedPuppets=-1\nscum.MaxAllowedAnimals=-1\nscum.MaxAllowedNPCs=-1\nscum.EncounterBaseCharacterAmountMultiplier=1.000000\nscum.EncounterExtraCharacterPerPlayerMultiplier=1.000000\nscum.EncounterExtraCharacterPlayerCapMultiplier=1.000000\nscum.EncounterCharacterRespawnTimeMultiplier=1.000000\nscum.EncounterCharacterRespawnBatchSizeMultiplier=1.000000\nscum.EncounterCharacterAggressiveSpawnChanceOverride=-1.000000\nscum.EncounterCharacterAINoiseResponseRadiusMultiplier=1.000000\nscum.EncounterHordeGroupBaseCharacterAmountMultiplier=1.000000\nscum.EncounterHordeGroupExtraCharacterPerPlayerMultiplier=1.000000\nscum.EncounterHordeGroupExtraCharacterPlayerCapMultiplier=1.000000\nscum.EncounterHordeBaseCharacterAmountMultiplier=1.000000\nscum.EncounterHordeExtraCharacterPerPlayerMultiplier=1.000000\nscum.EncounterHordeExtraCharacterPlayerCapMultiplier=1.000000\nscum.EncounterHordeActivationChanceMultiplier=1.000000\nscum.EncounterHordeNoiseCheckCooldownMultiplier=1.000000\nscum.EncounterHordeSpawnDistanceMultiplier=1.000000\nscum.EncounterHordeGroupRefillTimeMultiplier=1.000000\nscum.EncounterHordeShouldPlayActivationSound=0\nscum.EncounterHordePuppetHordeActivationScreamOverrideChance=-1.000000\nscum.EncounterCanRemoveLowPriorityCharacters=1\nscum.EncounterCanClampCharacterNumWhenOutOfResources=1\nscum.EncounterGlobalZoneCooldownMultiplier=1.000000\nscum.EncounterEnableSpawnPreventionAreaSpawnOnCharacterDeath=0\nscum.PuppetWorldEncounterSpawnWeightMultiplier=1.000000\nscum.AnimalWorldEncounterSpawnWeightMultiplier=1.000000\nscum.DropshipWorldEncounterSpawnWeightMultiplier=1.000000\nscum.EnableDropshipAbandonedBunkerEncounter=1\nscum.DropshipAbandonedBunkerEncounterTriggerChance=-1.000000\nscum.BaseBuildingEncounterTriggerChance=-1.000000\nscum.BaseBuildingEncounterTriggerTimeMultiplier=1.000000\nscum.EnableDropshipBaseBuildingEncounter=0\nscum.SpawnEncountersInThreatZonesIgnoringBaseBuilding=0\nscum.EnableEncounterManagerLowPlayerCountMode=0\nscum.BaseBuildingEncounterMinNumElementsToStart=-1\nscum.BaseBuildingEncounterMinNumElementsToEnd=-1\nscum.BaseBuildingEncounterDamagePercentageIncreasePerSquadMember=0.000000\nscum.BaseBuildingEncounterTimeToFullMinNumToEnd=-1.000000\nscum.BaseBuildingEncounterMaximumMinToEndReduction=-1\nscum.MaxAllowedDrones=0\nscum.DisableSentrySpawning=0\nscum.EnableSentryRespawning=1\nscum.DisableSuicidePuppetSpawning=0\nscum.AbandonedBunkerCommotionThreshold=-1.000000\nscum.AbandonedBunkerCommotionThresholdPerPlayerExtra=-1.000000\nscum.AbandonedBunkerEnemyActivationThreshold=-1.000000\nscum.AbandonedBunkerEnemyActivationThresholdPerPlayerExtra=-1.000000\nscum.AbandonedBunkerResetArmoryLockersOnActivationOnly=1\nscum.PuppetsCanOpenDoors=1\nscum.PuppetsCanVaultWindows=1\nscum.PuppetHealthMultiplier=1.000000\nscum.DropshipHealthMultiplier=1.000000\nscum.SentryHealthMultiplier=1.000000\nscum.BaseBuildingAttackerSentryHealthMultiplier=1.000000\nscum.ArmedNPCDifficultyLevel=2\nscum.ProbabilityForArmedNPCToDropItemFromHandsWhenSearched=0.400000\nscum.StartTimeOfDay=08:00:00\nscum.TimeOfDaySpeed=3.840000\nscum.NighttimeDarkness=0.000000\nscum.SunriseTime=06:00:00\nscum.SunsetTime=21:00:00\nscum.ShouldDestroyEntitiesOutsideMapLimitsOnRestart=1\nscum.EnableLockedLootContainers=1\nscum.CustomMapEnabled=0\nscum.CustomMapCenterXCoordinate=0.000000\nscum.CustomMapCenterYCoordinate=0.000000\nscum.CustomMapWidth=15.240000\nscum.CustomMapHeight=15.240000\nscum.DoorLockability.Garage=0\nscum.CargoDropCooldownMinimum=90.000000\nscum.CargoDropCooldownMaximum=120.000000\nscum.CargoDropFallDelay=540.000000\nscum.CargoDropFallDuration=60.000000\nscum.CargoDropSelfdestructTime=1200.000000\nscum.CargoDropZombieEncounterWeightMultiplier=1.000000\nscum.CargoDropDropshipEncounterWeightMultiplier=1.000000\nscum.MaxAllowedHunts=20\nscum.HuntTriggerChanceOverride_ContinentalForest=-1.000000\nscum.HuntTriggerChanceOverride_ContinentalMeadow=-1.000000\nscum.HuntTriggerChanceOverride_Mediterranean=-1.000000\nscum.HuntTriggerChanceOverride_Mountain=-1.000000\nscum.HuntTriggerChanceOverride_Urban=-1.000000\nscum.HuntTriggerChanceOverride_Village=-1.000000\nscum.HuntFailureTime=150.000000\nscum.HuntFailureDistance=300.000000\nscum.BearMaxHealthMultiplier=1.000000\nscum.BoarMaxHealthMultiplier=1.000000\nscum.ChickenMaxHealthMultiplier=1.000000\nscum.DeerMaxHealthMultiplier=1.000000\nscum.DonkeyMaxHealthMultiplier=1.000000\nscum.GoatMaxHealthMultiplier=1.000000\nscum.HorseMaxHealthMultiplier=1.000000\nscum.RabbitMaxHealthMultiplier=1.000000\nscum.WolfMaxHealthMultiplier=1.000000\nscum.MaxAllowedKillboxKeycards=2\nscum.MaxAllowedKillboxKeycards_PoliceStation=1\nscum.MaxAllowedKillboxKeycards_RadiationZone=1\nscum.AbandonedBunkerMaxSimultaneouslyActive=2\nscum.AbandonedBunkerActiveDurationHours=24.000000\nscum.AbandonedBunkerKeyCardActiveDurationHours=3.000000\nscum.SecretBunkerKeyCardActiveDurationHours=0.500000\n\n[Respawn]\nscum.AllowSectorRespawn=1\nscum.AllowShelterRespawn=1\nscum.AllowSquadmateRespawn=1\nscum.RandomRespawnPrice=250\nscum.SectorRespawnPrice=1000\nscum.ShelterRespawnPrice=1g\nscum.SquadRespawnPrice=3g\nscum.RandomRespawnInitialTime=0.000000\nscum.SectorRespawnInitialTime=60.000000\nscum.ShelterRespawnInitialTime=60.000000\nscum.SquadRespawnInitialTime=60.000000\nscum.RandomRespawnCooldown=0.000000\nscum.SectorRespawnCooldown=240.000000\nscum.ShelterRespawnCooldown=240.000000\nscum.SquadRespawnCooldown=60.000000\nscum.RandomCooldownResetMultiplier=0.000000\nscum.SectorCooldownResetMultiplier=3.000000\nscum.ShelterCooldownResetMultiplier=3.000000\nscum.SquadCooldownResetMultiplier=2.000000\nscum.RandomPricePerSquadmateModifier=0.000000\nscum.SectorPricePerSquadmateModifier=0.000000\nscum.ShelterPricePerSquadmateModifier=0.000000\nscum.CommitSuicideInitialTime=0.000000\nscum.CommitSuicideCooldown=60.000000\nscum.CommitSuicideCooldownResetMultiplier=1.250000\nscum.MaximumBaseProximityWhenSpawning=10000.000000\nscum.PermadeathThreshold=-2500\n\n[Vehicles]\nscum.FuelDrainFromEngineMultiplier=1.000000\nscum.BatteryDrainFromEngineMultiplier=1.000000\nscum.BatteryDrainFromDevicesMultiplier=1.000000\nscum.BatteryDrainFromInactivityMultiplier=1.000000\nscum.BatteryChargeWithAlternatorMultiplier=1.000000\nscum.BatteryChargeWithDynamoMultiplier=1.000000\nscum.KingletDusterMaxAmount=2\nscum.KingletDusterMaxFunctionalAmount=2\nscum.KingletDusterMinPurchasedAmount=0\nscum.DirtbikeMaxAmount=20\nscum.DirtbikeMaxFunctionalAmount=20\nscum.DirtbikeMinPurchasedAmount=5\nscum.LaikaMaxAmount=50\nscum.LaikaMaxFunctionalAmount=20\nscum.LaikaMinPurchasedAmount=5\nscum.MotorboatMaxAmount=11\nscum.MotorboatMaxFunctionalAmount=11\nscum.MotorboatMinPurchasedAmount=5\nscum.WheelbarrowMaxAmount=20\nscum.WheelbarrowMaxFunctionalAmount=20\nscum.WheelbarrowMinPurchasedAmount=10\nscum.WolfswagenMaxAmount=50\nscum.WolfswagenMaxFunctionalAmount=20\nscum.WolfswagenMinPurchasedAmount=5\nscum.BicycleMaxAmount=20\nscum.BicycleMaxFunctionalAmount=20\nscum.BicycleMinPurchasedAmount=5\nscum.RagerMaxAmount=50\nscum.RagerMaxFunctionalAmount=20\nscum.RagerMinPurchasedAmount=5\nscum.CruiserMaxAmount=50\nscum.CruiserMaxFunctionalAmount=20\nscum.CruiserMinPurchasedAmount=5\nscum.RisMaxAmount=50\nscum.RisMaxFunctionalAmount=20\nscum.RisMinPurchasedAmount=5\nscum.SUPMaxAmount=30\nscum.SUPMaxFunctionalAmount=20\nscum.SUPMinPurchasedAmount=5\nscum.KingletMarinerMaxAmount=1\nscum.KingletMarinerMaxFunctionalAmount=1\nscum.KingletMarinerMinPurchasedAmount=0\nscum.TractorMaxAmount=50\nscum.TractorMaxFunctionalAmount=20\nscum.TractorMinPurchasedAmount=5\nscum.MaximumTimeOfVehicleInactivity=240:00:00\nscum.MaximumTimeForVehiclesInForbiddenZones=02:00:00\nscum.LogVehicleDestroyed=1\n\n[Damage]\nscum.HumanToHumanDamageMultiplier=1.000000\nscum.HumanToHumanArmedMeleeDamageMultiplier=1.000000\nscum.HumanToHumanUnarmedMeleeDamageMultiplier=1.000000\nscum.HumanToHumanThrowingDamageMultiplier=1.000000\nscum.SentryDamageMultiplier=1.000000\nscum.SentryRailgunDamageMultiplier=1.000000\nscum.SentryGrenadeDamageMultiplier=1.000000\nscum.BaseBuildingAttackerSentryDamageMultiplier=1.000000\nscum.BaseBuildingAttackerSentryRailgunDamageMultiplier=1.000000\nscum.BaseBuildingAttackerSentryGrenadeDamageMultiplier=1.000000\nscum.SentryBaseBuildingDamageMultiplier=1.000000\nscum.DropshipDamageMultiplier=1.000000\nscum.DropshipRailgunDamageMultiplier=1.000000\nscum.DropshipBaseBuildingElementsDamageMultiplier=1.000000\nscum.ZombieDamageMultiplier=1.000000\nscum.ItemDecayDamageMultiplier=0.500000\nscum.FoodDecayDamageMultiplier=1.000000\nscum.WeaponDecayDamageOnFiring=1.000000\nscum.LockProtectionDamageMultiplier=1.000000\n\n[Features]\nscum.FlagOvertakeDuration=24:00:00\nscum.MaximumAmountOfElementsPerFlag=100\nscum.ExtraElementsPerFlagForAdditionalSquadMember=25\nscum.MaximumNumberOfExpandedElementsPerFlag=75\nscum.AllowMultipleFlagsPerPlayer=0\nscum.AllowFlagPlacementOnBBElements=0\nscum.ChestAcquisitionDuration=24.000000\nscum.WeaponRackMaxAmountPerFlagArea=-1\nscum.WeaponRackStartDecayingIfFlagAreaHasMoreThan=-1\nscum.WallWeaponRackMaxAmountPerFlagArea=-1\nscum.WallWeaponRackStartDecayingIfFlagAreaHasMoreThan=-1\nscum.WellMaxAmountPerFlagArea=-1\nscum.WellStartDecayingIfFlagAreaHasMoreThan=-1\nscum.TurretMaxAmountPerFlagArea=-1\nscum.TurretStartDecayingIfFlagAreaHasMoreThan=-1\nscum.GardenMaxAmountPerFlagArea=-1\nscum.AllowFloorPlacementOnHalfAndLowWalls=0\nscum.AllowWallPlacementOnHalfAndLowWalls=1\nscum.RaidProtectionType=0\nscum.RaidProtectionEnableLog=0\nscum.RaidProtectionFlagSpecificChangeSettingCooldown=120:00:00\nscum.RaidProtectionFlagSpecificChangeSettingPrice=10g\nscum.RaidProtectionFlagSpecificMaxProtectionTime=08:00:00\nscum.RaidProtectionOfflineProtectionStartDelay=00:30:00\nscum.RaidProtectionOfflineMaxProtectionTime=-\nscum.RaidProtectionGlobalShouldShowRaidTimesMessage=1\nscum.RaidProtectionGlobalShouldShowRaidAnnouncementMessage=1\nscum.RaidProtectionGlobalShouldShowRaidStartEndMessages=1\nscum.WaterPricePerUnitMultiplier=1.000000\nscum.WaterPeriodicInitialAmountMultiplier=1.000000\nscum.WaterPeriodicMaxAmountMultiplier=1.000000\nscum.WaterPeriodicReplenishAmountMultiplier=1.000000\nscum.WaterPeriodicReplenishIntervalMultiplier=1.000000\nscum.WaterProximityReplenishAmountMultiplier=1.000000\nscum.WaterProximityReplenishChanceMultiplier=1.000000\nscum.WaterProximityReplenishTimeoutMultiplier=1.000000\nscum.GasolinePricePerUnitMultiplier=1.000000\nscum.GasolinePeriodicInitialAmountMultiplier=1.000000\nscum.GasolinePeriodicMaxAmountMultiplier=1.000000\nscum.GasolinePeriodicReplenishAmountMultiplier=1.000000\nscum.GasolinePeriodicReplenishIntervalMultiplier=1.000000\nscum.GasolineProximityReplenishAmountMultiplier=1.000000\nscum.GasolineProximityReplenishChanceMultiplier=1.000000\nscum.GasolineProximityReplenishTimeoutMultiplier=1.000000\nscum.PropanePricePerUnitMultiplier=1.000000\nscum.PropanePeriodicInitialAmountMultiplier=1.000000\nscum.PropanePeriodicMaxAmountMultiplier=1.000000\nscum.PropanePeriodicReplenishAmountMultiplier=1.000000\nscum.PropanePeriodicReplenishIntervalMultiplier=1.000000\nscum.PropaneProximityReplenishAmountMultiplier=1.000000\nscum.PropaneProximityReplenishChanceMultiplier=1.000000\nscum.PropaneProximityReplenishTimeoutMultiplier=1.000000\nscum.SpawnerProbabilityMultiplier=1.000000\nscum.ExamineSpawnerProbabilityMultiplier=1.000000\nscum.ExamineSpawnerExpirationTimeMultiplier=1.000000\nscum.SpawnerExpirationTimeMultiplier=1.000000\nscum.EnableItemCooldownGroups=1\nscum.ItemCooldownGroupsDurationMultiplier=1.000000\nscum.SquadMemberCountAtIntLevel1=2\nscum.SquadMemberCountAtIntLevel2=4\nscum.SquadMemberCountAtIntLevel3=6\nscum.SquadMemberCountAtIntLevel4=8\nscum.SquadMemberCountAtIntLevel5=10\nscum.SquadMemberCountLimitForPunishment=2\nscum.RTSquadProbationDuration=1.000000\nscum.SquadMoneyPenaltyPerPrevSquadMember=0\nscum.SquadFamePointsPenaltyPerPrevSquadMember=0\nscum.EnableSquadMemberNameWidget=0\nscum.PlantHarvestExamineTimeMultiplier=1.000000\nscum.FirstPlantHarvestAdditionalChance=1.000000\nscum.ArcherySkillMultiplier=1.000000\nscum.AviationSkillMultiplier=1.000000\nscum.AwarenessSkillMultiplier=1.000000\nscum.BrawlingSkillMultiplier=1.000000\nscum.CamouflageSkillMultiplier=1.000000\nscum.CookingSkillMultiplier=1.000000\nscum.DemolitionSkillMultiplier=1.000000\nscum.DrivingSkillMultiplier=1.000000\nscum.EnduranceSkillMultiplier=1.000000\nscum.EngineeringSkillMultiplier=1.000000\nscum.FarmingSkillMultiplier=1.000000\nscum.HandgunSkillMultiplier=1.000000\nscum.MedicalSkillMultiplier=1.000000\nscum.MeleeWeaponsSkillMultiplier=1.000000\nscum.MotorcycleSkillMultiplier=1.000000\nscum.RiflesSkillMultiplier=1.000000\nscum.RunningSkillMultiplier=1.000000\nscum.SnipingSkillMultiplier=1.000000\nscum.StealthSkillMultiplier=1.000000\nscum.SurvivalSkillMultiplier=1.000000\nscum.ThieverySkillMultiplier=1.000000\nscum.QuestsEnabled=1\nscum.QuestsGlobalCycleDuration=23:59:59\nscum.MaxQuestsPerCyclePerTrader=3\nscum.MaxSimultaneousQuestsPerTrader=1\nscum.QuestsTraderRefillCooldown=03:00:00\nscum.QuestsPhoneRefillCooldown=01:00:00\nscum.QuestsNoticeBoardRefillCooldown=02:00:00\nscum.QuestRequirementsBlockTradeableItems=0\nscum.TurretsAttackPrisoners=1\nscum.TurretsAttackPuppets=1\nscum.TurretsAttackVehicles=1\nscum.TurretsAttackSentries=1\nscum.TurretsAttackAnimals=1\nscum.TurretsAttackArmedNPCs=1\nscum.MovementInertiaAmount=1.000000\nscum.StaminaDrainOnJumpMultiplier=1.000000\nscum.StaminaDrainOnClimbMultiplier=1.000000\nscum.DisableExhaustion=0\nscum.BodySimulationSpeedMultiplier=3.840000\nscum.MaintainItemsExpirationTime=360:00:00\nscum.KillboxDefuseFailureBonus=0.200000\nscum.BedrollVisibilityTimer=1.000000\nscum.EnableBCULocking=1\nscum.NameChangeCooldown=168.000000\nscum.NameChangeCost=1000\nscum.EnableNewPlayerProtection=1\nscum.NewPlayerProtectionDuration=120.000000\nscum.AllowAutomaticParachuteOpening=1\nscum.HideQuickAccessBar=0\nscum.HideLifeIndicators=0\nscum.EnableDeenaOnServer=1\nscum.EnableDigitalDeluxeStarterPack=1\n\n",
+      "order": 0,
+      "enableEditor": false,
+      "editor": [
+        {
+          "maxLength": 0,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "",
+          "inputType": 0,
+          "id": "Hostname",
+          "defaultValue": null,
+          "label": "Hostname",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        }
+      ]
+    }
+  ],
+  "fileSystemPermissions": [
+    {
+      "roleId": 2,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "additionalPermissions": [],
+        "customRootFolder": null
+      }
+    },
+    {
+      "roleId": 3,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "additionalPermissions": [],
+        "customRootFolder": null
+      }
+    }
+  ],
+  "gamesScripts": [
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "AfterServiceCreated",
+          "AfterServiceReinstalled",
+          "BeforeServiceStarted"
+        ],
+        "name": "download windows-kill.exe",
+        "description": "download windows-kill.exe",
+        "code": "//refAssemblies: TCAdmin.SDK.dll, TCAdmin.GameHosting.SDK.dll, TCAdmin.Scripting.dll, TCAdmin.Monitor.dll, TCAdmin.Web.Shared.dll, System.Net.Http.dll, System.IO.Compression.dll, System.IO.Compression.ZipFile.dll, System.Diagnostics.Process.dll\nusing System;\nusing System.IO;\nusing System.IO.Compression;\nusing System.Net.Http;\nusing System.Diagnostics;\nusing System.Threading.Tasks;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// SCUM dependency provisioning (standalone — this official config carries its own deps and\n// does not rely on the shared \"Install VC++/DirectX\" global scripts).\n//   * Linux host  -> SCUM runs under Wine. Install the VC++/D3D runtimes it links against\n//                    into the service's Wine prefix via winetricks. windows-kill.exe is a\n//                    Windows-only tool and is NOT needed here — the BeforeServiceStopped\n//                    script sends a native SIGINT on Linux.\n//   * Windows host -> download windows-kill.exe (used by the BeforeServiceStopped Ctrl+C script).\n// Marked Windows in the blueprint so the script DB-filter (which keys on the GAME OS) fetches\n// it on a Wine host; the host check below routes to the correct branch.\n\nstring root = ThisService.RootDirectory;\n\nif (System.OperatingSystem.IsLinux())\n{\n    string prefix = Path.Combine(root, \".wine\");\n    string marker = Path.Combine(prefix, \".tcadmin-winedeps\");\n    if (File.Exists(marker))\n    {\n        ScriptConsole.WriteLine(\"[scum-deps] Wine runtimes already installed in the prefix.\");\n        return;\n    }\n\n    ScriptConsole.WriteLine(\"[scum-deps] Installing VC++/D3D runtimes into the Wine prefix via winetricks (can take a few minutes)...\");\n\n    string b = string.Join(\" \",\n        \"set -e;\",\n        $\"ROOT='{root}';\",\n        \"PREFIX=\\\"$ROOT/.wine\\\";\",\n        \"MARKER=\\\"$PREFIX/.tcadmin-winedeps\\\";\",\n        \"OWNER=$(stat -c '%U' \\\"$ROOT\\\");\",\n        \"echo \\\"[scum-deps] service user: $OWNER\\\";\",\n        \"RT=\\\"$ROOT/.tca/xdg-runtime\\\"; mkdir -p \\\"$RT\\\"; chmod 700 \\\"$RT\\\"; chown \\\"$OWNER\\\" \\\"$RT\\\";\",\n        \"runuser -u \\\"$OWNER\\\" -- env WINEPREFIX=\\\"$PREFIX\\\" HOME=\\\"$ROOT\\\" XDG_RUNTIME_DIR=\\\"$RT\\\" WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES='mscoree=;mshtml=' xvfb-run -a winetricks -q vcrun2019 d3dcompiler_47;\",\n        \"touch \\\"$MARKER\\\"; chown \\\"$OWNER\\\" \\\"$MARKER\\\";\",\n        \"echo '[scum-deps] winetricks finished';\");\n\n    var psi = new ProcessStartInfo\n    {\n        FileName = \"/bin/bash\",\n        UseShellExecute = false,\n        RedirectStandardOutput = true,\n        RedirectStandardError = true,\n    };\n    psi.ArgumentList.Add(\"-c\");\n    psi.ArgumentList.Add(b);\n\n    using (var p = Process.Start(psi))\n    {\n        string outText = await p.StandardOutput.ReadToEndAsync();\n        string errText = await p.StandardError.ReadToEndAsync();\n        await p.WaitForExitAsync();\n        if (!string.IsNullOrWhiteSpace(outText))\n            ScriptConsole.WriteLine(outText.Length > 2500 ? outText.Substring(outText.Length - 2500) : outText);\n        if (!string.IsNullOrWhiteSpace(errText))\n            ScriptConsole.WriteLine(\"[scum-deps stderr] \" + (errText.Length > 1000 ? errText.Substring(errText.Length - 1000) : errText));\n        ScriptConsole.WriteLine($\"[scum-deps] winetricks exit code: {p.ExitCode}\");\n    }\n    return;\n}\n\n// Native Windows: download windows-kill.exe into the service root for the Ctrl+C stop script.\nconst string url = \"https://github.com/ElyDotDev/windows-kill/releases/download/1.1.4/windows-kill_1.1.4_release.zip\";\nconst string entryPath = \"windows-kill_x64_1.1.4_lib_release/windows-kill.exe\";\n\nstring targetDir = root;\nDirectory.CreateDirectory(targetDir);\nstring targetExe = Path.Combine(targetDir, \"windows-kill.exe\");\nif (File.Exists(targetExe))\n{\n    ScriptConsole.WriteLine(\"windows-kill.exe already present; skipping download.\");\n    return;\n}\n\nstring zipPath = Path.Combine(targetDir, \"windows-kill_1.1.4_release.zip\");\n\nScriptConsole.WriteLine($\"Downloading {url}\");\nusing (var http = new HttpClient())\n{\n    byte[] data = await http.GetByteArrayAsync(url, ThisCancellationToken);\n    await File.WriteAllBytesAsync(zipPath, data, ThisCancellationToken);\n}\nScriptConsole.WriteLine($\"Downloaded to {zipPath}\");\n\nusing (ZipArchive archive = ZipFile.OpenRead(zipPath))\n{\n    ZipArchiveEntry entry = archive.GetEntry(entryPath);\n    if (entry == null)\n        throw new Exception($\"Entry '{entryPath}' not found in the archive.\");\n    entry.ExtractToFile(targetExe, overwrite: true);\n}\nScriptConsole.WriteLine($\"Extracted windows-kill.exe to {targetExe}\");\n\ntry\n{\n    File.Delete(zipPath);\n    ScriptConsole.WriteLine($\"Deleted archive {zipPath}\");\n}\ncatch (Exception ex)\n{\n    ScriptConsole.WriteLine($\"Warning: could not delete zip file: {ex.Message}\");\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": true,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "926dfc44-d262-4a60-95ac-705a9309a568"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows",
+          "Linux"
+        ],
+        "scriptEvents": [
+          "BeforeServiceStopped"
+        ],
+        "name": "kill process with control+c",
+        "description": "kill process with control+c",
+        "code": "//refAssemblies: TCAdmin.SDK.dll, TCAdmin.GameHosting.SDK.dll, TCAdmin.Scripting.dll, TCAdmin.Monitor.dll, TCAdmin.Web.Shared.dll, System.Diagnostics.Process.dll\nusing System;\nusing System.Diagnostics;\nusing System.IO;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// SCUM must receive ONE Ctrl+C (SIGINT) to save and shut down cleanly. A plain kill — or a SECOND\n// Ctrl+C (the log literally says \"CTRL-C TO FORCE QUIT\") — skips the save and can corrupt the world.\n// BeforeServiceStopped runs before the handler, so this delivers exactly one Ctrl+C and waits for the\n// save to finish (it must be the SOLE Ctrl+C source — the blueprint StopCommand is cleared, because the\n// built-in FindWineProcess path signals the wrong/many processes).\n//   * Linux/Wine: SCUMServer.exe runs behind a `start.exe /exec` wrapper, and the monitor's tracked\n//     PID is that wrapper (signalling it does nothing). Send ONE native SIGINT to the real\n//     SCUMServer.exe process — wine forwards it as a console Ctrl+C, firing SCUM's ConsoleCtrl handler.\n//   * Windows: use windows-kill.exe (Windows has no simple \"send Ctrl+C to another process\").\n\nstring RunBash(string cmd)\n{\n    var psi = new ProcessStartInfo { FileName = \"/bin/bash\", UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };\n    psi.ArgumentList.Add(\"-c\");\n    psi.ArgumentList.Add(cmd);\n    using var p = Process.Start(psi);\n    string o = p.StandardOutput.ReadToEnd();\n    p.WaitForExit();\n    return o;\n}\n\nif (System.OperatingSystem.IsLinux())\n{\n    // Scope to THIS service so multiple SCUM servers on one host never cross-signal: every SCUM\n    // process (the start.exe launcher AND the game) carries this service's root directory in its\n    // args. Match it slash-agnostically — wine shows the path as `Z:\\...\\` (backslashes) while the\n    // launcher uses `/...` (forward). The real game = the matching SCUMServer.exe that is NOT the\n    // start.exe wrapper; lowest PID is the main process (its workers have higher PIDs). Send ONE\n    // SIGINT only (a second Ctrl+C force-quits SCUM without saving).\n    string rootNorm = ThisService.RootDirectory.Replace('\\\\', '/');\n    if (!rootNorm.EndsWith(\"/\")) rootNorm += \"/\";   // trailing slash = path boundary (so /189/ != /1890/)\n\n    int gamePid = -1;\n    foreach (var raw in RunBash(\"ps -eo pid=,args=\").Split('\\n'))\n    {\n        var line = raw.Trim();\n        int sp = line.IndexOf(' ');\n        if (sp <= 0) continue;\n        if (!int.TryParse(line.Substring(0, sp), out int pid)) continue;\n        string argsNorm = line.Substring(sp + 1).Replace('\\\\', '/');\n        if (argsNorm.IndexOf(\"SCUMServer.exe\", StringComparison.OrdinalIgnoreCase) < 0) continue; // a SCUM process\n        if (!argsNorm.Contains(rootNorm)) continue;                                               // belongs to THIS service\n        if (argsNorm.IndexOf(\"start.exe\", StringComparison.OrdinalIgnoreCase) >= 0) continue;     // skip the launcher\n        if (gamePid < 0 || pid < gamePid) gamePid = pid;                                          // main game = lowest PID\n    }\n\n    if (gamePid < 0)\n    {\n        ScriptConsole.WriteLine(\"[scum-stop] No running SCUMServer.exe for this service; nothing to stop.\");\n        return;\n    }\n\n    ScriptConsole.WriteLine($\"[scum-stop] Sending one SIGINT (Ctrl+C) to this service's SCUMServer.exe pid {gamePid} for a clean save + shutdown.\");\n    RunBash($\"kill -INT {gamePid}\");\n\n    // Wait up to 180s for SCUM to finish saving and exit. Do NOT send a second SIGINT (it force-quits).\n    for (int i = 1; i <= 180; i++)\n    {\n        string alive = RunBash($\"kill -0 {gamePid} 2>/dev/null && echo yes || echo no\").Trim();\n        if (alive == \"no\")\n        {\n            ScriptConsole.WriteLine($\"[scum-stop] SCUMServer.exe ({gamePid}) saved and exited after {i}s.\");\n            return;\n        }\n        await Task.Delay(TimeSpan.FromSeconds(1), ThisCancellationToken);\n    }\n    ScriptConsole.WriteLine(\"[scum-stop] WARNING: SCUMServer.exe did not exit within 180s.\");\n    return;\n}\n\n// Windows: windows-kill.exe (downloaded by the provisioning script).\nint? pid = ThisService.ProcessId;\nif (pid == null || pid <= 0)\n{\n    ScriptConsole.WriteLine(\"No running process id for this service; nothing to stop.\");\n    return;\n}\n\nstring killExe = Path.Combine(ThisService.RootDirectory, \"windows-kill.exe\");\nif (!File.Exists(killExe))\n{\n    ScriptConsole.WriteLine($\"windows-kill.exe not found at {killExe}; skipping graceful Ctrl+C stop.\");\n    return;\n}\n\nScriptConsole.WriteLine($\"Sending SIGINT (Ctrl+C) to process {pid} via windows-kill.exe\");\nvar wpsi = new ProcessStartInfo\n{\n    FileName = killExe,\n    Arguments = $\"-SIGINT {pid}\",\n    WorkingDirectory = ThisService.RootDirectory,\n    UseShellExecute = false,\n    CreateNoWindow = true,\n    RedirectStandardOutput = true,\n    RedirectStandardError = true\n};\ntry\n{\n    using var killer = Process.Start(wpsi);\n    if (killer != null)\n        await killer.WaitForExitAsync(ThisCancellationToken);\n}\ncatch (Exception ex)\n{\n    ScriptConsole.WriteLine($\"Failed to run windows-kill.exe: {ex.Message}\");\n    return;\n}\n\nfor (int count = 1; count <= 180; count++)\n{\n    bool running;\n    try { using var proc = Process.GetProcessById(pid.Value); running = !proc.HasExited; }\n    catch (ArgumentException) { running = false; }\n    if (!running)\n    {\n        ScriptConsole.WriteLine($\"Process {pid} has exited after {count} second(s).\");\n        return;\n    }\n    await Task.Delay(TimeSpan.FromSeconds(1), ThisCancellationToken);\n}\nScriptConsole.WriteLine(\"WARNING: process did not exit within 180s.\");\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": true,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "e57203c1-2f68-4413-b0d2-4115a306441b"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows",
+          "Linux"
+        ],
+        "scriptEvents": [
+          "CustomQueryProtocol"
+        ],
+        "name": "player query",
+        "description": "player query",
+        "code": "//refAssemblies: TCAdmin.SDK.dll, TCAdmin.GameHosting.SDK.dll, TCAdmin.Scripting.dll, TCAdmin.Monitor.dll, TCAdmin.Web.Shared.dll\nusing System;\nusing System.IO;\nusing System.Linq;\nusing System.Text;\nusing TCAdmin.SDK.Hubs.Models.GameQuery;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// CustomQueryProtocol: V3 deserializes the ReturnValue into a GameQueryResponse (V2 returned qstat XML).\n// The query subsystem injects the resolved query Address/Port; fall back to the service's own.\nstring address = Variables.Parse<string>(\"Address\", ThisService.IPAddress);\nint queryPort = Variables.Parse<int>(\"Port\", ThisService.QueryPort);\nstring gameType = \"SCUM\";\nstring mapName = ThisService.Variables.Parse<string>(\"Map\", \"SCUM\") ?? \"SCUM\";\n\n// 1) Player count from the login_*.log files the running game process wrote (joins minus leaves).\n//    SCUM starts a new login log every few hours without restarting, so a player can log in in one\n//    file and out in a later one: every log created since the game process started is counted.\n//    Each log has a login_<timestamp>.state file next to it that remembers how far it has been read\n//    and its counts, so a query only reads the bytes appended since the last one.\nstring rootDir = ThisService.RootDirectory;\nstring logDir = Path.Combine(rootDir, \"SCUM\", \"Saved\", \"SaveFiles\", \"Logs\");\nint joins = 0;\nint leaves = 0;\ntry\n{\n    if (Directory.Exists(logDir))\n    {\n        DateTime? startedUtc = GetGameStartUtc();\n        string[] allLogs = Directory.GetFiles(logDir, \"login_*.log\");\n        string[] logs = startedUtc.HasValue\n            ? allLogs.Where(f => File.GetCreationTimeUtc(f) >= startedUtc.Value).ToArray()\n            // Start time unknown: fall back to the most recent log only.\n            : allLogs.OrderByDescending(f => f).Take(1).ToArray();\n\n        // Drop the state files of logs from earlier runs.\n        var keep = new System.Collections.Generic.HashSet<string>(\n            logs.Select(f => Path.ChangeExtension(f, \".state\")), StringComparer.OrdinalIgnoreCase);\n        foreach (string state in Directory.GetFiles(logDir, \"login_*.state\"))\n            if (!keep.Contains(state))\n                try { File.Delete(state); } catch { }\n\n        foreach (string log in logs)\n        {\n            var (logJoins, logLeaves) = CountLoginLog(log);\n            joins += logJoins;\n            leaves += logLeaves;\n        }\n    }\n}\ncatch (Exception ex)\n{\n    ScriptConsole.WriteLine(\"player query: could not read login logs: {0}\", ex.Message);\n}\n\nint numPlayers = Math.Max(0, joins - leaves);\n\n// 2) ServerName + MaxPlayers from ServerSettings.ini.\nstring iniPath = Path.Combine(rootDir, \"SCUM\", \"Saved\", \"Config\", \"WindowsServer\", \"ServerSettings.ini\");\nstring serverName = \"SCUM Server\";\nint maxPlayers = ThisService.Slots;\nif (File.Exists(iniPath))\n{\n    try\n    {\n        foreach (string raw in ReadAllLinesShared(iniPath, Encoding.UTF8))\n        {\n            string line = raw.Trim();\n            if (line.StartsWith(\"scum.ServerName=\", StringComparison.OrdinalIgnoreCase))\n                serverName = line.Substring(line.IndexOf('=') + 1);\n            else if (line.StartsWith(\"scum.MaxPlayers=\", StringComparison.OrdinalIgnoreCase)\n                     && int.TryParse(line.Substring(line.IndexOf('=') + 1).Trim(), out int mp))\n                maxPlayers = mp;\n        }\n    }\n    catch (Exception ex)\n    {\n        ScriptConsole.WriteLine(\"player query: could not read ServerSettings.ini: {0}\", ex.Message);\n    }\n}\n\nGlobals.ReturnValue = new GameQueryResponse\n{\n    Status = \"online\",\n    Hostname = $\"{address}:{queryPort}\",\n    Name = serverName,\n    GameType = gameType,\n    Map = mapName,\n    NumPlayers = numPlayers,\n    MaxPlayers = maxPlayers\n};\n\n// SCUM keeps its live logs/config open for writing; File.ReadAllLines (FileShare.Read) is refused.\nstring[] ReadAllLinesShared(string path, Encoding encoding)\n{\n    using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);\n    using var reader = new StreamReader(fs, encoding, detectEncodingFromByteOrderMarks: true);\n    var lines = new System.Collections.Generic.List<string>();\n    string l;\n    while ((l = reader.ReadLine()) != null) lines.Add(l);\n    return lines.ToArray();\n}\n\n// When the game process started (UTC): the live process when TCAdmin knows its id, else the service's\n// recorded start (stamped when it entered Starting, just before the game itself launched).\nDateTime? GetGameStartUtc()\n{\n    if (ThisService.ProcessId is int pid && pid > 0)\n    {\n        try\n        {\n            using var process = System.Diagnostics.Process.GetProcessById(pid);\n            return process.StartTime.ToUniversalTime();\n        }\n        catch\n        {\n            // Exited, or not visible to this account: use the recorded start instead.\n        }\n    }\n    return ThisService.StartTime;\n}\n\n// Joins and leaves in one login log, reading only what was appended since the last call.\n// State file (next to the log): offset|joins|leaves|encoding\n(int Joins, int Leaves) CountLoginLog(string logPath)\n{\n    string statePath = Path.ChangeExtension(logPath, \".state\");\n    long offset = 0;\n    int joins = 0;\n    int leaves = 0;\n    bool utf16 = true;\n    if (File.Exists(statePath))\n    {\n        string[] parts = File.ReadAllText(statePath).Trim().Split('|');\n        if (parts.Length == 4\n            && long.TryParse(parts[0], out long savedOffset)\n            && int.TryParse(parts[1], out int savedJoins)\n            && int.TryParse(parts[2], out int savedLeaves))\n        {\n            offset = savedOffset;\n            joins = savedJoins;\n            leaves = savedLeaves;\n            utf16 = parts[3] == \"utf16\";\n        }\n    }\n\n    long startOffset = offset;\n\n    // SCUM keeps the live log open for writing, so it must be opened with FileShare.ReadWrite.\n    using (var fs = new FileStream(logPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))\n    {\n        if (fs.Length < offset)\n        {\n            // Truncated or replaced under the same name: count from scratch.\n            offset = 0;\n            joins = 0;\n            leaves = 0;\n        }\n\n        if (offset == 0)\n        {\n            // SCUM writes these logs as UTF-16LE with a BOM; a UTF-8 BOM switches to UTF-8.\n            byte[] bom = new byte[3];\n            int n = fs.Read(bom, 0, 3);\n            utf16 = true;\n            if (n >= 2 && bom[0] == 0xFF && bom[1] == 0xFE)\n                offset = 2;\n            else if (n == 3 && bom[0] == 0xEF && bom[1] == 0xBB && bom[2] == 0xBF)\n            {\n                utf16 = false;\n                offset = 3;\n            }\n        }\n\n        long available = fs.Length - offset;\n        if (available > 0)\n        {\n            fs.Seek(offset, SeekOrigin.Begin);\n            byte[] buf = new byte[available];\n            int read = 0;\n            int chunk;\n            while (read < buf.Length && (chunk = fs.Read(buf, read, buf.Length - read)) > 0)\n                read += chunk;\n\n            // Consume complete lines only: a line SCUM is still writing waits for the next query.\n            int step = utf16 ? 2 : 1;\n            int consumed = 0;\n            for (int i = 0; i + step <= read; i += step)\n                if (buf[i] == 0x0A && (!utf16 || buf[i + 1] == 0x00))\n                    consumed = i + step;\n\n            if (consumed > 0)\n            {\n                string text = (utf16 ? Encoding.Unicode : Encoding.UTF8).GetString(buf, 0, consumed);\n                foreach (string line in text.Split('\\n'))\n                {\n                    string lower = line.ToLowerInvariant();\n                    if (lower.Contains(\"logged in at\")) joins++;\n                    else if (lower.Contains(\"logged out at\")) leaves++;\n                }\n                offset += consumed;\n            }\n        }\n    }\n\n    // Rewrite the state only when something was read (a finished log costs one stat per query).\n    if (offset != startOffset || !File.Exists(statePath))\n    {\n        try\n        {\n            // Write-then-rename so a concurrent run never reads a half-written state file.\n            string tmp = statePath + \".\" + Guid.NewGuid().ToString(\"N\") + \".tmp\";\n            File.WriteAllText(tmp, offset + \"|\" + joins + \"|\" + leaves + \"|\" + (utf16 ? \"utf16\" : \"utf8\"));\n            File.Move(tmp, statePath, true);\n        }\n        catch (Exception ex)\n        {\n            ScriptConsole.WriteLine(\"player query: could not save login log state: {0}\", ex.Message);\n        }\n    }\n\n    return (joins, leaves);\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": true,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 0,
+        "icon": "",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "0da5f3fd-d325-45ab-9382-0412b5e7a69b"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "ScheduledTask"
+        ],
+        "name": "Restart With Delay",
+        "description": "Delay of 10 seconds between stop and start.",
+        "code": "//refAssemblies: TCAdmin.SDK.dll, TCAdmin.GameHosting.SDK.dll, TCAdmin.Scripting.dll, TCAdmin.Monitor.dll\r\nusing System;\r\nusing System.Collections.Generic;\r\nusing System.Linq;\r\nusing TCAdmin.Web.Shared.Models.Enums;\r\n\r\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\r\n\r\nvar serviceManagerStatus = await ServiceManagerService.GetServiceStatus(ThisService.ServiceId);\r\n\r\nif(serviceManagerStatus.Status == EServiceStatus.Started)\r\n{\r\n    serviceManagerStatus = await ServiceManagerService.StopService(ThisService.ServiceId);\r\n    if(serviceManagerStatus.Status != EServiceStatus.Stopped)\r\n        throw new Exception($\"Service status was '{serviceManagerStatus.Status.ToString()}' after stop command\");\r\n    else\r\n        ScriptConsole.WriteLine(\"Service was stopped 🛑\");\r\n}\r\n\r\nawait System.Threading.Tasks.Task.Delay(10000);\r\n\r\nif(serviceManagerStatus.Status == EServiceStatus.Stopped)\r\n{\r\n    var started = false;\r\n    \r\n\r\n    for(var i=0;i<10;i++)\r\n    {\r\n        serviceManagerStatus = await ServiceManagerService.StartService(ThisService.ServiceId);\r\n        if(serviceManagerStatus.Status != EServiceStatus.Started & serviceManagerStatus.Status != EServiceStatus.Starting)\r\n        {\r\n            ScriptConsole.WriteLine($\"Service status was '{serviceManagerStatus.Status.ToString()}' after start command\");\r\n            await System.Threading.Tasks.Task.Delay(5000);\r\n            continue;\r\n        }\r\n        else\r\n        {\r\n            started = true;\r\n            ScriptConsole.WriteLine(\"Service was started 🚀\");\r\n        }\r\n\r\n        break;\r\n    }\r\n\r\n    if(!started)\r\n    {\r\n        throw new Exception($\"Could not start service after 10 retries\");\r\n    }\r\n}",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 0,
+        "icon": "<g><path d=\"M0,0h24v24H0V0z\" fill=\"none\"/></g><g><g><path d=\"M12,5V2L8,6l4,4V7c3.31,0,6,2.69,6,6c0,2.97-2.17,5.43-5,5.91v2.02c3.95-0.49,7-3.85,7-7.93C20,8.58,16.42,5,12,5z\"/><path d=\"M6,13c0-1.65,0.67-3.15,1.76-4.24L6.34,7.34C4.9,8.79,4,10.79,4,13c0,4.08,3.05,7.44,7,7.93v-2.02 C8.17,18.43,6,15.97,6,13z\"/></g></g>",
+        "scriptInputVariables": [],
+        "scriptRoles": [
+          {
+            "roleId": 3
+          },
+          {
+            "roleId": 2
+          }
+        ],
+        "editor": [],
+        "translations": [],
+        "identifier": "894a12fe-6908-4e1a-b769-52230ff801b3"
+      }
+    }
+  ],
+  "customModProviderConfigs": [],
+  "gamesCustomLinks": [],
+  "updates": [],
+  "createdDate": "2026-06-21T03:36:09.002415",
+  "modifiedDate": "2026-12-08T11:03:58.932372",
+  "metadata": {
+    "notes": "Game imported from plugin TCA.Games.V2.173 version 1.0.0.Game imported from plugin Community.Games.Scum version 1.0.0.Game imported from plugin Community.Games.Scum version 1.0.1.Game imported from plugin Community.Games.Scum version 1.0.2.Game imported from plugin Community.Games.Scum version 1.0.3.",
+    "PluginVersion": "1.0.3",
+    "PluginIdentifier": "Community.Games.Scum",
+    "PluginFilePath": "Scum - Windows.json"
+  },
+  "backupConfig": {
+    "enabled": false,
+    "backupType": "Full",
+    "compressBackup": true,
+    "stopServiceBeforeBackup": false,
+    "includedPaths": [],
+    "excludedPaths": [],
+    "maxBackupCount": null,
+    "maxBackupSpace": null
+  },
+  "rolePermissions": [
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "GeneralSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "FileSystem",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Cmdlines",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "IpAndPorts",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Monitoring",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Variables",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Scripts",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "CustomLinks",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "FeaturePermissions",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "EnvironmentVariables",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Limits",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "RconAndQuery",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Paths",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "RunAs",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Steam",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpEditFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "GeneralSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "FileSystem",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Cmdlines",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "IpAndPorts",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Monitoring",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Variables",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Scripts",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "CustomLinks",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "FeaturePermissions",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "EnvironmentVariables",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Limits",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "RconAndQuery",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Paths",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "RunAs",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Steam",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpEditFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    }
+  ],
+  "mods": [],
+  "queryMonitoringConfig": {
+    "enabled": true,
+    "checkInterval": "00:05:00",
+    "startupGracePeriod": "00:10:00",
+    "retryDelay": "00:00:30",
+    "failureThreshold": 3,
+    "failureAction": "None",
+    "maxFailureAction": "None",
+    "failureEmailTemplateKey": null,
+    "maxFailureEmailTemplateKey": null,
+    "logActivityOnFailure": true,
+    "autoRestartOnExit": true,
+    "autoRestartDelay": "00:00:05",
+    "autoRestartMaxAttempts": 3,
+    "autoRestartWindow": "00:05:00",
+    "logUnexpectedExit": true,
+    "slotDetectionEnabled": false,
+    "slotDetectionAction": "None",
+    "slotDetectionEmailTemplateKey": null,
+    "additionalAllowedSlots": 0,
+    "privateDetectionEnabled": true,
+    "privateDetectionAction": "Stop",
+    "privateDetectionEmailTemplateKey": null,
+    "brandDetectionEnabled": true,
+    "brandDetectionAction": "Stop",
+    "brandDetectionEmailTemplateKey": null,
+    "brandedText": "",
+    "brandedTextAtEnd": false,
+    "brandedTextAddSpace": false,
+    "brandRegex": "",
+    "brandRegexCaseInsensitive": false,
+    "rules": []
+  },
+  "fastDLConfig": {
+    "enabled": false,
+    "relativeRoot": "",
+    "urlExpression": "${FastDownloadBaseUrl}/",
+    "includePatterns": [],
+    "excludePatterns": [],
+    "syncOnServiceCreate": false,
+    "autoSyncOnFileChange": false,
+    "compression": "None",
+    "maxCompressSizeKB": null,
+    "diskQuotaMB": null,
+    "requiresHttps": false,
+    "stripPaths": [
+      "addons/"
+    ]
+  },
+  "environmentVariables": []
+}
