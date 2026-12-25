@@ -1,0 +1,51 @@
+identifier: "Community.Games.StarRupture"
+name: "StarRupture"
+version: "1.0.0"
+minimumApplicationVersion: "3.23"
+author: "TCAdmin"
+shortDescription: "StarRupture dedicated server (Windows / Linux with Wine) with RCON console, Steam query, join password, graceful save-and-stop, player limit from the slots, one-click server mods and backups; starts out of the box"
+longDescription: |
+  # StarRupture
+  
+  ## Description
+  StarRupture dedicated server (Steam app 3809400, anonymous download). There is no Linux version of the server, so the Linux config runs the Windows server with Wine.
+  
+  ## Key Features
+  - **Windows and Linux (Wine)** configs.
+  - **Starts out of the box.** On Linux a script installs Wine, winetricks, Xvfb and xdotool (apt, dnf or yum) and the Visual C++ runtime.
+  - **Mod loader.** The game has no RCON and no query. Scripts install the open source StarRupture ModLoader and its ServerUtility plugin, which add both. Every download is checked against its published SHA-256. They are updated after a Steam update, and players have an "Update the mod loader" button.
+  - **Command line settings:** server name, join password and autosave interval.
+  - **Join password** without a third-party website: the password file is encrypted on the server itself with the public key of the game.
+  - **Console commands** over RCON: `help`, `players`, `save`, `plugins` and more.
+  - **Status query:** server name and players.
+  - **Player limit from the slots** of the service, 1 to 16. The unmodified game allows 4.
+  - **Graceful stop:** saves the world, waits for the save file, then shuts the server down.
+  - **Mods page** with the server plugins KeepTicking, WaveOptimiser and RuptureTimer.
+  - **Backups** of the saved worlds. The server is stopped first.
+  - **Log viewer** and an editor for `ServerUtility.ini`.
+  
+  ## Ports
+  - Game 7777 (UDP), bound to the service IP.
+  - Query (UDP) and RCON (TCP) share port 27015. The plugin listens on all addresses and has no setting for it, so the configs use only the server's primary IP.
+  
+  ## Instructions
+  - Change the settings in Command Lines, then restart the server.
+  - The server name is also the name of the world. A new name starts a new world. The old one stays in `StarRupture/Saved/SaveGames`.
+  - On Linux the server name cannot contain spaces.
+  - The in-game "Manage Server" screen does not work. The configs turn it off because it has no login: anyone could change the passwords and saves.
+  - The query always shows a maximum of 4 players, also with more slots.
+  - If query and console stop working after a game update, use "Update the mod loader".
+  - The game needs about 22 GB, and twice that on the first install (game files plus the service's copy).
+  
+icon: "https://shared.fastly.steamstatic.com/community_assets/images/apps/1631270/470e6b7296035ca798311e38232d938736674aba.jpg"
+images:
+  - "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1631270/6c9adebbfb70d7d2b3567778a0da6ef9d4cb0dbf/ss_6c9adebbfb70d7d2b3567778a0da6ef9d4cb0dbf.1920x1080.jpg"
+tags:
+  - "Game"
+  - "Windows"
+  - "Wine"
+files:
+  - path: "StarRupture - Windows.json"
+    type: "GameConfig"
+  - path: "StarRupture - Linux Wine.json"
+    type: "GameConfig"
