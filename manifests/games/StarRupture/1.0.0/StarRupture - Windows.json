@@ -1,0 +1,1261 @@
+{
+  "__TCA:ExportVersion": "3.27.10.36415",
+  "__TCA:ExportedAt": "2026-12-25T22:56:55.0310523Z",
+  "name": "StarRupture",
+  "shortName": "StarRupture",
+  "description": "",
+  "aiCustomPrompt": null,
+  "operatingSystem": "Windows",
+  "iconImage": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1631270/470e6b7296035ca798311e38232d938736674aba.jpg",
+  "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1631270/6c9adebbfb70d7d2b3567778a0da6ef9d4cb0dbf/ss_6c9adebbfb70d7d2b3567778a0da6ef9d4cb0dbf.1920x1080.jpg",
+  "minSlots": 1,
+  "maxSlots": 16,
+  "defaultSlots": 4,
+  "startedUntilResponding": false,
+  "startingTimeout": "00:00:00",
+  "defaultDiskSpace": null,
+  "categoryId": 1,
+  "editableExtensions": [
+    ".ini",
+    ".txt",
+    ".json"
+  ],
+  "logExtensions": [
+    ".log"
+  ],
+  "maxEditableSize": null,
+  "maxConcurrentScriptRuns": 5,
+  "restartNeededNotice": "Banner",
+  "createDatabaseOnServiceCreate": false,
+  "queryRconProtocolConfig": {
+    "queryProtocol": "a2s",
+    "rconProtocol": "source",
+    "privateRule": "",
+    "privateRuleValue": "",
+    "hiddenRules": [],
+    "eosClientId": "",
+    "eosClientSecret": "",
+    "eosDeploymentId": "",
+    "eosGrantType": ""
+  },
+  "consoleConfig": {
+    "enabled": true,
+    "outputSource": "LogFile",
+    "logFile": "StarRupture\\Saved\\Logs\\StarRupture.log",
+    "inputSource": "RconProtocol",
+    "printRconResponse": true,
+    "outputFilters": "",
+    "stopCommand": "",
+    "waitAfterStopCommand": 30000,
+    "screenCaptureTitleBar": false,
+    "screenCaptureQuality": 25,
+    "screenCaptureFPS": 10,
+    "screenCaptureAllowMouse": false,
+    "screenCaptureAllowKeys": false,
+    "screenCaptureMouseHardware": true
+  },
+  "ipPortAllocationConfig": {
+    "usePrimaryIpOnly": true,
+    "useDefaultPortsOnly": false,
+    "supportsIpv6": false,
+    "uniquePort": "Server",
+    "customPorts": [
+      {
+        "id": "GamePort",
+        "port": 7777,
+        "expression": "",
+        "description": "Game (UDP)",
+        "uriTemplate": null
+      },
+      {
+        "id": "QueryPort",
+        "port": 27015,
+        "expression": "",
+        "description": "Steam query (UDP) and RCON (TCP)",
+        "uriTemplate": null
+      },
+      {
+        "id": "RConPort",
+        "port": 27015,
+        "expression": "QueryPort",
+        "description": "RCON (TCP), always the query port",
+        "uriTemplate": null
+      }
+    ],
+    "portIncrement": 10
+  },
+  "fileAndDirectoryConfig": {
+    "relativeExecutable": "StarRupture\\Binaries\\Win64\\StarRuptureServerEOS-Win64-Shipping.exe",
+    "relativeWorkingDirectory": "",
+    "autoSetupFolderName": "starrupture",
+    "failOnMissingExecutable": true,
+    "externalDownloadEnable": false,
+    "externalDownloadUrl": "",
+    "externalDownloadFileName": null
+  },
+  "steamConfig": {
+    "steamUpdate": true,
+    "appId": 3809400,
+    "runAsServiceUser": false,
+    "branch": "public",
+    "branchPassword": null,
+    "storeId": 1631270,
+    "extraParameters": "",
+    "steamUsername": "anonymous",
+    "steamPassword": "",
+    "steamDownloadRetries": 5,
+    "updateAfterCreateOrReinstall": false,
+    "verifyAll": false,
+    "steamTool": "DepotDownloader"
+  },
+  "gameCommandlineConfig": {
+    "privateCommandline": "",
+    "privateCustomCommandline": ""
+  },
+  "commandlineConfig": {
+    "enableSelection": true,
+    "defaultCommandline": "-Log -Port=${GamePort} -MULTIHOME=${IPAddress} -RCWebControlDisable -RCWebInterfaceDisable ${SessionName} ${PlayerPassword} ${SaveGameInterval} -RconPort=${QueryPort} -RconPassword=${RconPassword}",
+    "defaultCustomCommandline": "-Log -Port=${GamePort} -MULTIHOME=${IPAddress} -RCWebControlDisable -RCWebInterfaceDisable ${SessionName} ${PlayerPassword} ${SaveGameInterval} -RconPort=${QueryPort} -RconPassword=${RconPassword}",
+    "predefinedCommandlines": [
+      {
+        "id": 1,
+        "name": "Default",
+        "commandLine": "-Log -Port=${GamePort} -MULTIHOME=${IPAddress} -RCWebControlDisable -RCWebInterfaceDisable ${SessionName} ${PlayerPassword} ${SaveGameInterval} -RconPort=${QueryPort} -RconPassword=${RconPassword}"
+      }
+    ]
+  },
+  "runAsConfig": {
+    "runAs": "TCAGame",
+    "specificUsername": "",
+    "specificPassword": "",
+    "interactWithDesktop": false,
+    "elevated": false
+  },
+  "identifier": "0e73ebd2-2a54-58d5-a4a2-db7468dc5f4c",
+  "hostingConfig": {
+    "role": "None",
+    "hostedGameIds": [],
+    "pendingHostedGames": [],
+    "maxHostedServices": 0
+  },
+  "hostedGames": [],
+  "hostedGameNames": [],
+  "gameVariables": [
+    {
+      "identifier": "e7aecab4-ca2c-4c07-b2b5-f30d823c258a",
+      "name": "SessionName",
+      "defaultValue": "StarRupture Server",
+      "required": true,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": true,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "-SessionName=\u0022${SessionName}\u0022",
+      "editor": {
+        "maxLength": 48,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^[A-Za-z0-9][A-Za-z0-9 _\\-]{0,47}$",
+        "inputType": 0,
+        "id": "SessionName",
+        "defaultValue": "StarRupture Server",
+        "label": "Server name",
+        "description": "Letters, numbers, spaces, - and _. It is also the name of the world: a new name starts a new world, the old one stays in Saved/SaveGames.",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-25T22:40:34.108777",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "eade589d-a987-4b3c-9120-16ecfa96a6f4",
+      "name": "PlayerPassword",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": true,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${PlayerPassword.ToString() == \u0022\u0022 ? \u0022\u0022 : \u0022-PlayerPassword=\u0022 \u002B PlayerPassword}",
+      "editor": {
+        "maxLength": 32,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^[A-Za-z0-9_\\-]{0,32}$",
+        "inputType": 0,
+        "id": "PlayerPassword",
+        "defaultValue": "",
+        "label": "Join password",
+        "description": "Leave empty for a public server. Letters, numbers, - and _.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-25T22:40:34.119509",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "ec783711-699b-425a-a603-ed9f31b4db10",
+      "name": "SaveGameInterval",
+      "defaultValue": "300",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": true,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "-SaveGameInterval=${SaveGameInterval}",
+      "editor": {
+        "decimals": 0,
+        "step": 1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 60,
+        "maxValue": 3600,
+        "id": "SaveGameInterval",
+        "defaultValue": "300",
+        "label": "Autosave every (seconds)",
+        "description": "",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-25T22:40:34.119572",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    }
+  ],
+  "configFiles": [
+    {
+      "id": 514,
+      "identifier": "677e887a-8420-438f-9aad-db39fb8103c5",
+      "relativePath": "StarRupture\\Binaries\\Win64\\ModLoader\\Plugins\\config\\ServerUtility.ini",
+      "description": "Server plugin settings (ServerUtility.ini)",
+      "template": "[General]\nEnabled=1\n\n[PluginSettings]\nMaxPlayers=${Slots}\nRemoteVulnerabilityPatch=1\n",
+      "order": 1,
+      "enableEditor": false,
+      "editor": []
+    }
+  ],
+  "fileSystemPermissions": [
+    {
+      "roleId": 2,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "additionalPermissions": [],
+        "customRootFolder": null
+      }
+    },
+    {
+      "roleId": 3,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "additionalPermissions": [],
+        "customRootFolder": null
+      }
+    }
+  ],
+  "gamesScripts": [
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "AfterServiceCreated",
+          "AfterServiceReinstalled",
+          "AfterSteamUpdate"
+        ],
+        "name": "Install the mod loader",
+        "description": "Installs or updates the StarRupture ModLoader and its ServerUtility plugin, which add RCON, the Steam query and passwords to the server.",
+        "code": "//refAssemblies: System.Net.Http.dll, System.Net.Primitives.dll, System.IO.Compression.dll, System.IO.Compression.ZipFile.dll, System.Security.Cryptography.dll, System.Text.Json.dll\nusing System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.IO.Compression;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Security.Cryptography;\nusing System.Text.Json;\nusing System.Threading.Tasks;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// The game itself has no RCON and no Steam query, and reads its passwords only from encrypted files. The\n// StarRupture ModLoader and its ServerUtility plugin (both open source, MIT) add all of that. Each download is\n// checked against the SHA-256 published with its release.\n// \u0022missing\u0022: only installs what is not there (before every start). \u0022latest\u0022: also updates (after a Steam update,\n// a create or a reinstall, and from the Update mod loader button), because a game update can need a newer loader.\nconst string mode = \u0022latest\u0022;\n\nvar root = Path.GetFullPath((string)ThisService.RootDirectory).TrimEnd(\u0027/\u0027, \u0027\\\\\u0027);\nvar bin = Path.Combine(root, \u0022StarRupture\u0022, \u0022Binaries\u0022, \u0022Win64\u0022);\nif (!File.Exists(Path.Combine(bin, \u0022StarRuptureServerEOS-Win64-Shipping.exe\u0022)))\n{\n    ScriptConsole.WriteLine((object)\u0022The game files are not installed yet.\u0022);\n    return;\n}\n\n// Name, repository, prefix of the release file, file that shows it is installed, known release (used when the\n// GitHub API does not answer) with its SHA-256.\nvar parts = new (string Name, string Repo, string Asset, string Folder, string Marker, string Tag, string Sha256)[]\n{\n    (\u0022StarRupture ModLoader\u0022, \u0022StarRupture-ModLoader\u0022, \u0022StarRupture-ModLoader-Server-\u0022, \u0022\u0022, \u0022ModLoader/StarRupture-ModLoader-Core.dll\u0022,\n        \u0022v1.28.1\u0022, \u0022025a6be2aa7b689237031e1e09d463ad95f117155dd3c02d4ee9989e80515ded\u0022),\n    (\u0022ServerUtility\u0022, \u0022StarRupture-Plugin-ServerUtility\u0022, \u0022ServerUtility-Server-\u0022, \u0022ModLoader\u0022, \u0022ModLoader/Plugins/ServerUtility.dll\u0022,\n        \u0022v0.20.0\u0022, \u002221b940a9e5399bb7ec3402a3407535b9020ba14dc57ced980d68acd83f5c3ebb\u0022),\n};\n\nvar versions = Path.Combine(bin, \u0022ModLoader\u0022, \u0022tcadmin-versions.txt\u0022);\nvar installed = new Dictionary\u003Cstring, string\u003E();\nif (File.Exists(versions))\n    foreach (var line in File.ReadAllLines(versions))\n    {\n        var at = line.IndexOf(\u0027=\u0027);\n        if (at \u003E 0) installed[line.Substring(0, at)] = line.Substring(at \u002B 1).Trim();\n    }\n\nvar changed = false;\nusing (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) })\n{\n    http.DefaultRequestHeaders.UserAgent.ParseAdd(\u0022game-server-panel\u0022);\n    foreach (var part in parts)\n    {\n        var present = File.Exists(Path.Combine(bin, part.Marker)) \u0026\u0026 File.Exists(Path.Combine(bin, \u0022dwmapi.dll\u0022));\n        if (present \u0026\u0026 mode == \u0022missing\u0022) continue;\n\n        var tag = part.Tag;\n        var sha256 = part.Sha256;\n        var url = \u0022https://github.com/StarRupture-ModLoader/\u0022 \u002B part.Repo \u002B \u0022/releases/download/\u0022 \u002B tag \u002B \u0022/\u0022 \u002B part.Asset \u002B tag \u002B \u0022.zip\u0022;\n        try\n        {\n            using (var release = JsonDocument.Parse(await http.GetStringAsync(\u0022https://api.github.com/repos/StarRupture-ModLoader/\u0022 \u002B part.Repo \u002B \u0022/releases/latest\u0022, ThisCancellationToken)))\n                foreach (var asset in release.RootElement.GetProperty(\u0022assets\u0022).EnumerateArray())\n                {\n                    var name = asset.GetProperty(\u0022name\u0022).GetString();\n                    var digest = asset.TryGetProperty(\u0022digest\u0022, out var d) ? d.GetString() : null;\n                    if (!name.StartsWith(part.Asset) || !name.EndsWith(\u0022.zip\u0022) || digest == null || !digest.StartsWith(\u0022sha256:\u0022)) continue;\n                    tag = release.RootElement.GetProperty(\u0022tag_name\u0022).GetString();\n                    sha256 = digest.Substring(7);\n                    url = asset.GetProperty(\u0022browser_download_url\u0022).GetString();\n                }\n        }\n        catch (Exception ex) when (ex is HttpRequestException || ex is JsonException || ex is KeyNotFoundException)\n        {\n            if (present)\n            {\n                ScriptConsole.WriteLine((object)(\u0022Could not look up the latest \u0022 \u002B part.Name \u002B \u0022 (\u0022 \u002B ex.Message \u002B \u0022); the installed one stays.\u0022));\n                continue;\n            }\n        }\n        if (present \u0026\u0026 installed.TryGetValue(part.Repo, out var current) \u0026\u0026 current == tag)\n        {\n            ScriptConsole.WriteLine((object)(part.Name \u002B \u0022 \u0022 \u002B tag \u002B \u0022 is up to date.\u0022));\n            continue;\n        }\n\n        var bytes = await http.GetByteArrayAsync(url, ThisCancellationToken);\n        if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(sha256, StringComparison.OrdinalIgnoreCase))\n            throw new Exception(\u0022The download of \u0022 \u002B part.Name \u002B \u0022 \u0022 \u002B tag \u002B \u0022 does not match its published SHA-256; it was not installed.\u0022);\n\n        var target = Path.GetFullPath(Path.Combine(bin, part.Folder)) \u002B Path.DirectorySeparatorChar;\n        using (var zip = new ZipArchive(new MemoryStream(bytes)))\n            foreach (var entry in zip.Entries)\n            {\n                if (entry.Name.Length == 0 || entry.Name.EndsWith(\u0022.pdb\u0022, StringComparison.OrdinalIgnoreCase)) continue;\n                var path = Path.GetFullPath(Path.Combine(target, entry.FullName));\n                if (!path.StartsWith(target, StringComparison.OrdinalIgnoreCase)) throw new Exception(\u0022Unexpected path in the archive: \u0022 \u002B entry.FullName);\n                try { entry.ExtractToFile(Writable(path), true); }\n                catch (IOException ex) { throw new Exception(\u0022Could not replace \u0022 \u002B entry.Name \u002B \u0022. Stop the server and try again. (\u0022 \u002B ex.Message \u002B \u0022)\u0022); }\n            }\n        installed[part.Repo] = tag;\n        changed = true;\n        ScriptConsole.WriteLine((object)(\u0022Installed \u0022 \u002B part.Name \u002B \u0022 \u0022 \u002B tag \u002B \u0022.\u0022));\n    }\n}\n\nif (changed) File.WriteAllLines(Writable(versions), installed.Select(p =\u003E p.Key \u002B \u0022=\u0022 \u002B p.Value));\n\n// New plugins are off until their config file says otherwise. The player limit always follows the slots of the service.\nvar config = Path.Combine(bin, \u0022ModLoader\u0022, \u0022Plugins\u0022, \u0022config\u0022, \u0022ServerUtility.ini\u0022);\nvar before = File.Exists(config) ? File.ReadAllText(config) : \u0022[General]\\r\\nEnabled=1\\r\\n\\r\\n[PluginSettings]\\r\\nMaxPlayers=0\\r\\n\u0022;\nvar after = System.Text.RegularExpressions.Regex.Replace(before, @\u0022(?m)^MaxPlayers[ \\t]*=[^\\r\\n]*\u0022, \u0022MaxPlayers=\u0022 \u002B ThisService.Slots);\nif (!File.Exists(config) || after != before) File.WriteAllText(Writable(config), after);\n\n// This runs with the rights of the panel on Linux: never write through a link somebody put into the service folder.\nstring Writable(string path)\n{\n    for (var dir = Path.GetDirectoryName(path); dir.Length \u003E root.Length; dir = Path.GetDirectoryName(dir))\n        if (new DirectoryInfo(dir).LinkTarget != null) throw new Exception(\u0022The folder \u0022 \u002B dir \u002B \u0022 is a link; remove it and try again.\u0022);\n    Directory.CreateDirectory(Path.GetDirectoryName(path));\n    if (new FileInfo(path).LinkTarget != null) File.Delete(path);\n    return path;\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 1,
+        "icon": "\u003Cpath d=\u0022M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "8496c41c-b734-506a-b95b-1e547bc4e409"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "BeforeServiceStarted"
+        ],
+        "name": "Check the mod loader",
+        "description": "Puts the mod loader back before a start when its files are missing.",
+        "code": "//refAssemblies: System.Net.Http.dll, System.Net.Primitives.dll, System.IO.Compression.dll, System.IO.Compression.ZipFile.dll, System.Security.Cryptography.dll, System.Text.Json.dll\nusing System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.IO.Compression;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Security.Cryptography;\nusing System.Text.Json;\nusing System.Threading.Tasks;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// The game itself has no RCON and no Steam query, and reads its passwords only from encrypted files. The\n// StarRupture ModLoader and its ServerUtility plugin (both open source, MIT) add all of that. Each download is\n// checked against the SHA-256 published with its release.\n// \u0022missing\u0022: only installs what is not there (before every start). \u0022latest\u0022: also updates (after a Steam update,\n// a create or a reinstall, and from the Update mod loader button), because a game update can need a newer loader.\nconst string mode = \u0022missing\u0022;\n\nvar root = Path.GetFullPath((string)ThisService.RootDirectory).TrimEnd(\u0027/\u0027, \u0027\\\\\u0027);\nvar bin = Path.Combine(root, \u0022StarRupture\u0022, \u0022Binaries\u0022, \u0022Win64\u0022);\nif (!File.Exists(Path.Combine(bin, \u0022StarRuptureServerEOS-Win64-Shipping.exe\u0022)))\n{\n    ScriptConsole.WriteLine((object)\u0022The game files are not installed yet.\u0022);\n    return;\n}\n\n// Name, repository, prefix of the release file, file that shows it is installed, known release (used when the\n// GitHub API does not answer) with its SHA-256.\nvar parts = new (string Name, string Repo, string Asset, string Folder, string Marker, string Tag, string Sha256)[]\n{\n    (\u0022StarRupture ModLoader\u0022, \u0022StarRupture-ModLoader\u0022, \u0022StarRupture-ModLoader-Server-\u0022, \u0022\u0022, \u0022ModLoader/StarRupture-ModLoader-Core.dll\u0022,\n        \u0022v1.28.1\u0022, \u0022025a6be2aa7b689237031e1e09d463ad95f117155dd3c02d4ee9989e80515ded\u0022),\n    (\u0022ServerUtility\u0022, \u0022StarRupture-Plugin-ServerUtility\u0022, \u0022ServerUtility-Server-\u0022, \u0022ModLoader\u0022, \u0022ModLoader/Plugins/ServerUtility.dll\u0022,\n        \u0022v0.20.0\u0022, \u002221b940a9e5399bb7ec3402a3407535b9020ba14dc57ced980d68acd83f5c3ebb\u0022),\n};\n\nvar versions = Path.Combine(bin, \u0022ModLoader\u0022, \u0022tcadmin-versions.txt\u0022);\nvar installed = new Dictionary\u003Cstring, string\u003E();\nif (File.Exists(versions))\n    foreach (var line in File.ReadAllLines(versions))\n    {\n        var at = line.IndexOf(\u0027=\u0027);\n        if (at \u003E 0) installed[line.Substring(0, at)] = line.Substring(at \u002B 1).Trim();\n    }\n\nvar changed = false;\nusing (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) })\n{\n    http.DefaultRequestHeaders.UserAgent.ParseAdd(\u0022game-server-panel\u0022);\n    foreach (var part in parts)\n    {\n        var present = File.Exists(Path.Combine(bin, part.Marker)) \u0026\u0026 File.Exists(Path.Combine(bin, \u0022dwmapi.dll\u0022));\n        if (present \u0026\u0026 mode == \u0022missing\u0022) continue;\n\n        var tag = part.Tag;\n        var sha256 = part.Sha256;\n        var url = \u0022https://github.com/StarRupture-ModLoader/\u0022 \u002B part.Repo \u002B \u0022/releases/download/\u0022 \u002B tag \u002B \u0022/\u0022 \u002B part.Asset \u002B tag \u002B \u0022.zip\u0022;\n        try\n        {\n            using (var release = JsonDocument.Parse(await http.GetStringAsync(\u0022https://api.github.com/repos/StarRupture-ModLoader/\u0022 \u002B part.Repo \u002B \u0022/releases/latest\u0022, ThisCancellationToken)))\n                foreach (var asset in release.RootElement.GetProperty(\u0022assets\u0022).EnumerateArray())\n                {\n                    var name = asset.GetProperty(\u0022name\u0022).GetString();\n                    var digest = asset.TryGetProperty(\u0022digest\u0022, out var d) ? d.GetString() : null;\n                    if (!name.StartsWith(part.Asset) || !name.EndsWith(\u0022.zip\u0022) || digest == null || !digest.StartsWith(\u0022sha256:\u0022)) continue;\n                    tag = release.RootElement.GetProperty(\u0022tag_name\u0022).GetString();\n                    sha256 = digest.Substring(7);\n                    url = asset.GetProperty(\u0022browser_download_url\u0022).GetString();\n                }\n        }\n        catch (Exception ex) when (ex is HttpRequestException || ex is JsonException || ex is KeyNotFoundException)\n        {\n            if (present)\n            {\n                ScriptConsole.WriteLine((object)(\u0022Could not look up the latest \u0022 \u002B part.Name \u002B \u0022 (\u0022 \u002B ex.Message \u002B \u0022); the installed one stays.\u0022));\n                continue;\n            }\n        }\n        if (present \u0026\u0026 installed.TryGetValue(part.Repo, out var current) \u0026\u0026 current == tag)\n        {\n            ScriptConsole.WriteLine((object)(part.Name \u002B \u0022 \u0022 \u002B tag \u002B \u0022 is up to date.\u0022));\n            continue;\n        }\n\n        var bytes = await http.GetByteArrayAsync(url, ThisCancellationToken);\n        if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(sha256, StringComparison.OrdinalIgnoreCase))\n            throw new Exception(\u0022The download of \u0022 \u002B part.Name \u002B \u0022 \u0022 \u002B tag \u002B \u0022 does not match its published SHA-256; it was not installed.\u0022);\n\n        var target = Path.GetFullPath(Path.Combine(bin, part.Folder)) \u002B Path.DirectorySeparatorChar;\n        using (var zip = new ZipArchive(new MemoryStream(bytes)))\n            foreach (var entry in zip.Entries)\n            {\n                if (entry.Name.Length == 0 || entry.Name.EndsWith(\u0022.pdb\u0022, StringComparison.OrdinalIgnoreCase)) continue;\n                var path = Path.GetFullPath(Path.Combine(target, entry.FullName));\n                if (!path.StartsWith(target, StringComparison.OrdinalIgnoreCase)) throw new Exception(\u0022Unexpected path in the archive: \u0022 \u002B entry.FullName);\n                try { entry.ExtractToFile(Writable(path), true); }\n                catch (IOException ex) { throw new Exception(\u0022Could not replace \u0022 \u002B entry.Name \u002B \u0022. Stop the server and try again. (\u0022 \u002B ex.Message \u002B \u0022)\u0022); }\n            }\n        installed[part.Repo] = tag;\n        changed = true;\n        ScriptConsole.WriteLine((object)(\u0022Installed \u0022 \u002B part.Name \u002B \u0022 \u0022 \u002B tag \u002B \u0022.\u0022));\n    }\n}\n\nif (changed) File.WriteAllLines(Writable(versions), installed.Select(p =\u003E p.Key \u002B \u0022=\u0022 \u002B p.Value));\n\n// New plugins are off until their config file says otherwise. The player limit always follows the slots of the service.\nvar config = Path.Combine(bin, \u0022ModLoader\u0022, \u0022Plugins\u0022, \u0022config\u0022, \u0022ServerUtility.ini\u0022);\nvar before = File.Exists(config) ? File.ReadAllText(config) : \u0022[General]\\r\\nEnabled=1\\r\\n\\r\\n[PluginSettings]\\r\\nMaxPlayers=0\\r\\n\u0022;\nvar after = System.Text.RegularExpressions.Regex.Replace(before, @\u0022(?m)^MaxPlayers[ \\t]*=[^\\r\\n]*\u0022, \u0022MaxPlayers=\u0022 \u002B ThisService.Slots);\nif (!File.Exists(config) || after != before) File.WriteAllText(Writable(config), after);\n\n// This runs with the rights of the panel on Linux: never write through a link somebody put into the service folder.\nstring Writable(string path)\n{\n    for (var dir = Path.GetDirectoryName(path); dir.Length \u003E root.Length; dir = Path.GetDirectoryName(dir))\n        if (new DirectoryInfo(dir).LinkTarget != null) throw new Exception(\u0022The folder \u0022 \u002B dir \u002B \u0022 is a link; remove it and try again.\u0022);\n    Directory.CreateDirectory(Path.GetDirectoryName(path));\n    if (new FileInfo(path).LinkTarget != null) File.Delete(path);\n    return path;\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 2,
+        "icon": "\u003Cpath d=\u0022M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "f772bfe6-dd15-594c-8791-a53d4002d3e8"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "BeforeServiceStopped"
+        ],
+        "name": "Save and shut down",
+        "description": "Saves the world and shuts the server down over RCON before the panel stops it.",
+        "code": "//refAssemblies: System.Diagnostics.Process.dll, System.Net.Sockets.dll, System.Net.Primitives.dll\nusing System;\nusing System.Collections.Generic;\nusing System.Diagnostics;\nusing System.IO;\nusing System.Linq;\nusing System.Threading.Tasks;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// Graceful stop over RCON: \u0022save\u0022, wait for the new save file, then \u0022stop\u0022 and wait for the process to exit.\n// \u0022stop\u0022 alone (and closing the process) does not save: everything since the last save would be lost.\nconst string binary = \u0022StarRuptureServerEOS-Win64-Shipping\u0022;\nconst int maxWaitSeconds = 120;\n\nvar rootPath = Path.GetFullPath((string)ThisService.RootDirectory).TrimEnd(\u0027/\u0027, \u0027\\\\\u0027);\nvar root = rootPath \u002B Path.DirectorySeparatorChar;\nvar rootSlash = rootPath.Replace(\u0027\\\\\u0027, \u0027/\u0027) \u002B \u0022/\u0022;\n\nList\u003Cint\u003E ServerPids()\n{\n    var pids = new List\u003Cint\u003E();\n    if (System.OperatingSystem.IsWindows())\n    {\n        foreach (var p in Process.GetProcessesByName(binary))\n        {\n            try { if (p.MainModule.FileName.StartsWith(root, StringComparison.OrdinalIgnoreCase)) pids.Add(p.Id); }\n            catch { } // exited meanwhile\n        }\n        return pids;\n    }\n    // Wine shows the executable as Z:\\\u003Croot\u003E\\...\\\u003Cbinary\u003E.exe in the command line.\n    foreach (var dir in Directory.EnumerateDirectories(\u0022/proc\u0022))\n    {\n        if (!int.TryParse(Path.GetFileName(dir), out var pid)) continue;\n        try\n        {\n            var args = File.ReadAllText(Path.Combine(dir, \u0022cmdline\u0022)).Replace(\u0027\\0\u0027, \u0027 \u0027).Replace(\u0027\\\\\u0027, \u0027/\u0027);\n            if (args.Contains(binary \u002B \u0022.exe\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026 args.Contains(rootSlash, StringComparison.Ordinal)\n                \u0026\u0026 !args.Contains(\u0022start.exe\u0022, StringComparison.OrdinalIgnoreCase))\n                pids.Add(pid);\n        }\n        catch { } // gone meanwhile\n    }\n    return pids;\n}\n\n// The game updates its online session once the world is up. The log starts new with every start of the server.\nbool WorldLoaded()\n{\n    var log = Path.Combine(root, \u0022StarRupture\u0022, \u0022Saved\u0022, \u0022Logs\u0022, \u0022StarRupture.log\u0022);\n    if (!File.Exists(log)) return false;\n    using (var reader = new StreamReader(new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)))\n        while (reader.ReadLine() is string line)\n            if (line.Contains(\u0022OnUpdateSessionComplete\u0022)) return true;\n    return false;\n}\n\nif (ServerPids().Count == 0)\n{\n    ScriptConsole.WriteLine((object)\u0022The server is not running.\u0022);\n    return;\n}\n\ntry\n{\n    var password = ThisService.Variables.ContainsKey(\u0022RconPassword\u0022) ? Convert.ToString(ThisService.Variables[\u0022RconPassword\u0022]) : string.Empty;\n    using (var client = RconConnect(Convert.ToString(ThisService.IPAddress), Convert.ToInt32(ThisService.QueryPort), password, 10000))\n    {\n        // Saving before the world has loaded would replace the real save with an empty one.\n        if (WorldLoaded())\n        {\n            var started = DateTime.UtcNow.AddSeconds(-2);\n            ScriptConsole.WriteLine((object)(\u0022Saving the world: \u0022 \u002B RconCommand(client, \u0022save\u0022, 60000)));\n            var saves = Path.Combine(root, \u0022StarRupture\u0022, \u0022Saved\u0022, \u0022SaveGames\u0022);\n            var saved = false;\n            for (var i = 0; i \u003C 30 \u0026\u0026 !saved; i\u002B\u002B)\n            {\n                await Task.Delay(1000, ThisCancellationToken);\n                saved = Directory.Exists(saves) \u0026\u0026 Directory.EnumerateFiles(saves, \u0022*.sav\u0022, SearchOption.AllDirectories).Any(f =\u003E File.GetLastWriteTimeUtc(f) \u003E= started);\n            }\n            if (!saved) ScriptConsole.WriteLine((object)\u0022No new save file appeared; the last save stays the newest one.\u0022);\n        }\n        else ScriptConsole.WriteLine((object)\u0022The world is still loading, so there is nothing to save.\u0022);\n        RconCommand(client, \u0022stop\u0022, 5000);\n        ScriptConsole.WriteLine((object)\u0022Asked the server to shut down.\u0022);\n    }\n}\ncatch (Exception ex)\n{\n    ScriptConsole.WriteLine((object)(\u0022RCON is not available (\u0022 \u002B ex.Message \u002B \u0022); the panel stops the server. RCON starts once the world has loaded.\u0022));\n    return;\n}\nfor (var second = 1; second \u003C= maxWaitSeconds; second\u002B\u002B)\n{\n    await Task.Delay(1000, ThisCancellationToken);\n    if (ServerPids().Count == 0)\n    {\n        ScriptConsole.WriteLine((object)(\u0022The server shut down after \u0022 \u002B second \u002B \u0022 s.\u0022));\n        return;\n    }\n}\nScriptConsole.WriteLine((object)(\u0022The server did not exit within \u0022 \u002B maxWaitSeconds \u002B \u0022 s; the panel stops it now.\u0022));\n\n// Source RCON client (blocking calls: async local functions do not work in panel scripts).\nbyte[] RconPacket(int id, int type, string body)\n{\n    var payload = System.Text.Encoding.UTF8.GetBytes(body ?? string.Empty);\n    var packet = new byte[14 \u002B payload.Length];\n    BitConverter.GetBytes(10 \u002B payload.Length).CopyTo(packet, 0);\n    BitConverter.GetBytes(id).CopyTo(packet, 4);\n    BitConverter.GetBytes(type).CopyTo(packet, 8);\n    payload.CopyTo(packet, 12);\n    return packet;\n}\n\nbool RconReadExactly(System.Net.Sockets.NetworkStream stream, byte[] buffer, int count)\n{\n    var read = 0;\n    while (read \u003C count)\n    {\n        var n = stream.Read(buffer, read, count - read);\n        if (n \u003C= 0) return false;\n        read \u002B= n;\n    }\n    return true;\n}\n\n// One packet (id, type, body) or null when nothing arrives within the socket\u0027s receive timeout.\nTuple\u003Cint, int, string\u003E RconRead(System.Net.Sockets.TcpClient client)\n{\n    try\n    {\n        var stream = client.GetStream();\n        var header = new byte[4];\n        if (!RconReadExactly(stream, header, 4)) return null;\n        var size = BitConverter.ToInt32(header, 0);\n        if (size \u003C 10 || size \u003E 1 \u003C\u003C 20) throw new Exception(\u0022Invalid RCON packet size \u0022 \u002B size \u002B \u0022.\u0022);\n        var data = new byte[size];\n        if (!RconReadExactly(stream, data, size)) return null;\n        var id = BitConverter.ToInt32(data, 0);\n        var type = BitConverter.ToInt32(data, 4);\n        var body = System.Text.Encoding.UTF8.GetString(data, 8, size - 10);\n        return Tuple.Create(id, type, body);\n    }\n    catch (System.IO.IOException) { return null; } // receive timeout\n}\n\n// Connects and authenticates; throws with a readable message on failure.\nSystem.Net.Sockets.TcpClient RconConnect(string host, int port, string password, int timeoutMs)\n{\n    var client = new System.Net.Sockets.TcpClient();\n    if (!client.ConnectAsync(host, port).Wait(timeoutMs)) { client.Dispose(); throw new Exception(\u0022RCON \u0022 \u002B host \u002B \u0022:\u0022 \u002B port \u002B \u0022 did not answer.\u0022); }\n    client.ReceiveTimeout = timeoutMs; client.SendTimeout = timeoutMs;\n    var auth = RconPacket(7, 3, password);\n    client.GetStream().Write(auth, 0, auth.Length);\n    while (true)\n    {\n        var packet = RconRead(client);\n        if (packet == null) { client.Dispose(); throw new Exception(\u0022RCON login timed out.\u0022); }\n        if (packet.Item2 != 2) continue; // an empty response value comes before the auth response\n        if (packet.Item1 == -1) { client.Dispose(); throw new Exception(\u0022RCON refused the password.\u0022); }\n        return client;\n    }\n}\n\n// Sends one command and returns its reply (\u0022\u0022 when the server sends none within firstMs).\nstring RconCommand(System.Net.Sockets.TcpClient client, string command, int firstMs)\n{\n    var packet = RconPacket(9, 2, command);\n    client.GetStream().Write(packet, 0, packet.Length);\n    var reply = new System.Text.StringBuilder();\n    client.ReceiveTimeout = firstMs;\n    var first = RconRead(client);\n    if (first == null) return string.Empty;\n    reply.Append(first.Item3);\n    client.ReceiveTimeout = 400;\n    while (true)\n    {\n        var next = RconRead(client);\n        if (next == null) break;\n        reply.Append(next.Item3);\n    }\n    return reply.ToString().Replace(\u0022\\0\u0022, string.Empty).TrimEnd();\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": true,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 4,
+        "icon": "\u003Cpath d=\u0022M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "45f21b3e-9037-5e26-917e-d597e2a30710"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "AfterModInstall"
+        ],
+        "name": "Turn on installed plugins",
+        "description": "Enables a mod loader plugin after it is installed from the Mods page (new plugins are off by default).",
+        "code": "using System;\nusing System.Collections.Generic;\nusing System.IO;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// The mod loader leaves a new plugin off until its config file says Enabled=1. Turn on every plugin that has no\n// config file yet; a plugin the owner switched off in its config file stays off.\nvar root = Path.GetFullPath((string)ThisService.RootDirectory).TrimEnd(\u0027/\u0027, \u0027\\\\\u0027);\nvar plugins = Path.Combine(root, \u0022StarRupture\u0022, \u0022Binaries\u0022, \u0022Win64\u0022, \u0022ModLoader\u0022, \u0022Plugins\u0022);\nif (!Directory.Exists(plugins)) return;\nvar config = Path.Combine(plugins, \u0022config\u0022);\n// This runs with the rights of the panel on Linux: never write through a link somebody put into the service folder.\nfor (var dir = config; dir.Length \u003E root.Length; dir = Path.GetDirectoryName(dir))\n    if (new DirectoryInfo(dir).LinkTarget != null) throw new Exception(\u0022The folder \u0022 \u002B dir \u002B \u0022 is a link; remove it and try again.\u0022);\nDirectory.CreateDirectory(config);\nforeach (var dll in Directory.GetFiles(plugins, \u0022*.dll\u0022))\n{\n    var ini = Path.Combine(config, Path.GetFileNameWithoutExtension(dll) \u002B \u0022.ini\u0022);\n    if (File.Exists(ini) || new FileInfo(ini).LinkTarget != null) continue;\n    File.WriteAllText(ini, \u0022[General]\\r\\nEnabled=1\\r\\n\u0022);\n    ScriptConsole.WriteLine((object)(\u0022Turned on \u0022 \u002B Path.GetFileNameWithoutExtension(dll) \u002B \u0022.\u0022));\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 5,
+        "icon": "\u003Cpath d=\u0022M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "97076902-0342-5296-83c4-24badd75cc04"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "BeforeServiceStarted"
+        ],
+        "name": "Set the join password",
+        "description": "Writes the join password to PlayerPassword.json, encrypted on this machine with the public key of the game.",
+        "code": "//refAssemblies: System.Security.Cryptography.dll\nusing System;\nusing System.IO;\nusing System.Linq;\nusing System.Security.Cryptography;\nusing System.Text;\nusing System.Text.RegularExpressions;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// The game reads the join password from PlayerPassword.json, encrypted with the public key that is built into the\n// server program. This writes that file before every start from -PlayerPassword= on the command line (the game itself\n// ignores that parameter), so the password never leaves this machine. No password: the file is removed.\nvar root = Path.GetFullPath((string)ThisService.RootDirectory).TrimEnd(\u0027/\u0027, \u0027\\\\\u0027);\nvar match = Regex.Match(Convert.ToString(ThisService.Commandline) ?? \u0022\u0022, \u0022-PlayerPassword=\\\u0022?([^\\\\s\\\u0022]\u002B)\u0022);\nWrite(\u0022PlayerPassword.json\u0022, match.Success ? match.Groups[1].Value : \u0022\u0022);\n\nvoid Write(string name, string password)\n{\n    var path = Path.Combine(root, name);\n    // Deleted first: this runs with the rights of the panel on Linux and must not write through a link.\n    File.Delete(path);\n    if (password.Length == 0) return;\n    using (var rsa = RSA.Create())\n    {\n        rsa.ImportParameters(new RSAParameters { Exponent = new byte[] { 1, 0, 1 }, Modulus = Modulus() });\n        var token = Convert.ToBase64String(rsa.Encrypt(Encoding.UTF8.GetBytes(password), RSAEncryptionPadding.Pkcs1));\n        File.WriteAllText(path, \u0022{\\\u0022password\\\u0022:\\\u0022\u0022 \u002B token \u002B \u0022\\\u0022}\u0022);\n    }\n    ScriptConsole.WriteLine((object)\u0022The join password is set.\u0022);\n}\n\n// The key follows the text \u0022PlayerPassword.json\u0022 in the program: the exponent (AQAB), then two base64 texts of 684\n// characters (UTF-16), of which the second is the public modulus, lowest byte first.\nbyte[] Modulus()\n{\n    var program = Path.Combine(root, \u0022StarRupture\u0022, \u0022Binaries\u0022, \u0022Win64\u0022, \u0022StarRuptureServerEOS-Win64-Shipping.exe\u0022);\n    var anchor = Encoding.ASCII.GetBytes(\u0022PlayerPassword.json\\0\u0022);\n    const int tail = 4096;\n    var buffer = new byte[4 * 1024 * 1024 \u002B tail];\n    using (var file = new FileStream(program, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))\n    {\n        var kept = 0;\n        while (true)\n        {\n            var read = file.ReadAtLeast(buffer.AsSpan(kept), buffer.Length - kept, false);\n            var length = kept \u002B read;\n            var at = buffer.AsSpan(0, length).IndexOf(anchor);\n            if (at \u003E= 0 \u0026\u0026 (at \u002B tail \u003C= length || read == 0))\n            {\n                var text = Encoding.Latin1.GetString(buffer, at, Math.Min(tail, length - at));\n                var keys = Regex.Matches(text, \u0022(?:[A-Za-z0-9\u002B/=]\\0){684}\u0022);\n                if (keys.Count \u003E= 2)\n                {\n                    var modulus = Convert.FromBase64String(keys[1].Value.Replace(\u0022\\0\u0022, \u0022\u0022));\n                    Array.Reverse(modulus);\n                    if (modulus.Length == 512 \u0026\u0026 modulus[0] \u003E= 128) return modulus;\n                }\n                break;\n            }\n            if (read == 0) break;\n            kept = Math.Min(tail, length);\n            Array.Copy(buffer, length - kept, buffer, 0, kept);\n        }\n    }\n    throw new Exception(\u0022The join password could not be set: this version of the game stores its key differently. Clear the password to start the server without one.\u0022);\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 3,
+        "icon": "\u003Cpath d=\u0022M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "36e656e7-f284-53d1-964a-3c3d254911f9"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "CustomServiceAction"
+        ],
+        "name": "Update the mod loader",
+        "description": "Installs the newest mod loader and server plugin. Use it when query and console stop working after a game update. The server is stopped while it runs.",
+        "code": "//refAssemblies: System.Net.Http.dll, System.Net.Primitives.dll, System.IO.Compression.dll, System.IO.Compression.ZipFile.dll, System.Security.Cryptography.dll, System.Text.Json.dll\nusing System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.IO.Compression;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Security.Cryptography;\nusing System.Text.Json;\nusing System.Threading.Tasks;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// The game itself has no RCON and no Steam query, and reads its passwords only from encrypted files. The\n// StarRupture ModLoader and its ServerUtility plugin (both open source, MIT) add all of that. Each download is\n// checked against the SHA-256 published with its release.\n// \u0022missing\u0022: only installs what is not there (before every start). \u0022latest\u0022: also updates (after a Steam update,\n// a create or a reinstall, and from the Update mod loader button), because a game update can need a newer loader.\nconst string mode = \u0022latest\u0022;\n\nvar root = Path.GetFullPath((string)ThisService.RootDirectory).TrimEnd(\u0027/\u0027, \u0027\\\\\u0027);\nvar bin = Path.Combine(root, \u0022StarRupture\u0022, \u0022Binaries\u0022, \u0022Win64\u0022);\nif (!File.Exists(Path.Combine(bin, \u0022StarRuptureServerEOS-Win64-Shipping.exe\u0022)))\n{\n    ScriptConsole.WriteLine((object)\u0022The game files are not installed yet.\u0022);\n    return;\n}\n\n// Name, repository, prefix of the release file, file that shows it is installed, known release (used when the\n// GitHub API does not answer) with its SHA-256.\nvar parts = new (string Name, string Repo, string Asset, string Folder, string Marker, string Tag, string Sha256)[]\n{\n    (\u0022StarRupture ModLoader\u0022, \u0022StarRupture-ModLoader\u0022, \u0022StarRupture-ModLoader-Server-\u0022, \u0022\u0022, \u0022ModLoader/StarRupture-ModLoader-Core.dll\u0022,\n        \u0022v1.28.1\u0022, \u0022025a6be2aa7b689237031e1e09d463ad95f117155dd3c02d4ee9989e80515ded\u0022),\n    (\u0022ServerUtility\u0022, \u0022StarRupture-Plugin-ServerUtility\u0022, \u0022ServerUtility-Server-\u0022, \u0022ModLoader\u0022, \u0022ModLoader/Plugins/ServerUtility.dll\u0022,\n        \u0022v0.20.0\u0022, \u002221b940a9e5399bb7ec3402a3407535b9020ba14dc57ced980d68acd83f5c3ebb\u0022),\n};\n\nvar versions = Path.Combine(bin, \u0022ModLoader\u0022, \u0022tcadmin-versions.txt\u0022);\nvar installed = new Dictionary\u003Cstring, string\u003E();\nif (File.Exists(versions))\n    foreach (var line in File.ReadAllLines(versions))\n    {\n        var at = line.IndexOf(\u0027=\u0027);\n        if (at \u003E 0) installed[line.Substring(0, at)] = line.Substring(at \u002B 1).Trim();\n    }\n\nvar changed = false;\nusing (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) })\n{\n    http.DefaultRequestHeaders.UserAgent.ParseAdd(\u0022game-server-panel\u0022);\n    foreach (var part in parts)\n    {\n        var present = File.Exists(Path.Combine(bin, part.Marker)) \u0026\u0026 File.Exists(Path.Combine(bin, \u0022dwmapi.dll\u0022));\n        if (present \u0026\u0026 mode == \u0022missing\u0022) continue;\n\n        var tag = part.Tag;\n        var sha256 = part.Sha256;\n        var url = \u0022https://github.com/StarRupture-ModLoader/\u0022 \u002B part.Repo \u002B \u0022/releases/download/\u0022 \u002B tag \u002B \u0022/\u0022 \u002B part.Asset \u002B tag \u002B \u0022.zip\u0022;\n        try\n        {\n            using (var release = JsonDocument.Parse(await http.GetStringAsync(\u0022https://api.github.com/repos/StarRupture-ModLoader/\u0022 \u002B part.Repo \u002B \u0022/releases/latest\u0022, ThisCancellationToken)))\n                foreach (var asset in release.RootElement.GetProperty(\u0022assets\u0022).EnumerateArray())\n                {\n                    var name = asset.GetProperty(\u0022name\u0022).GetString();\n                    var digest = asset.TryGetProperty(\u0022digest\u0022, out var d) ? d.GetString() : null;\n                    if (!name.StartsWith(part.Asset) || !name.EndsWith(\u0022.zip\u0022) || digest == null || !digest.StartsWith(\u0022sha256:\u0022)) continue;\n                    tag = release.RootElement.GetProperty(\u0022tag_name\u0022).GetString();\n                    sha256 = digest.Substring(7);\n                    url = asset.GetProperty(\u0022browser_download_url\u0022).GetString();\n                }\n        }\n        catch (Exception ex) when (ex is HttpRequestException || ex is JsonException || ex is KeyNotFoundException)\n        {\n            if (present)\n            {\n                ScriptConsole.WriteLine((object)(\u0022Could not look up the latest \u0022 \u002B part.Name \u002B \u0022 (\u0022 \u002B ex.Message \u002B \u0022); the installed one stays.\u0022));\n                continue;\n            }\n        }\n        if (present \u0026\u0026 installed.TryGetValue(part.Repo, out var current) \u0026\u0026 current == tag)\n        {\n            ScriptConsole.WriteLine((object)(part.Name \u002B \u0022 \u0022 \u002B tag \u002B \u0022 is up to date.\u0022));\n            continue;\n        }\n\n        var bytes = await http.GetByteArrayAsync(url, ThisCancellationToken);\n        if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(sha256, StringComparison.OrdinalIgnoreCase))\n            throw new Exception(\u0022The download of \u0022 \u002B part.Name \u002B \u0022 \u0022 \u002B tag \u002B \u0022 does not match its published SHA-256; it was not installed.\u0022);\n\n        var target = Path.GetFullPath(Path.Combine(bin, part.Folder)) \u002B Path.DirectorySeparatorChar;\n        using (var zip = new ZipArchive(new MemoryStream(bytes)))\n            foreach (var entry in zip.Entries)\n            {\n                if (entry.Name.Length == 0 || entry.Name.EndsWith(\u0022.pdb\u0022, StringComparison.OrdinalIgnoreCase)) continue;\n                var path = Path.GetFullPath(Path.Combine(target, entry.FullName));\n                if (!path.StartsWith(target, StringComparison.OrdinalIgnoreCase)) throw new Exception(\u0022Unexpected path in the archive: \u0022 \u002B entry.FullName);\n                try { entry.ExtractToFile(Writable(path), true); }\n                catch (IOException ex) { throw new Exception(\u0022Could not replace \u0022 \u002B entry.Name \u002B \u0022. Stop the server and try again. (\u0022 \u002B ex.Message \u002B \u0022)\u0022); }\n            }\n        installed[part.Repo] = tag;\n        changed = true;\n        ScriptConsole.WriteLine((object)(\u0022Installed \u0022 \u002B part.Name \u002B \u0022 \u0022 \u002B tag \u002B \u0022.\u0022));\n    }\n}\n\nif (changed) File.WriteAllLines(Writable(versions), installed.Select(p =\u003E p.Key \u002B \u0022=\u0022 \u002B p.Value));\n\n// New plugins are off until their config file says otherwise. The player limit always follows the slots of the service.\nvar config = Path.Combine(bin, \u0022ModLoader\u0022, \u0022Plugins\u0022, \u0022config\u0022, \u0022ServerUtility.ini\u0022);\nvar before = File.Exists(config) ? File.ReadAllText(config) : \u0022[General]\\r\\nEnabled=1\\r\\n\\r\\n[PluginSettings]\\r\\nMaxPlayers=0\\r\\n\u0022;\nvar after = System.Text.RegularExpressions.Regex.Replace(before, @\u0022(?m)^MaxPlayers[ \\t]*=[^\\r\\n]*\u0022, \u0022MaxPlayers=\u0022 \u002B ThisService.Slots);\nif (!File.Exists(config) || after != before) File.WriteAllText(Writable(config), after);\n\n// This runs with the rights of the panel on Linux: never write through a link somebody put into the service folder.\nstring Writable(string path)\n{\n    for (var dir = Path.GetDirectoryName(path); dir.Length \u003E root.Length; dir = Path.GetDirectoryName(dir))\n        if (new DirectoryInfo(dir).LinkTarget != null) throw new Exception(\u0022The folder \u0022 \u002B dir \u002B \u0022 is a link; remove it and try again.\u0022);\n    Directory.CreateDirectory(Path.GetDirectoryName(path));\n    if (new FileInfo(path).LinkTarget != null) File.Delete(path);\n    return path;\n}\n",
+        "runImpersonated": false,
+        "stopService": true,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 6,
+        "icon": "\u003Cpath d=\u0022M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [
+          {
+            "roleId": 3
+          },
+          {
+            "roleId": 2
+          }
+        ],
+        "editor": [],
+        "translations": [],
+        "identifier": "68256d00-18a4-5309-be44-23534c2ee58f"
+      }
+    }
+  ],
+  "customModProviderConfigs": [],
+  "gamesCustomLinks": [],
+  "updates": [],
+  "createdDate": "2026-12-25T22:40:34.099936",
+  "modifiedDate": null,
+  "metadata": {},
+  "backupConfig": {
+    "enabled": true,
+    "backupType": "Full",
+    "compressBackup": true,
+    "stopServiceBeforeBackup": true,
+    "includedPaths": [
+      "StarRupture/Saved/SaveGames/**/*"
+    ],
+    "excludedPaths": [],
+    "maxBackupCount": null,
+    "maxBackupSpace": null
+  },
+  "rolePermissions": [
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    }
+  ],
+  "mods": [
+    {
+      "name": "KeepTicking",
+      "groupName": "Mod loader plugins",
+      "comments": "Keeps the factories running while nobody is online. Without it the server pauses when the last player leaves.",
+      "homepageUrl": "https://github.com/StarRupture-ModLoader/StarRupture-Plugin-KeepTicking",
+      "helpUrl": "https://github.com/StarRupture-ModLoader/StarRupture-Plugin-KeepTicking/issues",
+      "icon": null,
+      "source": "https://github.com/StarRupture-ModLoader/StarRupture-Plugin-KeepTicking/releases/latest/download/KeepTicking-Server.dll",
+      "saveAsFilename": "KeepTicking.dll",
+      "extractPath": "StarRupture\\Binaries\\Win64\\ModLoader\\Plugins",
+      "commandline": null,
+      "postInstallMessage": null,
+      "installType": "Silent",
+      "version": null,
+      "releaseType": null,
+      "releaseDate": null,
+      "fileSizeBytes": null,
+      "updateVisible": false,
+      "uninstallable": true,
+      "defaultInstall": false,
+      "disableRestart": false,
+      "trackInstalledFiles": true,
+      "viewOrder": 0,
+      "identifier": "aa778555-cadb-5385-a0a0-28a04d81dc4b",
+      "addLines": [],
+      "removeLines": [],
+      "requiredModNames": [],
+      "requiredUpdateNames": [],
+      "incompatibleModNames": [],
+      "configFileRelativePaths": [],
+      "modRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ],
+      "modScripts": [
+        {
+          "scriptIdentifier": "97076902-0342-5296-83c4-24badd75cc04"
+        }
+      ]
+    },
+    {
+      "name": "WaveOptimiser",
+      "groupName": "Mod loader plugins",
+      "comments": "Spreads the work of a heat wave over many frames, so large bases do not freeze the server.",
+      "homepageUrl": "https://github.com/StarRupture-ModLoader/StarRupture-Plugin-WaveOptimiser",
+      "helpUrl": "https://github.com/StarRupture-ModLoader/StarRupture-Plugin-WaveOptimiser/issues",
+      "icon": null,
+      "source": "https://github.com/StarRupture-ModLoader/StarRupture-Plugin-WaveOptimiser/releases/latest/download/WaveOptimiser-Server.dll",
+      "saveAsFilename": "WaveOptimiser.dll",
+      "extractPath": "StarRupture\\Binaries\\Win64\\ModLoader\\Plugins",
+      "commandline": null,
+      "postInstallMessage": null,
+      "installType": "Silent",
+      "version": null,
+      "releaseType": null,
+      "releaseDate": null,
+      "fileSizeBytes": null,
+      "updateVisible": false,
+      "uninstallable": true,
+      "defaultInstall": false,
+      "disableRestart": false,
+      "trackInstalledFiles": true,
+      "viewOrder": 1,
+      "identifier": "0a678e77-8e09-530b-9861-b6b88c519018",
+      "addLines": [],
+      "removeLines": [],
+      "requiredModNames": [],
+      "requiredUpdateNames": [],
+      "incompatibleModNames": [],
+      "configFileRelativePaths": [],
+      "modRoles": [
+        {
+          "roleId": 3
+        },
+        {
+          "roleId": 2
+        }
+      ],
+      "modScripts": [
+        {
+          "scriptIdentifier": "97076902-0342-5296-83c4-24badd75cc04"
+        }
+      ]
+    },
+    {
+      "name": "RuptureTimer",
+      "groupName": "Mod loader plugins",
+      "comments": "Server side of the RuptureTimer mod. Players need the mod on their PC to see the timer.",
+      "homepageUrl": "https://github.com/StarRupture-ModLoader/StarRupture-Plugin-RuptureTimer",
+      "helpUrl": "https://github.com/StarRupture-ModLoader/StarRupture-Plugin-RuptureTimer/issues",
+      "icon": null,
+      "source": "https://github.com/StarRupture-ModLoader/StarRupture-Plugin-RuptureTimer/releases/latest/download/RuptureTimer-Server.dll",
+      "saveAsFilename": "RuptureTimer.dll",
+      "extractPath": "StarRupture\\Binaries\\Win64\\ModLoader\\Plugins",
+      "commandline": null,
+      "postInstallMessage": null,
+      "installType": "Silent",
+      "version": null,
+      "releaseType": null,
+      "releaseDate": null,
+      "fileSizeBytes": null,
+      "updateVisible": false,
+      "uninstallable": true,
+      "defaultInstall": false,
+      "disableRestart": false,
+      "trackInstalledFiles": true,
+      "viewOrder": 2,
+      "identifier": "b3a82893-fce4-587b-a55d-91968a5b6ffc",
+      "addLines": [],
+      "removeLines": [],
+      "requiredModNames": [],
+      "requiredUpdateNames": [],
+      "incompatibleModNames": [],
+      "configFileRelativePaths": [],
+      "modRoles": [
+        {
+          "roleId": 3
+        },
+        {
+          "roleId": 2
+        }
+      ],
+      "modScripts": [
+        {
+          "scriptIdentifier": "97076902-0342-5296-83c4-24badd75cc04"
+        }
+      ]
+    }
+  ],
+  "queryMonitoringConfig": {
+    "enabled": true,
+    "checkInterval": "00:05:00",
+    "startupGracePeriod": "00:10:00",
+    "retryDelay": "00:00:30",
+    "failureThreshold": 3,
+    "failureAction": "Restart",
+    "maxFailureAction": "None",
+    "failureEmailTemplateKey": null,
+    "maxFailureEmailTemplateKey": null,
+    "logActivityOnFailure": true,
+    "autoRestartOnExit": true,
+    "autoRestartDelay": "00:00:05",
+    "autoRestartMaxAttempts": 3,
+    "autoRestartWindow": "00:05:00",
+    "logUnexpectedExit": true,
+    "slotDetectionEnabled": true,
+    "slotDetectionAction": "Stop",
+    "slotDetectionEmailTemplateKey": null,
+    "additionalAllowedSlots": 0,
+    "privateDetectionEnabled": true,
+    "privateDetectionAction": "Stop",
+    "privateDetectionEmailTemplateKey": null,
+    "brandDetectionEnabled": true,
+    "brandDetectionAction": "Stop",
+    "brandDetectionEmailTemplateKey": null,
+    "brandedText": "",
+    "brandedTextAtEnd": false,
+    "brandedTextAddSpace": false,
+    "brandRegex": "",
+    "brandRegexCaseInsensitive": false,
+    "rules": []
+  },
+  "fastDLConfig": {
+    "enabled": false,
+    "relativeRoot": "",
+    "urlExpression": "${FastDownloadBaseUrl}",
+    "includePatterns": [],
+    "excludePatterns": [],
+    "syncOnServiceCreate": false,
+    "autoSyncOnFileChange": true,
+    "compression": "None",
+    "maxCompressSizeKB": null,
+    "diskQuotaMB": null,
+    "requiresHttps": false,
+    "stripPaths": [
+      "addons/"
+    ]
+  },
+  "environmentVariables": []
+}
