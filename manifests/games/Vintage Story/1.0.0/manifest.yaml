@@ -1,0 +1,46 @@
+identifier: "Community.Games.VintageStory"
+name: "Vintage Story"
+version: "1.0.0"
+minimumApplicationVersion: "3.23"
+author: "TCAdmin"
+shortDescription: "Vintage Story dedicated server installed and updated from vintagestory.at, with mod installer, console, graceful save-and-stop, settings editor and backups"
+longDescription: |
+  # Vintage Story
+  
+  ## Description
+  Vintage Story dedicated server, downloaded from vintagestory.at (no Steam account needed).
+  
+  ## Key Features
+  - **Install from vintagestory.at:** a new service gets the newest stable server and the .NET runtime it needs. Both downloads are checked against their published checksums. The runtime is stored in the service's `dotnet` folder.
+  - **Update Vintage Story** button, also available as a scheduled task: installs the newest stable version, or the version you enter. World, settings and mods are kept. A running server is stopped, updated and started again. An older version is refused while a world exists, because the server cannot open a world saved by a newer version.
+  - **Mods:** the **Install or update mods** button installs mods from mods.vintagestory.at by id or link, together with the mods they need, in the release that fits the server version. With no mod entered it updates all installed mods. **Remove a mod** deletes one.
+  - **Console** in the Terminal. Commands start with `/`, for example `/list clients`, `/op <player>` or `/help`. Other text is sent as chat.
+  - **Graceful stop** with `/stop`, which saves the world.
+  - **Config editor** for `serverconfig.json`: name, password, whitelist, public listing, PvP, view distance, idle kick, language, and the play style, size, climate and seed of new worlds.
+  - **Status:** the server shows online while its game port is open, with the number of connected players. Vintage Story has no server query.
+  - **Backups** of the world, players, mods, mod settings and `serverconfig.json`. The server is stopped first.
+  
+  ## Ports
+  - Game 42420, TCP and UDP. The query port is the same port.
+  - The server binds the service's IP and game port, passed on the command line. IP and port changes apply on the next start.
+  
+  ## Instructions
+  - Players need the same game version as the server. Neighbouring patch versions often work too.
+  - To give a player admin rights, enter `/op <player>` in the console.
+  - The world settings only apply to a new world. To start over, stop the server, delete `data/Saves/default.vcdbs` and start it again.
+  - Put mods you upload yourself in `data/Mods`.
+  - Linux: .NET needs the ICU library. The start script installs it with apt, dnf or yum when the host does not have it.
+  - The update and mod scripts need a service with its own system user. Services that run as Local System (Windows) or root (Linux) are not supported.
+  
+icon: "https://media.vintagestory.at/monthly_2019_07/android-chrome-512x512.png"
+images:
+  - "https://media.vintagestory.at/monthly_2024_12/2024-12-04_18-26-09.jpg.0440281e3449f9d7c338dbba0c189725.jpg"
+tags:
+  - "Game"
+  - "Windows"
+  - "Linux"
+files:
+  - path: "Vintage Story - Windows.json"
+    type: "GameConfig"
+  - path: "Vintage Story - Linux.json"
+    type: "GameConfig"

@@ -1,0 +1,2700 @@
+{
+  "__TCA:ExportVersion": "3.27.10.36415",
+  "__TCA:ExportedAt": "2026-12-26T17:41:36.982469Z",
+  "name": "Vintage Story",
+  "shortName": "VintageStory",
+  "description": "",
+  "aiCustomPrompt": null,
+  "operatingSystem": "Linux",
+  "iconImage": "https://media.vintagestory.at/monthly_2019_07/android-chrome-512x512.png",
+  "backgroundImage": "https://media.vintagestory.at/monthly_2024_12/2024-12-04_18-26-09.jpg.0440281e3449f9d7c338dbba0c189725.jpg",
+  "minSlots": 1,
+  "maxSlots": 128,
+  "defaultSlots": 16,
+  "startedUntilResponding": false,
+  "startingTimeout": "00:00:00",
+  "defaultDiskSpace": null,
+  "categoryId": 1,
+  "editableExtensions": [
+    ".json",
+    ".txt",
+    ".cfg",
+    ".ini",
+    ".yaml",
+    ".yml"
+  ],
+  "logExtensions": [
+    ".log"
+  ],
+  "maxEditableSize": null,
+  "maxConcurrentScriptRuns": 5,
+  "restartNeededNotice": "Banner",
+  "createDatabaseOnServiceCreate": false,
+  "queryRconProtocolConfig": {
+    "queryProtocol": "custom_script",
+    "rconProtocol": "",
+    "privateRule": "",
+    "privateRuleValue": "",
+    "hiddenRules": [],
+    "eosClientId": "",
+    "eosClientSecret": "",
+    "eosDeploymentId": "",
+    "eosGrantType": ""
+  },
+  "consoleConfig": {
+    "enabled": true,
+    "outputSource": "Terminal",
+    "logFile": "",
+    "inputSource": "ConsoleCommands",
+    "printRconResponse": false,
+    "outputFilters": "",
+    "stopCommand": "/stop",
+    "waitAfterStopCommand": 120000,
+    "screenCaptureTitleBar": false,
+    "screenCaptureQuality": 25,
+    "screenCaptureFPS": 10,
+    "screenCaptureAllowMouse": false,
+    "screenCaptureAllowKeys": false,
+    "screenCaptureMouseHardware": true
+  },
+  "ipPortAllocationConfig": {
+    "usePrimaryIpOnly": false,
+    "useDefaultPortsOnly": false,
+    "supportsIpv6": false,
+    "uniquePort": "ServerIp",
+    "customPorts": [
+      {
+        "id": "GamePort",
+        "port": 42420,
+        "expression": "",
+        "description": "Game (TCP and UDP)",
+        "uriTemplate": "vintagestoryjoin://${HostnameOrIP}:${GamePort}"
+      },
+      {
+        "id": "QueryPort",
+        "port": 42420,
+        "expression": "GamePort",
+        "description": "Always the game port",
+        "uriTemplate": null
+      }
+    ],
+    "portIncrement": 10
+  },
+  "fileAndDirectoryConfig": {
+    "relativeExecutable": "VintagestoryServer",
+    "relativeWorkingDirectory": "",
+    "autoSetupFolderName": "vintagestory-linux",
+    "failOnMissingExecutable": true,
+    "externalDownloadEnable": false,
+    "externalDownloadUrl": "",
+    "externalDownloadFileName": null
+  },
+  "steamConfig": {
+    "steamUpdate": false,
+    "appId": 0,
+    "runAsServiceUser": false,
+    "branch": "public",
+    "branchPassword": null,
+    "storeId": 0,
+    "extraParameters": "",
+    "steamUsername": "anonymous",
+    "steamPassword": "",
+    "steamDownloadRetries": 5,
+    "updateAfterCreateOrReinstall": false,
+    "verifyAll": false,
+    "steamTool": "DepotDownloader"
+  },
+  "gameCommandlineConfig": {
+    "privateCommandline": "",
+    "privateCustomCommandline": ""
+  },
+  "commandlineConfig": {
+    "enableSelection": false,
+    "defaultCommandline": "--dataPath data --ip ${IPAddress} --port ${GamePort} --maxclients ${Slots}",
+    "defaultCustomCommandline": "--dataPath data --ip ${IPAddress} --port ${GamePort} --maxclients ${Slots}",
+    "predefinedCommandlines": []
+  },
+  "runAsConfig": {
+    "runAs": "TCAGame",
+    "specificUsername": "",
+    "specificPassword": "",
+    "interactWithDesktop": false,
+    "elevated": false
+  },
+  "identifier": "27d3c098-40af-5bdb-b385-4232b2ab6ed7",
+  "hostingConfig": {
+    "role": "None",
+    "hostedGameIds": [],
+    "pendingHostedGames": [],
+    "maxHostedServices": 0
+  },
+  "hostedGames": [],
+  "hostedGameNames": [],
+  "gameVariables": [
+    {
+      "identifier": "ad1fc9f2-c92e-4ced-961d-711cc6400f66",
+      "name": "UpdateVersion",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": true,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${UpdateVersion}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^([0-9]\u002B\\.[0-9]\u002B\\.[0-9]\u002B)?$",
+        "inputType": 0,
+        "id": "UpdateVersion",
+        "defaultValue": "",
+        "label": "Version",
+        "description": "Leave empty for the newest stable version. Enter a version, for example 1.21.7, to install that one.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.492471",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "92b14fdb-a428-4dea-a3c9-da6ccc00bcad",
+      "name": "ModIds",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": true,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${ModIds}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "",
+        "inputType": 0,
+        "id": "ModIds",
+        "defaultValue": "",
+        "label": "Mods",
+        "description": "Ids or links from mods.vintagestory.at, separated by commas, for example carryon. Leave empty to update all installed mods.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.492486",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "7dc9c2d7-e289-4f91-a328-4bf746f3d175",
+      "name": "ModFile",
+      "defaultValue": "",
+      "required": true,
+      "requiredMessage": "",
+      "scriptParameter": true,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${ModFile}",
+      "editor": {
+        "items": [],
+        "itemSource": "FileSystem",
+        "fileSystemSource": {
+          "filterType": "Files",
+          "filter": "data/Mods/*.zip;data/Mods/*.dll;data/Mods/*.cs",
+          "excludeFilter": "",
+          "includeSubDirectories": false,
+          "itemValue": "Name",
+          "itemDisplay": "Name",
+          "displayRegex": null,
+          "displayReplacement": null
+        },
+        "id": "ModFile",
+        "defaultValue": "",
+        "label": "Mod",
+        "description": "",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.492499",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "b958ac70-b46a-436f-be82-e186f7ffcb87",
+      "name": "Description",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${Description}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+        "inputType": 0,
+        "id": "Description",
+        "defaultValue": "",
+        "label": "Description",
+        "description": "Shown in the public server list.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.462962",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "dbf019a3-fe2f-40e5-814a-f695d19d5053",
+      "name": "WelcomeMessage",
+      "defaultValue": "Welcome {0}, may you survive well and prosper",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${WelcomeMessage}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+        "inputType": 0,
+        "id": "WelcomeMessage",
+        "defaultValue": "Welcome {0}, may you survive well and prosper",
+        "label": "Welcome message",
+        "description": "Shown to players when they join. {0} is the name of the player.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.477547",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "7f2ad620-2aa4-49c7-9163-d1d138d96078",
+      "name": "ServerLanguage",
+      "defaultValue": "en",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${ServerLanguage}",
+      "editor": {
+        "items": [
+          {
+            "text": "English",
+            "value": "en"
+          },
+          {
+            "text": "Arabic",
+            "value": "ar"
+          },
+          {
+            "text": "Belarusian",
+            "value": "be"
+          },
+          {
+            "text": "Chinese (Simplified)",
+            "value": "zh-cn"
+          },
+          {
+            "text": "Chinese (Traditional)",
+            "value": "zh-tw"
+          },
+          {
+            "text": "Czech",
+            "value": "cs"
+          },
+          {
+            "text": "Dutch",
+            "value": "nl"
+          },
+          {
+            "text": "French",
+            "value": "fr"
+          },
+          {
+            "text": "German",
+            "value": "de"
+          },
+          {
+            "text": "Hungarian",
+            "value": "hu"
+          },
+          {
+            "text": "Italian",
+            "value": "it"
+          },
+          {
+            "text": "Japanese",
+            "value": "ja"
+          },
+          {
+            "text": "Korean",
+            "value": "ko"
+          },
+          {
+            "text": "Polish",
+            "value": "pl"
+          },
+          {
+            "text": "Portuguese (Brazil)",
+            "value": "pt-br"
+          },
+          {
+            "text": "Russian",
+            "value": "ru"
+          },
+          {
+            "text": "Slovak",
+            "value": "sk"
+          },
+          {
+            "text": "Spanish (Latin America)",
+            "value": "es-419"
+          },
+          {
+            "text": "Spanish (Spain)",
+            "value": "es-es"
+          },
+          {
+            "text": "Turkish",
+            "value": "tr"
+          },
+          {
+            "text": "Ukrainian",
+            "value": "uk"
+          }
+        ],
+        "itemSource": "CustomList",
+        "fileSystemSource": null,
+        "id": "ServerLanguage",
+        "defaultValue": "en",
+        "label": "Language of server messages",
+        "description": "",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.477625",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "1ee2050a-a340-4419-88be-22a1f5bc9ad3",
+      "name": "WhitelistMode",
+      "defaultValue": "1",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${WhitelistMode}",
+      "editor": {
+        "items": [
+          {
+            "text": "Everyone",
+            "value": "1"
+          },
+          {
+            "text": "Only players on the whitelist",
+            "value": "2"
+          }
+        ],
+        "itemSource": "CustomList",
+        "fileSystemSource": null,
+        "id": "WhitelistMode",
+        "defaultValue": "1",
+        "label": "Who can join",
+        "description": "Add a player to the whitelist in the console: /player \u003Cname\u003E whitelist on",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.483309",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "c9ba37e7-e808-4ba4-b6ee-7be5e3a19ba5",
+      "name": "AdvertiseServer",
+      "defaultValue": "false",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${AdvertiseServer}",
+      "editor": {
+        "valueType": "bool",
+        "checkedValue": "true",
+        "uncheckedValue": "false",
+        "id": "AdvertiseServer",
+        "defaultValue": "false",
+        "label": "Show in the public server list",
+        "description": "",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicCheckBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.483352",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "8dc10316-403a-47d8-99c5-1993000073bc",
+      "name": "AllowPvP",
+      "defaultValue": "true",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${AllowPvP}",
+      "editor": {
+        "valueType": "bool",
+        "checkedValue": "true",
+        "uncheckedValue": "false",
+        "id": "AllowPvP",
+        "defaultValue": "true",
+        "label": "Players can hurt each other",
+        "description": "",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicCheckBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.487051",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "c48ea5d8-d903-4ba8-ba0a-c67092b6eb9a",
+      "name": "PassTimeWhenEmpty",
+      "defaultValue": "false",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${PassTimeWhenEmpty}",
+      "editor": {
+        "valueType": "bool",
+        "checkedValue": "true",
+        "uncheckedValue": "false",
+        "id": "PassTimeWhenEmpty",
+        "defaultValue": "false",
+        "label": "Time passes when nobody is online",
+        "description": "",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicCheckBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.487085",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "e9dd4fbf-35b5-4c56-8c19-e528121c46a7",
+      "name": "MaxChunkRadius",
+      "defaultValue": "12",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${MaxChunkRadius}",
+      "editor": {
+        "decimals": 0,
+        "step": 1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 4,
+        "maxValue": 32,
+        "id": "MaxChunkRadius",
+        "defaultValue": "12",
+        "label": "Largest view distance (chunks)",
+        "description": "One chunk is 32 blocks. High values need much more memory and CPU.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.487096",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "d50829e7-7ec2-4532-ad3e-f4d1734ae10b",
+      "name": "KickAfkSeconds",
+      "defaultValue": "0",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${KickAfkSeconds}",
+      "editor": {
+        "decimals": 0,
+        "step": 1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 0,
+        "maxValue": 86400,
+        "id": "KickAfkSeconds",
+        "defaultValue": "0",
+        "label": "Kick idle players after (seconds)",
+        "description": "0 = never.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.492285",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "57ff29f9-2595-476d-81b8-8a61caebe0c5",
+      "name": "WorldName",
+      "defaultValue": "A new world",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${WorldName}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+        "inputType": 0,
+        "id": "WorldName",
+        "defaultValue": "A new world",
+        "label": "World name",
+        "description": "Used when a new world is created. To start over, stop the server and delete data/Saves/default.vcdbs.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.492329",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "f5420f43-9828-4676-a2e9-d47a9d8f2024",
+      "name": "Seed",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${Seed}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+        "inputType": 0,
+        "id": "Seed",
+        "defaultValue": "",
+        "label": "Seed",
+        "description": "Leave empty for a random seed. Used when a new world is created.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.492361",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "90552afb-e1ef-41ad-ac0c-5878754a3472",
+      "name": "PlayStyle",
+      "defaultValue": "surviveandbuild",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${PlayStyle}",
+      "editor": {
+        "items": [
+          {
+            "text": "Standard",
+            "value": "surviveandbuild"
+          },
+          {
+            "text": "Exploration (easier)",
+            "value": "exploration"
+          },
+          {
+            "text": "Wilderness Survival (harder)",
+            "value": "wildernesssurvival"
+          },
+          {
+            "text": "Homo Sapiens (no supernatural elements)",
+            "value": "homosapiens"
+          }
+        ],
+        "itemSource": "CustomList",
+        "fileSystemSource": null,
+        "id": "PlayStyle",
+        "defaultValue": "surviveandbuild",
+        "label": "Play style",
+        "description": "Used when a new world is created.",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.492373",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "db0274da-5307-4b99-86f5-f7a0c9490e07",
+      "name": "StartingClimate",
+      "defaultValue": "temperate",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${StartingClimate}",
+      "editor": {
+        "items": [
+          {
+            "text": "Hot",
+            "value": "hot"
+          },
+          {
+            "text": "Warm",
+            "value": "warm"
+          },
+          {
+            "text": "Temperate",
+            "value": "temperate"
+          },
+          {
+            "text": "Cool",
+            "value": "cool"
+          },
+          {
+            "text": "Icy",
+            "value": "icy"
+          }
+        ],
+        "itemSource": "CustomList",
+        "fileSystemSource": null,
+        "id": "StartingClimate",
+        "defaultValue": "temperate",
+        "label": "Climate at the start",
+        "description": "Used when a new world is created.",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.492412",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "f5cfc76f-5445-4eec-88d3-719273ae3541",
+      "name": "WorldSize",
+      "defaultValue": "1024000",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${WorldSize}",
+      "editor": {
+        "items": [
+          {
+            "text": "8 million x 8 million",
+            "value": "8192000"
+          },
+          {
+            "text": "4 million x 4 million",
+            "value": "4096000"
+          },
+          {
+            "text": "2 million x 2 million",
+            "value": "2048000"
+          },
+          {
+            "text": "1 million x 1 million",
+            "value": "1024000"
+          },
+          {
+            "text": "512,000 x 512,000",
+            "value": "512000"
+          },
+          {
+            "text": "256,000 x 256,000",
+            "value": "256000"
+          },
+          {
+            "text": "102,400 x 102,400",
+            "value": "102400"
+          },
+          {
+            "text": "51,200 x 51,200",
+            "value": "51200"
+          },
+          {
+            "text": "25,600 x 25,600",
+            "value": "25600"
+          },
+          {
+            "text": "10,240 x 10,240",
+            "value": "10240"
+          },
+          {
+            "text": "5,120 x 5,120",
+            "value": "5120"
+          }
+        ],
+        "itemSource": "CustomList",
+        "fileSystemSource": null,
+        "id": "WorldSize",
+        "defaultValue": "1024000",
+        "label": "World size (blocks)",
+        "description": "Used when a new world is created.",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.49244",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "949865c6-5f19-4593-97db-8e2c9f11f014",
+      "name": "Hostname",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${Hostname}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+        "inputType": 0,
+        "id": "Hostname",
+        "defaultValue": "",
+        "label": "Server name",
+        "description": "Not allowed: double quotes, backslashes and $.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.497388",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "2cca97f9-3e8e-4416-8702-05f97d058aaf",
+      "name": "PrivatePassword",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${PrivatePassword}",
+      "editor": {
+        "maxLength": 0,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+        "inputType": 0,
+        "id": "PrivatePassword",
+        "defaultValue": "",
+        "label": "Password",
+        "description": "Leave empty for a server without a password. Not allowed: double quotes, backslashes and $.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T00:08:33.49745",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    }
+  ],
+  "configFiles": [
+    {
+      "id": 516,
+      "identifier": "5c3bcc1e-ed2b-4dd6-89ee-8a2e75d6bea8",
+      "relativePath": "data/serverconfig.json",
+      "description": "Server settings (serverconfig.json)",
+      "template": "{\n  \u0022FileEditWarning\u0022: \u0022\u0022,\n  \u0022ConfigVersion\u0022: \u00221.10\u0022,\n  \u0022ServerName\u0022: \u0022${Hostname}\u0022,\n  \u0022ServerUrl\u0022: null,\n  \u0022ServerDescription\u0022: \u0022${Description}\u0022,\n  \u0022WelcomeMessage\u0022: \u0022${WelcomeMessage}\u0022,\n  \u0022Ip\u0022: \u0022${IPAddress}\u0022,\n  \u0022Port\u0022: ${GamePort},\n  \u0022Upnp\u0022: false,\n  \u0022UpnpInfiniteLifetime\u0022: false,\n  \u0022CompressPackets\u0022: true,\n  \u0022AdvertiseServer\u0022: ${AdvertiseServer},\n  \u0022LastLaunchMods\u0022: null,\n  \u0022LastLaunchPlaystyle\u0022: null,\n  \u0022MaxClients\u0022: ${Slots},\n  \u0022MaxClientsInQueue\u0022: 0,\n  \u0022WarnClientsAfterAfkSeconds\u0022: 0,\n  \u0022KickClientsAfterAfkSeconds\u0022: ${KickAfkSeconds},\n  \u0022PassTimeWhenEmpty\u0022: ${PassTimeWhenEmpty},\n  \u0022MasterserverUrl\u0022: \u0022https://masterserver.vintagestory.at/api/v1/servers/\u0022,\n  \u0022ModDbUrl\u0022: \u0022https://mods.vintagestory.at/\u0022,\n  \u0022ClientConnectionTimeout\u0022: 150,\n  \u0022EntityDebugMode\u0022: false,\n  \u0022Password\u0022: \u0022${PrivatePassword}\u0022,\n  \u0022MapSizeX\u0022: 1024000,\n  \u0022MapSizeY\u0022: 256,\n  \u0022MapSizeZ\u0022: 1024000,\n  \u0022ServerLanguage\u0022: \u0022${ServerLanguage}\u0022,\n  \u0022MaxChunkRadius\u0022: ${MaxChunkRadius},\n  \u0022TickTime\u0022: 33.333332,\n  \u0022SpawnCapPlayerScaling\u0022: 0.5,\n  \u0022BlockTickChunkRange\u0022: 5,\n  \u0022MaxMainThreadBlockTicks\u0022: 10000,\n  \u0022RandomBlockTicksPerChunk\u0022: 16,\n  \u0022BlockTickInterval\u0022: 300,\n  \u0022SkipEveryChunkRow\u0022: 0,\n  \u0022SkipEveryChunkRowWidth\u0022: 0,\n  \u0022Roles\u0022: [\n    {\n      \u0022Code\u0022: \u0022suvisitor\u0022,\n      \u0022PrivilegeLevel\u0022: -1,\n      \u0022Name\u0022: \u0022Survival Visitor\u0022,\n      \u0022Description\u0022: \u0022Can only visit this world and chat but not use/place/break anything\u0022,\n      \u0022DefaultSpawn\u0022: null,\n      \u0022ForcedSpawn\u0022: null,\n      \u0022Privileges\u0022: [\n        \u0022chat\u0022\n      ],\n      \u0022RuntimePrivileges\u0022: [],\n      \u0022DefaultGameMode\u0022: 1,\n      \u0022Color\u0022: \u0022Green\u0022,\n      \u0022LandClaimAllowance\u0022: 0,\n      \u0022LandClaimMinSize\u0022: {\n        \u0022X\u0022: 5,\n        \u0022Y\u0022: 5,\n        \u0022Z\u0022: 5\n      },\n      \u0022LandClaimMaxAreas\u0022: 3,\n      \u0022AutoGrant\u0022: false\n    },\n    {\n      \u0022Code\u0022: \u0022crvisitor\u0022,\n      \u0022PrivilegeLevel\u0022: -1,\n      \u0022Name\u0022: \u0022Creative Visitor\u0022,\n      \u0022Description\u0022: \u0022Can only visit this world, chat and fly but not use/place/break anything\u0022,\n      \u0022DefaultSpawn\u0022: null,\n      \u0022ForcedSpawn\u0022: null,\n      \u0022Privileges\u0022: [\n        \u0022chat\u0022\n      ],\n      \u0022RuntimePrivileges\u0022: [],\n      \u0022DefaultGameMode\u0022: 2,\n      \u0022Color\u0022: \u0022DarkGray\u0022,\n      \u0022LandClaimAllowance\u0022: 0,\n      \u0022LandClaimMinSize\u0022: {\n        \u0022X\u0022: 5,\n        \u0022Y\u0022: 5,\n        \u0022Z\u0022: 5\n      },\n      \u0022LandClaimMaxAreas\u0022: 3,\n      \u0022AutoGrant\u0022: false\n    },\n    {\n      \u0022Code\u0022: \u0022limitedsuplayer\u0022,\n      \u0022PrivilegeLevel\u0022: -1,\n      \u0022Name\u0022: \u0022Limited Survival Player\u0022,\n      \u0022Description\u0022: \u0022Can use/place/break blocks only in permitted areas (priv level -1), create/manage player groups and chat\u0022,\n      \u0022DefaultSpawn\u0022: null,\n      \u0022ForcedSpawn\u0022: null,\n      \u0022Privileges\u0022: [\n        \u0022controlplayergroups\u0022,\n        \u0022manageplayergroups\u0022,\n        \u0022chat\u0022,\n        \u0022build\u0022,\n        \u0022useblock\u0022,\n        \u0022attackcreatures\u0022,\n        \u0022attackplayers\u0022,\n        \u0022selfkill\u0022\n      ],\n      \u0022RuntimePrivileges\u0022: [],\n      \u0022DefaultGameMode\u0022: 1,\n      \u0022Color\u0022: \u0022White\u0022,\n      \u0022LandClaimAllowance\u0022: 0,\n      \u0022LandClaimMinSize\u0022: {\n        \u0022X\u0022: 5,\n        \u0022Y\u0022: 5,\n        \u0022Z\u0022: 5\n      },\n      \u0022LandClaimMaxAreas\u0022: 3,\n      \u0022AutoGrant\u0022: false\n    },\n    {\n      \u0022Code\u0022: \u0022limitedcrplayer\u0022,\n      \u0022PrivilegeLevel\u0022: -1,\n      \u0022Name\u0022: \u0022Limited Creative Player\u0022,\n      \u0022Description\u0022: \u0022Can use/place/break blocks in only in permitted areas (priv level -1), create/manage player groups, chat, fly and set his own game mode (= allows fly and change of move speed)\u0022,\n      \u0022DefaultSpawn\u0022: null,\n      \u0022ForcedSpawn\u0022: null,\n      \u0022Privileges\u0022: [\n        \u0022controlplayergroups\u0022,\n        \u0022manageplayergroups\u0022,\n        \u0022chat\u0022,\n        \u0022build\u0022,\n        \u0022useblock\u0022,\n        \u0022gamemode\u0022,\n        \u0022freemove\u0022,\n        \u0022attackcreatures\u0022,\n        \u0022attackplayers\u0022,\n        \u0022selfkill\u0022\n      ],\n      \u0022RuntimePrivileges\u0022: [],\n      \u0022DefaultGameMode\u0022: 2,\n      \u0022Color\u0022: \u0022LightGreen\u0022,\n      \u0022LandClaimAllowance\u0022: 0,\n      \u0022LandClaimMinSize\u0022: {\n        \u0022X\u0022: 5,\n        \u0022Y\u0022: 5,\n        \u0022Z\u0022: 5\n      },\n      \u0022LandClaimMaxAreas\u0022: 3,\n      \u0022AutoGrant\u0022: false\n    },\n    {\n      \u0022Code\u0022: \u0022suplayer\u0022,\n      \u0022PrivilegeLevel\u0022: 0,\n      \u0022Name\u0022: \u0022Survival Player\u0022,\n      \u0022Description\u0022: \u0022Can use/place/break blocks in unprotected areas (priv level 0), create/manage player groups and chat. Can claim an area of up to 8 chunks.\u0022,\n      \u0022DefaultSpawn\u0022: null,\n      \u0022ForcedSpawn\u0022: null,\n      \u0022Privileges\u0022: [\n        \u0022controlplayergroups\u0022,\n        \u0022manageplayergroups\u0022,\n        \u0022chat\u0022,\n        \u0022areamodify\u0022,\n        \u0022build\u0022,\n        \u0022useblock\u0022,\n        \u0022attackcreatures\u0022,\n        \u0022attackplayers\u0022,\n        \u0022selfkill\u0022\n      ],\n      \u0022RuntimePrivileges\u0022: [],\n      \u0022DefaultGameMode\u0022: 1,\n      \u0022Color\u0022: \u0022White\u0022,\n      \u0022LandClaimAllowance\u0022: 262144,\n      \u0022LandClaimMinSize\u0022: {\n        \u0022X\u0022: 5,\n        \u0022Y\u0022: 5,\n        \u0022Z\u0022: 5\n      },\n      \u0022LandClaimMaxAreas\u0022: 3,\n      \u0022AutoGrant\u0022: false\n    },\n    {\n      \u0022Code\u0022: \u0022crplayer\u0022,\n      \u0022PrivilegeLevel\u0022: 100,\n      \u0022Name\u0022: \u0022Creative Player\u0022,\n      \u0022Description\u0022: \u0022Can use/place/break blocks in all areas (priv level 100), create/manage player groups, chat, fly and set his own game mode (= allows fly and change of move speed). Can claim an area of up to 40 chunks.\u0022,\n      \u0022DefaultSpawn\u0022: null,\n      \u0022ForcedSpawn\u0022: null,\n      \u0022Privileges\u0022: [\n        \u0022controlplayergroups\u0022,\n        \u0022manageplayergroups\u0022,\n        \u0022chat\u0022,\n        \u0022areamodify\u0022,\n        \u0022build\u0022,\n        \u0022useblock\u0022,\n        \u0022gamemode\u0022,\n        \u0022freemove\u0022,\n        \u0022attackcreatures\u0022,\n        \u0022attackplayers\u0022,\n        \u0022selfkill\u0022\n      ],\n      \u0022RuntimePrivileges\u0022: [],\n      \u0022DefaultGameMode\u0022: 2,\n      \u0022Color\u0022: \u0022LightGreen\u0022,\n      \u0022LandClaimAllowance\u0022: 1310720,\n      \u0022LandClaimMinSize\u0022: {\n        \u0022X\u0022: 5,\n        \u0022Y\u0022: 5,\n        \u0022Z\u0022: 5\n      },\n      \u0022LandClaimMaxAreas\u0022: 6,\n      \u0022AutoGrant\u0022: false\n    },\n    {\n      \u0022Code\u0022: \u0022sumod\u0022,\n      \u0022PrivilegeLevel\u0022: 200,\n      \u0022Name\u0022: \u0022Survival Moderator\u0022,\n      \u0022Description\u0022: \u0022Can use/place/break blocks everywhere (priv level 200), create/manage own/other player groups, chat, kick/ban players and do serverwide announcements. Can claim an area of up to 4 chunks.\u0022,\n      \u0022DefaultSpawn\u0022: null,\n      \u0022ForcedSpawn\u0022: null,\n      \u0022Privileges\u0022: [\n        \u0022controlplayergroups\u0022,\n        \u0022manageplayergroups\u0022,\n        \u0022manageotherplayergroups\u0022,\n        \u0022chat\u0022,\n        \u0022areamodify\u0022,\n        \u0022build\u0022,\n        \u0022useblock\u0022,\n        \u0022buildblockseverywhere\u0022,\n        \u0022useblockseverywhere\u0022,\n        \u0022kick\u0022,\n        \u0022ban\u0022,\n        \u0022announce\u0022,\n        \u0022readlists\u0022,\n        \u0022attackcreatures\u0022,\n        \u0022attackplayers\u0022,\n        \u0022selfkill\u0022\n      ],\n      \u0022RuntimePrivileges\u0022: [],\n      \u0022DefaultGameMode\u0022: 1,\n      \u0022Color\u0022: \u0022Cyan\u0022,\n      \u0022LandClaimAllowance\u0022: 1310720,\n      \u0022LandClaimMinSize\u0022: {\n        \u0022X\u0022: 5,\n        \u0022Y\u0022: 5,\n        \u0022Z\u0022: 5\n      },\n      \u0022LandClaimMaxAreas\u0022: 60,\n      \u0022AutoGrant\u0022: false\n    },\n    {\n      \u0022Code\u0022: \u0022crmod\u0022,\n      \u0022PrivilegeLevel\u0022: 500,\n      \u0022Name\u0022: \u0022Creative Moderator\u0022,\n      \u0022Description\u0022: \u0022Can use/place/break blocks everywhere (priv level 500), create/manage own/other player groups, chat, kick/ban players, fly and set his own or other players game modes (= allows fly and change of move speed). Can claim an area of up to 40 chunks.\u0022,\n      \u0022DefaultSpawn\u0022: null,\n      \u0022ForcedSpawn\u0022: null,\n      \u0022Privileges\u0022: [\n        \u0022controlplayergroups\u0022,\n        \u0022manageplayergroups\u0022,\n        \u0022manageotherplayergroups\u0022,\n        \u0022chat\u0022,\n        \u0022areamodify\u0022,\n        \u0022build\u0022,\n        \u0022useblock\u0022,\n        \u0022buildblockseverywhere\u0022,\n        \u0022useblockseverywhere\u0022,\n        \u0022kick\u0022,\n        \u0022ban\u0022,\n        \u0022gamemode\u0022,\n        \u0022freemove\u0022,\n        \u0022commandplayer\u0022,\n        \u0022announce\u0022,\n        \u0022readlists\u0022,\n        \u0022attackcreatures\u0022,\n        \u0022attackplayers\u0022,\n        \u0022selfkill\u0022\n      ],\n      \u0022RuntimePrivileges\u0022: [],\n      \u0022DefaultGameMode\u0022: 2,\n      \u0022Color\u0022: \u0022Cyan\u0022,\n      \u0022LandClaimAllowance\u0022: 1310720,\n      \u0022LandClaimMinSize\u0022: {\n        \u0022X\u0022: 5,\n        \u0022Y\u0022: 5,\n        \u0022Z\u0022: 5\n      },\n      \u0022LandClaimMaxAreas\u0022: 60,\n      \u0022AutoGrant\u0022: false\n    },\n    {\n      \u0022Code\u0022: \u0022admin\u0022,\n      \u0022PrivilegeLevel\u0022: 99999,\n      \u0022Name\u0022: \u0022Admin\u0022,\n      \u0022Description\u0022: \u0022Has all privileges, including giving other players admin status.\u0022,\n      \u0022DefaultSpawn\u0022: null,\n      \u0022ForcedSpawn\u0022: null,\n      \u0022Privileges\u0022: [\n        \u0022build\u0022,\n        \u0022useblock\u0022,\n        \u0022buildblockseverywhere\u0022,\n        \u0022useblockseverywhere\u0022,\n        \u0022attackplayers\u0022,\n        \u0022attackcreatures\u0022,\n        \u0022freemove\u0022,\n        \u0022gamemode\u0022,\n        \u0022pickingrange\u0022,\n        \u0022chat\u0022,\n        \u0022kick\u0022,\n        \u0022ban\u0022,\n        \u0022whitelist\u0022,\n        \u0022setwelcome\u0022,\n        \u0022announce\u0022,\n        \u0022readlists\u0022,\n        \u0022give\u0022,\n        \u0022areamodify\u0022,\n        \u0022setspawn\u0022,\n        \u0022controlserver\u0022,\n        \u0022tp\u0022,\n        \u0022time\u0022,\n        \u0022grantrevoke\u0022,\n        \u0022root\u0022,\n        \u0022commandplayer\u0022,\n        \u0022controlplayergroups\u0022,\n        \u0022manageplayergroups\u0022,\n        \u0022selfkill\u0022,\n        \u0022manageotherplayergroups\u0022\n      ],\n      \u0022RuntimePrivileges\u0022: [],\n      \u0022DefaultGameMode\u0022: 1,\n      \u0022Color\u0022: \u0022LightBlue\u0022,\n      \u0022LandClaimAllowance\u0022: 2147483647,\n      \u0022LandClaimMinSize\u0022: {\n        \u0022X\u0022: 5,\n        \u0022Y\u0022: 5,\n        \u0022Z\u0022: 5\n      },\n      \u0022LandClaimMaxAreas\u0022: 99999,\n      \u0022AutoGrant\u0022: true\n    }\n  ],\n  \u0022DefaultRoleCode\u0022: \u0022suplayer\u0022,\n  \u0022ModPaths\u0022: [\n    \u0022Mods\u0022,\n    \u0022data/Mods\u0022\n  ],\n  \u0022AntiAbuse\u0022: 0,\n  \u0022AntiAbuseBufferSize\u0022: 100,\n  \u0022AntiAbuseTriggerOnBlockBreakCount\u0022: 40,\n  \u0022AntiAbuseTriggerOnDurationMs\u0022: 2000,\n  \u0022AntiAbuseBlockBurstAbuseBanDays\u0022: 14.0,\n  \u0022WorldConfig\u0022: {\n    \u0022Seed\u0022: \u0022${Seed}\u0022,\n    \u0022SaveFileLocation\u0022: \u0022data/Saves/default.vcdbs\u0022,\n    \u0022WorldName\u0022: \u0022${WorldName}\u0022,\n    \u0022AllowCreativeMode\u0022: true,\n    \u0022PlayStyle\u0022: \u0022${PlayStyle}\u0022,\n    \u0022PlayStyleLangCode\u0022: \u0022preset-${PlayStyle}\u0022,\n    \u0022WorldType\u0022: \u0022standard\u0022,\n    \u0022WorldConfiguration\u0022: {\n      \u0022startingClimate\u0022: \u0022${StartingClimate}\u0022,\n      \u0022worldWidth\u0022: \u0022${WorldSize}\u0022,\n      \u0022worldLength\u0022: \u0022${WorldSize}\u0022\n    },\n    \u0022MapSizeY\u0022: null,\n    \u0022CreatedByPlayerName\u0022: null,\n    \u0022DisabledMods\u0022: null,\n    \u0022RepairMode\u0022: false\n  },\n  \u0022NextPlayerGroupUid\u0022: 10,\n  \u0022GroupChatHistorySize\u0022: 20,\n  \u0022MaxOwnedGroupChannelsPerUser\u0022: 10,\n  \u0022OnlyWhitelisted\u0022: false,\n  \u0022WhitelistMode\u0022: ${WhitelistMode},\n  \u0022VerifyPlayerAuth\u0022: true,\n  \u0022DefaultSpawn\u0022: null,\n  \u0022AllowPvP\u0022: ${AllowPvP},\n  \u0022AllowFireSpread\u0022: true,\n  \u0022AllowFallingBlocks\u0022: true,\n  \u0022HostedMode\u0022: false,\n  \u0022HostedModeAllowMods\u0022: false,\n  \u0022VhIdentifier\u0022: null,\n  \u0022StartupCommands\u0022: null,\n  \u0022RepairMode\u0022: false,\n  \u0022AnalyzeMode\u0022: false,\n  \u0022CorruptionProtection\u0022: true,\n  \u0022RegenerateCorruptChunks\u0022: false,\n  \u0022ChatRateLimitMs\u0022: 1000,\n  \u0022DieBelowDiskSpaceMb\u0022: 400,\n  \u0022ModIdBlackList\u0022: null,\n  \u0022ModIdWhiteList\u0022: null,\n  \u0022ServerIdentifier\u0022: null,\n  \u0022LogBlockBreakPlace\u0022: false,\n  \u0022LogFileSplitAfterLine\u0022: 500000,\n  \u0022DieAboveErrorCount\u0022: 100000,\n  \u0022LoginFloodProtection\u0022: false,\n  \u0022TemporaryIpBlockList\u0022: false,\n  \u0022DisableModSafetyCheck\u0022: false,\n  \u0022DisableAutoRemap\u0022: false,\n  \u0022DieAboveMemoryUsageMb\u0022: 50000\n}",
+      "order": 1,
+      "enableEditor": true,
+      "editor": [
+        {
+          "icon": null,
+          "id": "Header_Server",
+          "defaultValue": null,
+          "label": "Server",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicHeader",
+          "sm": 12,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "maxLength": 0,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+          "inputType": 0,
+          "id": "Hostname",
+          "defaultValue": "",
+          "label": "Server name",
+          "description": "Not allowed: double quotes, backslashes and $.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "maxLength": 0,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+          "inputType": 0,
+          "id": "Description",
+          "defaultValue": "",
+          "label": "Description",
+          "description": "Shown in the public server list.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "maxLength": 0,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+          "inputType": 0,
+          "id": "WelcomeMessage",
+          "defaultValue": "Welcome {0}, may you survive well and prosper",
+          "label": "Welcome message",
+          "description": "Shown to players when they join. {0} is the name of the player.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "items": [
+            {
+              "text": "English",
+              "value": "en"
+            },
+            {
+              "text": "Arabic",
+              "value": "ar"
+            },
+            {
+              "text": "Belarusian",
+              "value": "be"
+            },
+            {
+              "text": "Chinese (Simplified)",
+              "value": "zh-cn"
+            },
+            {
+              "text": "Chinese (Traditional)",
+              "value": "zh-tw"
+            },
+            {
+              "text": "Czech",
+              "value": "cs"
+            },
+            {
+              "text": "Dutch",
+              "value": "nl"
+            },
+            {
+              "text": "French",
+              "value": "fr"
+            },
+            {
+              "text": "German",
+              "value": "de"
+            },
+            {
+              "text": "Hungarian",
+              "value": "hu"
+            },
+            {
+              "text": "Italian",
+              "value": "it"
+            },
+            {
+              "text": "Japanese",
+              "value": "ja"
+            },
+            {
+              "text": "Korean",
+              "value": "ko"
+            },
+            {
+              "text": "Polish",
+              "value": "pl"
+            },
+            {
+              "text": "Portuguese (Brazil)",
+              "value": "pt-br"
+            },
+            {
+              "text": "Russian",
+              "value": "ru"
+            },
+            {
+              "text": "Slovak",
+              "value": "sk"
+            },
+            {
+              "text": "Spanish (Latin America)",
+              "value": "es-419"
+            },
+            {
+              "text": "Spanish (Spain)",
+              "value": "es-es"
+            },
+            {
+              "text": "Turkish",
+              "value": "tr"
+            },
+            {
+              "text": "Ukrainian",
+              "value": "uk"
+            }
+          ],
+          "itemSource": "CustomList",
+          "fileSystemSource": null,
+          "id": "ServerLanguage",
+          "defaultValue": "en",
+          "label": "Language of server messages",
+          "description": "",
+          "required": true,
+          "valueType": "string",
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicComboBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "icon": null,
+          "id": "Header_Access",
+          "defaultValue": null,
+          "label": "Access",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicHeader",
+          "sm": 12,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "maxLength": 0,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+          "inputType": 0,
+          "id": "PrivatePassword",
+          "defaultValue": "",
+          "label": "Password",
+          "description": "Leave empty for a server without a password. Not allowed: double quotes, backslashes and $.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "items": [
+            {
+              "text": "Everyone",
+              "value": "1"
+            },
+            {
+              "text": "Only players on the whitelist",
+              "value": "2"
+            }
+          ],
+          "itemSource": "CustomList",
+          "fileSystemSource": null,
+          "id": "WhitelistMode",
+          "defaultValue": "1",
+          "label": "Who can join",
+          "description": "Add a player to the whitelist in the console: /player \u003Cname\u003E whitelist on",
+          "required": true,
+          "valueType": "string",
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicComboBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "valueType": "bool",
+          "checkedValue": "true",
+          "uncheckedValue": "false",
+          "id": "AdvertiseServer",
+          "defaultValue": "false",
+          "label": "Show in the public server list",
+          "description": "",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicCheckBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "icon": null,
+          "id": "Header_Gameplay",
+          "defaultValue": null,
+          "label": "Gameplay",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicHeader",
+          "sm": 12,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "valueType": "bool",
+          "checkedValue": "true",
+          "uncheckedValue": "false",
+          "id": "AllowPvP",
+          "defaultValue": "true",
+          "label": "Players can hurt each other",
+          "description": "",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicCheckBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "valueType": "bool",
+          "checkedValue": "true",
+          "uncheckedValue": "false",
+          "id": "PassTimeWhenEmpty",
+          "defaultValue": "false",
+          "label": "Time passes when nobody is online",
+          "description": "",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicCheckBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "decimals": 0,
+          "step": 1,
+          "spinner": true,
+          "valueType": "double",
+          "minValue": 4,
+          "maxValue": 32,
+          "id": "MaxChunkRadius",
+          "defaultValue": "12",
+          "label": "Largest view distance (chunks)",
+          "description": "One chunk is 32 blocks. High values need much more memory and CPU.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicNumericTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "decimals": 0,
+          "step": 1,
+          "spinner": true,
+          "valueType": "double",
+          "minValue": 0,
+          "maxValue": 86400,
+          "id": "KickAfkSeconds",
+          "defaultValue": "0",
+          "label": "Kick idle players after (seconds)",
+          "description": "0 = never.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicNumericTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "icon": null,
+          "id": "Header_World",
+          "defaultValue": null,
+          "label": "New worlds",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicHeader",
+          "sm": 12,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "maxLength": 0,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+          "inputType": 0,
+          "id": "WorldName",
+          "defaultValue": "A new world",
+          "label": "World name",
+          "description": "Used when a new world is created. To start over, stop the server and delete data/Saves/default.vcdbs.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "maxLength": 0,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "^[^\\x00-\\x1f\u0022$\\\\]*$",
+          "inputType": 0,
+          "id": "Seed",
+          "defaultValue": "",
+          "label": "Seed",
+          "description": "Leave empty for a random seed. Used when a new world is created.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "items": [
+            {
+              "text": "Standard",
+              "value": "surviveandbuild"
+            },
+            {
+              "text": "Exploration (easier)",
+              "value": "exploration"
+            },
+            {
+              "text": "Wilderness Survival (harder)",
+              "value": "wildernesssurvival"
+            },
+            {
+              "text": "Homo Sapiens (no supernatural elements)",
+              "value": "homosapiens"
+            }
+          ],
+          "itemSource": "CustomList",
+          "fileSystemSource": null,
+          "id": "PlayStyle",
+          "defaultValue": "surviveandbuild",
+          "label": "Play style",
+          "description": "Used when a new world is created.",
+          "required": true,
+          "valueType": "string",
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicComboBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "items": [
+            {
+              "text": "Hot",
+              "value": "hot"
+            },
+            {
+              "text": "Warm",
+              "value": "warm"
+            },
+            {
+              "text": "Temperate",
+              "value": "temperate"
+            },
+            {
+              "text": "Cool",
+              "value": "cool"
+            },
+            {
+              "text": "Icy",
+              "value": "icy"
+            }
+          ],
+          "itemSource": "CustomList",
+          "fileSystemSource": null,
+          "id": "StartingClimate",
+          "defaultValue": "temperate",
+          "label": "Climate at the start",
+          "description": "Used when a new world is created.",
+          "required": true,
+          "valueType": "string",
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicComboBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "items": [
+            {
+              "text": "8 million x 8 million",
+              "value": "8192000"
+            },
+            {
+              "text": "4 million x 4 million",
+              "value": "4096000"
+            },
+            {
+              "text": "2 million x 2 million",
+              "value": "2048000"
+            },
+            {
+              "text": "1 million x 1 million",
+              "value": "1024000"
+            },
+            {
+              "text": "512,000 x 512,000",
+              "value": "512000"
+            },
+            {
+              "text": "256,000 x 256,000",
+              "value": "256000"
+            },
+            {
+              "text": "102,400 x 102,400",
+              "value": "102400"
+            },
+            {
+              "text": "51,200 x 51,200",
+              "value": "51200"
+            },
+            {
+              "text": "25,600 x 25,600",
+              "value": "25600"
+            },
+            {
+              "text": "10,240 x 10,240",
+              "value": "10240"
+            },
+            {
+              "text": "5,120 x 5,120",
+              "value": "5120"
+            }
+          ],
+          "itemSource": "CustomList",
+          "fileSystemSource": null,
+          "id": "WorldSize",
+          "defaultValue": "1024000",
+          "label": "World size (blocks)",
+          "description": "Used when a new world is created.",
+          "required": true,
+          "valueType": "string",
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicComboBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        }
+      ]
+    }
+  ],
+  "fileSystemPermissions": [
+    {
+      "roleId": 2,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "additionalPermissions": [],
+        "customRootFolder": null
+      }
+    },
+    {
+      "roleId": 3,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "additionalPermissions": [],
+        "customRootFolder": null
+      }
+    }
+  ],
+  "gamesScripts": [
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "DownloadGameFiles"
+        ],
+        "name": "Download Vintage Story",
+        "description": "Downloads the newest stable server from vintagestory.at and the .NET runtime it needs into the game files folder, and checks both downloads.",
+        "code": "//refAssemblies: System.Diagnostics.Process.dll, System.IO.FileSystem.DriveInfo.dll, TCAdmin.Monitor.SDK.dll, Newtonsoft.Json.dll, System.Formats.Tar.dll, System.IO.Compression.dll, System.IO.Compression.ZipFile.dll, System.Net.Http.dll, System.Security.Cryptography.dll\nusing System;\nusing System.Collections.Generic;\nusing System.Formats.Tar;\nusing System.IO;\nusing System.IO.Compression;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Security.Cryptography;\nusing System.Text.RegularExpressions;\nusing System.Threading.Tasks;\nusing Newtonsoft.Json.Linq;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGlobals(); // DO NOT MODIFY THIS LINE\n\n// Builds this server\u0027s game files folder (the create task copies it into the new service). It is prepared under\n// another name first, so a failed download never leaves a half-filled folder behind for the next service.\nvar target = Path.Combine(ThisServer.Configuration.GameFilesPath, ThisGame.FileAndDirectoryConfig.AutoSetupFolderName);\nvar staging = target \u002B \u0022-\u0022 \u002B Guid.NewGuid().ToString(\u0022N\u0022);\nusing (var http = new HttpClient())\n{\n    try\n    {\n        var game = await FindGame(http, \u0022\u0022);\n        ScriptConsole.WriteLine((object)(\u0022Downloading Vintage Story \u0022 \u002B game.Version \u002B \u0022.\u0022));\n        await FetchArchive(http, game.Url, game.Md5, staging);\n        await FetchRuntime(http, staging, \u0022\u0022, Path.Combine(staging, \u0022dotnet\u0022));\n        if (!Directory.Exists(target)) Directory.Move(staging, target);\n        ScriptConsole.WriteLine((object)(\u0022Installed Vintage Story \u0022 \u002B game.Version \u002B \u0022.\u0022));\n    }\n    finally\n    {\n        if (Directory.Exists(staging)) Directory.Delete(staging, true);\n    }\n}\n\n// Shared by the download and update scripts. The server is published on vintagestory.at (it is not on Steam), one\n// archive per version; the .NET runtime it needs comes from Microsoft and lives in the \u0022dotnet\u0022 folder of the server,\n// so nothing has to be installed on the host.\nasync Task\u003CJObject\u003E GetJson(HttpClient http, string url)\n{\n    return JObject.Parse(await http.GetStringAsync(url, ThisCancellationToken));\n}\n\n// Downloads an archive, checks its published checksum (MD5 or SHA-512, told apart by length) and extracts it.\nasync Task FetchArchive(HttpClient http, string url, string checksum, string folder)\n{\n    Directory.CreateDirectory(folder);\n    var archive = Path.Combine(folder, \u0022download.tmp\u0022);\n    using (var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ThisCancellationToken))\n    {\n        response.EnsureSuccessStatusCode();\n        // The archive plus the extracted files, which are up to six times larger.\n        RequireSpace(folder, (response.Content.Headers.ContentLength ?? 0) * 7);\n        using (var file = File.Create(archive)) await response.Content.CopyToAsync(file, ThisCancellationToken);\n    }\n    string actual;\n    using (var file = File.OpenRead(archive))\n        actual = Convert.ToHexString(checksum.Length == 32 ? MD5.HashData(file) : SHA512.HashData(file));\n    if (!actual.Equals(checksum, StringComparison.OrdinalIgnoreCase))\n    {\n        File.Delete(archive);\n        throw new Exception(\u0022The checksum of \u0022 \u002B url \u002B \u0022 is wrong. The download is damaged; try again.\u0022);\n    }\n    if (url.EndsWith(\u0022.zip\u0022))\n    {\n        ZipFile.ExtractToDirectory(archive, folder, true);\n    }\n    else\n    {\n        using (var file = File.OpenRead(archive))\n        using (var gzip = new GZipStream(file, CompressionMode.Decompress))\n            TarFile.ExtractToDirectory(gzip, folder, true);\n    }\n    File.Delete(archive);\n}\n\n// An empty version means the newest stable one.\nasync Task\u003C(string Version, string Url, string Md5)\u003E FindGame(HttpClient http, string version)\n{\n    var versions = await GetJson(http, \u0022https://api.vintagestory.at/stable.json\u0022);\n    var key = System.OperatingSystem.IsWindows() ? \u0022windowsserver\u0022 : \u0022linuxserver\u0022;\n    var match = versions.Properties().FirstOrDefault(p =\u003E p.Value[key] != null \u0026\u0026 (version == \u0022\u0022 || p.Name == version));\n    if (match == null) throw new Exception(\u0022There is no stable Vintage Story server \u0022 \u002B version \u002B \u0022 for this operating system.\u0022);\n    return (match.Name, (string)match.Value[key][\u0022urls\u0022][\u0022cdn\u0022], (string)match.Value[key][\u0022md5\u0022]);\n}\n\n// Puts the newest patch of the .NET version the server in gameFolder is built for into dotnetFolder.\nasync Task FetchRuntime(HttpClient http, string gameFolder, string installedDotnet, string dotnetFolder)\n{\n    var options = JObject.Parse(File.ReadAllText(Path.Combine(gameFolder, \u0022VintagestoryServer.runtimeconfig.json\u0022)))[\u0022runtimeOptions\u0022];\n    var framework = System.Version.Parse((string)(options[\u0022framework\u0022] ?? options[\u0022frameworks\u0022][0])[\u0022version\u0022]);\n    var releases = await GetJson(http, \u0022https://builds.dotnet.microsoft.com/dotnet/release-metadata/\u0022 \u002B framework.Major \u002B \u0022.\u0022 \u002B framework.Minor \u002B \u0022/releases.json\u0022);\n    var latest = (string)releases[\u0022latest-runtime\u0022];\n    if (Directory.Exists(Path.Combine(installedDotnet, \u0022shared\u0022, \u0022Microsoft.NETCore.App\u0022, latest))) return;\n    var windows = System.OperatingSystem.IsWindows();\n    var name = windows ? \u0022dotnet-runtime-win-x64.zip\u0022 : \u0022dotnet-runtime-linux-x64.tar.gz\u0022;\n    var download = releases[\u0022releases\u0022].Select(r =\u003E r[\u0022runtime\u0022]).Where(r =\u003E r != null \u0026\u0026 r.HasValues \u0026\u0026 (string)r[\u0022version\u0022] == latest)\n        .SelectMany(r =\u003E r[\u0022files\u0022]).First(f =\u003E (string)f[\u0022name\u0022] == name);\n    ScriptConsole.WriteLine((object)(\u0022Downloading the .NET runtime \u0022 \u002B latest \u002B \u0022.\u0022));\n    await FetchArchive(http, (string)download[\u0022url\u0022], (string)download[\u0022hash\u0022], dotnetFolder);\n}\n\nstring GameVersion(string folder)\n{\n    var assets = Path.Combine(folder, \u0022assets\u0022);\n    var file = Directory.Exists(assets) ? Directory.GetFiles(assets, \u0022version-*.txt\u0022).FirstOrDefault() : null;\n    return file == null ? \u0022\u0022 : Path.GetFileNameWithoutExtension(file).Substring(\u0022version-\u0022.Length);\n}\n\n// A folder of root outside the service folder. The service user can read it but not change it.\nstring CreateWorkFolder()\n{\n    var folder = Directory.CreateTempSubdirectory(\u0022vintagestory-\u0022).FullName;\n    if (!System.OperatingSystem.IsWindows())\n        File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute);\n    return folder;\n}\n\nvoid RequireSpace(string folder, long bytes)\n{\n    var free = new DriveInfo(folder).AvailableFreeSpace;\n    if (free \u003C bytes) throw new Exception(\u0022There is not enough free disk space in \u0022 \u002B folder \u002B \u0022: \u0022 \u002B (bytes / 1048576 \u002B 1) \u002B \u0022 MB is needed, \u0022 \u002B free / 1048576 \u002B \u0022 MB is free. Nothing was changed.\u0022);\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 1,
+        "icon": "\u003Cpath d=\u0022M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "a8123af1-3acc-5e62-97bc-0c44989ebcd5"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "AfterServiceCreated",
+          "AfterServiceReinstalled",
+          "BeforeServiceStarted"
+        ],
+        "name": "Prepare the server",
+        "description": "Makes the server executable and installs the ICU library on the host when it is missing (apt, dnf or yum).",
+        "code": "//refAssemblies: TCAdmin.Monitor.SDK.dll, System.Diagnostics.Process.dll\nusing System;\nusing System.Diagnostics;\nusing System.IO;\nusing System.Linq;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// The copy from the game files folder can lose the executable bit.\nAsServiceUser(\u0022if [ -f \\\u0022$1\\\u0022 ] \u0026\u0026 [ ! -x \\\u0022$1\\\u0022 ]; then chmod \u002Bx \\\u0022$1\\\u0022; fi\u0022, Path.Combine((string)ThisService.RootDirectory, \u0022VintagestoryServer\u0022));\n\n// .NET needs the ICU library, which minimal Linux installations do not have. The package name holds its version on\n// Debian and Ubuntu (libicu74, libicu76, ...).\nif (!Shell(\u0022ldconfig -p | grep -q libicuuc.so || ls /usr/lib/*/libicuuc.so.* /usr/lib64/libicuuc.so.* | grep -q .\u0022, out _))\n{\n    ScriptConsole.WriteLine((object)\u0022The ICU library is missing on this host; installing it.\u0022);\n    var apt = \u0022DEBIAN_FRONTEND=noninteractive apt-get install -y $(apt-cache pkgnames libicu | grep -E \u0027^libicu[0-9]\u002B$\u0027 | sort -V | tail -1)\u0022;\n    var installed = Shell(\u0022command -v apt-get \u0026\u0026 apt-get update \u0026\u0026 \u0022 \u002B apt, out var log)\n        || Shell(\u0022command -v dnf \u0026\u0026 dnf install -y libicu\u0022, out _)\n        || Shell(\u0022command -v yum \u0026\u0026 yum install -y libicu\u0022, out _);\n    if (!installed) throw new Exception(\u0022The ICU library is missing and could not be installed. Install the libicu package on this host. \u0022 \u002B log);\n    ScriptConsole.WriteLine((object)\u0022Installed the ICU library.\u0022);\n}\n\nbool Shell(string command, out string output)\n{\n    using (var process = Process.Start(new ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, command }) { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false }))\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        output = process.StandardOutput.ReadToEnd() \u002B error.Result;\n        process.WaitForExit();\n        return process.ExitCode == 0;\n    }\n}\n\n// C# scripts run as root on Linux and the service folder belongs to the customer, who can replace any file or folder in\n// it with a link at any moment. Root therefore never writes there: this runs a fixed shell script as the service\u0027s own\n// user. Paths and names are only passed as arguments ($1, $2, ...). It throws when the script cannot start or fails.\nstring AsServiceUser(string script, params string[] args)\n{\n    var user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName;\n    if (string.IsNullOrEmpty(user)) throw new Exception(\u0022The user of this service is unknown. Nothing was changed.\u0022);\n    var start = new System.Diagnostics.ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, script, \u0022sh\u0022 }.Concat(args))\n    {\n        UserName = user, WorkingDirectory = \u0022/\u0022, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true\n    };\n    // The monitor\u0027s own environment is not for the customer\u0027s user.\n    start.Environment.Clear();\n    start.Environment[\u0022PATH\u0022] = \u0022/usr/local/bin:/usr/bin:/bin\u0022;\n    using (var process = System.Diagnostics.Process.Start(start))\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        var output = process.StandardOutput.ReadToEnd();\n        process.WaitForExit();\n        if (process.ExitCode != 0) throw new Exception(\u0022Changing the files of the service failed: \u0022 \u002B error.Result.Trim());\n        return output.Trim();\n    }\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 2,
+        "icon": "\u003Cpath d=\u0022M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "b9d94bc7-7cb6-58d3-83aa-4a5e169093f7"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "CustomServiceIcon",
+          "ScheduledTask"
+        ],
+        "name": "Update Vintage Story",
+        "description": "Installs the newest stable version, or the version you enter. World, settings and mods are kept. A running server is restarted.",
+        "code": "//refAssemblies: System.Diagnostics.Process.dll, System.IO.FileSystem.DriveInfo.dll, TCAdmin.Monitor.SDK.dll, Newtonsoft.Json.dll, System.Formats.Tar.dll, System.IO.Compression.dll, System.IO.Compression.ZipFile.dll, System.Net.Http.dll, System.Security.Cryptography.dll\nusing System;\nusing System.Collections.Generic;\nusing System.Formats.Tar;\nusing System.IO;\nusing System.IO.Compression;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Security.Cryptography;\nusing System.Text.RegularExpressions;\nusing System.Threading.Tasks;\nusing Newtonsoft.Json.Linq;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// Replaces the server files with another version. Everything the customer owns (world, settings, mods, players) is in\n// the \u0022data\u0022 folder, which is kept. The new files are downloaded and checked outside the service folder, then copied\n// into its \u0022update-files\u0022 folder, and only then the server is stopped and the files are swapped.\nvar root = (string)ThisService.RootDirectory;\nvar wanted = Globals.Variables.TryGetValue(\u0022UpdateVersion\u0022, out var input) ? Convert.ToString(input).Trim() : \u0022\u0022;\nvar installed = GameVersion(root);\n\nconst string copyFiles = @\u0022set -e\ncd \u0022\u0022$1\u0022\u0022\nrm -rf update-files\nmkdir update-files update-files/new update-files/old\ncp -R --preserve=mode \u0022\u0022$2/.\u0022\u0022 update-files/new/\u0022;\n\n// Mods someone put in the server\u0027s own Mods folder are kept in data/Mods. Then every file and folder of the new version\n// replaces the old one as a whole (the server does not start with old files left in assets). When a step fails, the old\n// files are put back.\nconst string swapFiles = @\u0022cd \u0022\u0022$1\u0022\u0022 || exit 1\nfor p in Mods/*; do\n  n=${p##*/}\n  case \u0022\u0022$n\u0022\u0022 in VS*.dll|VS*.pdb|VS*.xml|VS*.json|do_not_add_mods_here.txt|\u0027*\u0027) continue ;; esac\n  if [ -e \u0022\u0022data/Mods/$n\u0022\u0022 ] || [ -L \u0022\u0022data/Mods/$n\u0022\u0022 ]; then continue; fi\n  mkdir -p data/Mods \u0026\u0026 mv -T \u0022\u0022$p\u0022\u0022 \u0022\u0022data/Mods/$n\u0022\u0022 || exit 1\n  echo \u0022\u0022Moved the mod $n to data/Mods.\u0022\u0022\ndone\nfor p in update-files/new/*; do\n  n=${p##*/}\n  if [ \u0022\u0022$n\u0022\u0022 = data ]; then continue; fi\n  if { [ ! -e \u0022\u0022$n\u0022\u0022 ] \u0026\u0026 [ ! -L \u0022\u0022$n\u0022\u0022 ]; } || mv -T \u0022\u0022$n\u0022\u0022 \u0022\u0022update-files/old/$n\u0022\u0022; then\n    if mv -T \u0022\u0022$p\u0022\u0022 \u0022\u0022$n\u0022\u0022; then continue; fi\n  fi\n  for o in update-files/old/*; do\n    n=${o##*/}\n    if [ ! -e \u0022\u0022$o\u0022\u0022 ] \u0026\u0026 [ ! -L \u0022\u0022$o\u0022\u0022 ]; then continue; fi\n    rm -rf \u0022\u0022./$n\u0022\u0022\n    mv -T \u0022\u0022$o\u0022\u0022 \u0022\u0022$n\u0022\u0022\n  done\n  echo \u0027The old version was put back.\u0027 \u003E\u00262\n  exit 1\ndone\u0022;\n\nvar work = CreateWorkFolder();\ntry\n{\n    using (var http = new HttpClient())\n    {\n        var game = await FindGame(http, wanted);\n        if (game.Version == installed)\n        {\n            ScriptConsole.WriteLine((object)(\u0022The server already runs version \u0022 \u002B installed \u002B \u0022.\u0022));\n            return;\n        }\n        // The server cannot open a world that a newer version has saved.\n        var saves = Path.Combine(root, \u0022data\u0022, \u0022Saves\u0022);\n        if (installed != \u0022\u0022 \u0026\u0026 System.Version.Parse(game.Version) \u003C System.Version.Parse(installed) \u0026\u0026 Directory.Exists(saves) \u0026\u0026 Directory.GetFiles(saves, \u0022*.vcdbs\u0022).Length \u003E 0)\n            throw new Exception(\u0022Version \u0022 \u002B game.Version \u002B \u0022 is older than the installed version \u0022 \u002B installed \u002B \u0022 and cannot open the current world. Move the world file out of data/Saves first, or choose a newer version.\u0022);\n\n        ScriptConsole.WriteLine((object)(\u0022Downloading Vintage Story \u0022 \u002B game.Version \u002B \u0022.\u0022));\n        await FetchArchive(http, game.Url, game.Md5, work);\n        await FetchRuntime(http, work, Path.Combine(root, \u0022dotnet\u0022), Path.Combine(work, \u0022dotnet\u0022));\n        try\n        {\n            AsServiceUser(copyFiles, root, work);\n\n            var status = (await ServiceManagerService.GetServiceStatus(ThisService.ServiceId)).Status.ToString();\n            var wasRunning = status == \u0022Started\u0022 || status == \u0022Starting\u0022;\n            if (wasRunning)\n            {\n                ScriptConsole.WriteLine((object)\u0022Stopping the server.\u0022);\n                await ServiceManagerService.StopService(ThisService.ServiceId);\n                status = (await ServiceManagerService.GetServiceStatus(ThisService.ServiceId)).Status.ToString();\n                if (status != \u0022Stopped\u0022) throw new Exception(\u0022The server did not stop (status \u0022 \u002B status \u002B \u0022). Nothing was changed.\u0022);\n            }\n            try\n            {\n                var moved = AsServiceUser(swapFiles, root);\n                if (moved != \u0022\u0022) ScriptConsole.WriteLine((object)moved);\n                ScriptConsole.WriteLine((object)(\u0022Updated Vintage Story \u0022 \u002B installed \u002B \u0022 to \u0022 \u002B game.Version \u002B \u0022. World, settings and mods were kept; mods may need an update too.\u0022));\n            }\n            finally\n            {\n                if (wasRunning)\n                {\n                    ScriptConsole.WriteLine((object)\u0022Starting the server.\u0022);\n                    await ServiceManagerService.StartService(ThisService.ServiceId);\n                }\n            }\n        }\n        finally\n        {\n            AsServiceUser(\u0022rm -rf \\\u0022$1/update-files\\\u0022 || true\u0022, root);\n        }\n    }\n}\nfinally\n{\n    Directory.Delete(work, true);\n}\n\n// Shared by the download and update scripts. The server is published on vintagestory.at (it is not on Steam), one\n// archive per version; the .NET runtime it needs comes from Microsoft and lives in the \u0022dotnet\u0022 folder of the server,\n// so nothing has to be installed on the host.\nasync Task\u003CJObject\u003E GetJson(HttpClient http, string url)\n{\n    return JObject.Parse(await http.GetStringAsync(url, ThisCancellationToken));\n}\n\n// Downloads an archive, checks its published checksum (MD5 or SHA-512, told apart by length) and extracts it.\nasync Task FetchArchive(HttpClient http, string url, string checksum, string folder)\n{\n    Directory.CreateDirectory(folder);\n    var archive = Path.Combine(folder, \u0022download.tmp\u0022);\n    using (var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ThisCancellationToken))\n    {\n        response.EnsureSuccessStatusCode();\n        // The archive plus the extracted files, which are up to six times larger.\n        RequireSpace(folder, (response.Content.Headers.ContentLength ?? 0) * 7);\n        using (var file = File.Create(archive)) await response.Content.CopyToAsync(file, ThisCancellationToken);\n    }\n    string actual;\n    using (var file = File.OpenRead(archive))\n        actual = Convert.ToHexString(checksum.Length == 32 ? MD5.HashData(file) : SHA512.HashData(file));\n    if (!actual.Equals(checksum, StringComparison.OrdinalIgnoreCase))\n    {\n        File.Delete(archive);\n        throw new Exception(\u0022The checksum of \u0022 \u002B url \u002B \u0022 is wrong. The download is damaged; try again.\u0022);\n    }\n    if (url.EndsWith(\u0022.zip\u0022))\n    {\n        ZipFile.ExtractToDirectory(archive, folder, true);\n    }\n    else\n    {\n        using (var file = File.OpenRead(archive))\n        using (var gzip = new GZipStream(file, CompressionMode.Decompress))\n            TarFile.ExtractToDirectory(gzip, folder, true);\n    }\n    File.Delete(archive);\n}\n\n// An empty version means the newest stable one.\nasync Task\u003C(string Version, string Url, string Md5)\u003E FindGame(HttpClient http, string version)\n{\n    var versions = await GetJson(http, \u0022https://api.vintagestory.at/stable.json\u0022);\n    var key = System.OperatingSystem.IsWindows() ? \u0022windowsserver\u0022 : \u0022linuxserver\u0022;\n    var match = versions.Properties().FirstOrDefault(p =\u003E p.Value[key] != null \u0026\u0026 (version == \u0022\u0022 || p.Name == version));\n    if (match == null) throw new Exception(\u0022There is no stable Vintage Story server \u0022 \u002B version \u002B \u0022 for this operating system.\u0022);\n    return (match.Name, (string)match.Value[key][\u0022urls\u0022][\u0022cdn\u0022], (string)match.Value[key][\u0022md5\u0022]);\n}\n\n// Puts the newest patch of the .NET version the server in gameFolder is built for into dotnetFolder.\nasync Task FetchRuntime(HttpClient http, string gameFolder, string installedDotnet, string dotnetFolder)\n{\n    var options = JObject.Parse(File.ReadAllText(Path.Combine(gameFolder, \u0022VintagestoryServer.runtimeconfig.json\u0022)))[\u0022runtimeOptions\u0022];\n    var framework = System.Version.Parse((string)(options[\u0022framework\u0022] ?? options[\u0022frameworks\u0022][0])[\u0022version\u0022]);\n    var releases = await GetJson(http, \u0022https://builds.dotnet.microsoft.com/dotnet/release-metadata/\u0022 \u002B framework.Major \u002B \u0022.\u0022 \u002B framework.Minor \u002B \u0022/releases.json\u0022);\n    var latest = (string)releases[\u0022latest-runtime\u0022];\n    if (Directory.Exists(Path.Combine(installedDotnet, \u0022shared\u0022, \u0022Microsoft.NETCore.App\u0022, latest))) return;\n    var windows = System.OperatingSystem.IsWindows();\n    var name = windows ? \u0022dotnet-runtime-win-x64.zip\u0022 : \u0022dotnet-runtime-linux-x64.tar.gz\u0022;\n    var download = releases[\u0022releases\u0022].Select(r =\u003E r[\u0022runtime\u0022]).Where(r =\u003E r != null \u0026\u0026 r.HasValues \u0026\u0026 (string)r[\u0022version\u0022] == latest)\n        .SelectMany(r =\u003E r[\u0022files\u0022]).First(f =\u003E (string)f[\u0022name\u0022] == name);\n    ScriptConsole.WriteLine((object)(\u0022Downloading the .NET runtime \u0022 \u002B latest \u002B \u0022.\u0022));\n    await FetchArchive(http, (string)download[\u0022url\u0022], (string)download[\u0022hash\u0022], dotnetFolder);\n}\n\nstring GameVersion(string folder)\n{\n    var assets = Path.Combine(folder, \u0022assets\u0022);\n    var file = Directory.Exists(assets) ? Directory.GetFiles(assets, \u0022version-*.txt\u0022).FirstOrDefault() : null;\n    return file == null ? \u0022\u0022 : Path.GetFileNameWithoutExtension(file).Substring(\u0022version-\u0022.Length);\n}\n\n// A folder of root outside the service folder. The service user can read it but not change it.\nstring CreateWorkFolder()\n{\n    var folder = Directory.CreateTempSubdirectory(\u0022vintagestory-\u0022).FullName;\n    if (!System.OperatingSystem.IsWindows())\n        File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute);\n    return folder;\n}\n\nvoid RequireSpace(string folder, long bytes)\n{\n    var free = new DriveInfo(folder).AvailableFreeSpace;\n    if (free \u003C bytes) throw new Exception(\u0022There is not enough free disk space in \u0022 \u002B folder \u002B \u0022: \u0022 \u002B (bytes / 1048576 \u002B 1) \u002B \u0022 MB is needed, \u0022 \u002B free / 1048576 \u002B \u0022 MB is free. Nothing was changed.\u0022);\n}\n\n// C# scripts run as root on Linux and the service folder belongs to the customer, who can replace any file or folder in\n// it with a link at any moment. Root therefore never writes there: this runs a fixed shell script as the service\u0027s own\n// user. Paths and names are only passed as arguments ($1, $2, ...). It throws when the script cannot start or fails.\nstring AsServiceUser(string script, params string[] args)\n{\n    var user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName;\n    if (string.IsNullOrEmpty(user)) throw new Exception(\u0022The user of this service is unknown. Nothing was changed.\u0022);\n    var start = new System.Diagnostics.ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, script, \u0022sh\u0022 }.Concat(args))\n    {\n        UserName = user, WorkingDirectory = \u0022/\u0022, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true\n    };\n    // The monitor\u0027s own environment is not for the customer\u0027s user.\n    start.Environment.Clear();\n    start.Environment[\u0022PATH\u0022] = \u0022/usr/local/bin:/usr/bin:/bin\u0022;\n    using (var process = System.Diagnostics.Process.Start(start))\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        var output = process.StandardOutput.ReadToEnd();\n        process.WaitForExit();\n        if (process.ExitCode != 0) throw new Exception(\u0022Changing the files of the service failed: \u0022 \u002B error.Result.Trim());\n        return output.Trim();\n    }\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 3,
+        "icon": "\u003Cpath d=\u0022M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8h1.5z\u0022/\u003E",
+        "scriptInputVariables": [
+          {
+            "variable": {
+              "identifier": "ad1fc9f2-c92e-4ced-961d-711cc6400f66",
+              "name": "UpdateVersion",
+              "defaultValue": "",
+              "required": false,
+              "requiredMessage": "",
+              "scriptParameter": true,
+              "commandlineParameter": false,
+              "saveScriptParameter": false,
+              "syncCommandlineParameter": false,
+              "template": "${UpdateVersion}",
+              "editor": {
+                "maxLength": 0,
+                "lines": 1,
+                "denyCharacters": [],
+                "regExValidation": "^([0-9]\u002B\\.[0-9]\u002B\\.[0-9]\u002B)?$",
+                "inputType": 0,
+                "id": "UpdateVersion",
+                "defaultValue": "",
+                "label": "Version",
+                "description": "Leave empty for the newest stable version. Enter a version, for example 1.21.7, to install that one.",
+                "required": false,
+                "valueType": "string",
+                "requiredMessage": "Value is required",
+                "parentId": null,
+                "parentValue": null,
+                "controlType": "DynamicTextBox",
+                "sm": 6,
+                "xs": 12,
+                "requiresAnyVisible": []
+              },
+              "createdDate": "2026-12-26T00:08:33.492471",
+              "modifiedDate": null,
+              "metadata": {},
+              "variableRoles": [
+                {
+                  "roleId": 2
+                },
+                {
+                  "roleId": 3
+                }
+              ]
+            },
+            "variableId": 6443
+          }
+        ],
+        "scriptRoles": [
+          {
+            "roleId": 3
+          },
+          {
+            "roleId": 2
+          }
+        ],
+        "editor": [],
+        "translations": [],
+        "identifier": "1fdc37de-e0d4-5b34-b115-0067b57660dc"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "CustomServiceIcon",
+          "ScheduledTask"
+        ],
+        "name": "Install or update mods",
+        "description": "Installs mods from mods.vintagestory.at with the mods they need, or updates all installed mods.",
+        "code": "//refAssemblies: System.Diagnostics.Process.dll, System.IO.FileSystem.DriveInfo.dll, TCAdmin.Monitor.SDK.dll, Newtonsoft.Json.dll, System.IO.Compression.dll, System.IO.Compression.ZipFile.dll, System.Net.Http.dll\nusing System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.IO.Compression;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.RegularExpressions;\nusing System.Threading.Tasks;\nusing Newtonsoft.Json.Linq;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// Installs mods from the official mod database (mods.vintagestory.at) into data/Mods, with the mods they depend on.\n// Without a mod id it updates every installed mod. The server loads mods when it starts.\nvar root = (string)ThisService.RootDirectory;\nvar modsFolder = Path.Combine(root, \u0022data\u0022, \u0022Mods\u0022);\nvar versionFile = Directory.GetFiles(Path.Combine(root, \u0022assets\u0022), \u0022version-*.txt\u0022).First();\nvar gameVersion = Path.GetFileNameWithoutExtension(versionFile).Substring(\u0022version-\u0022.Length);\nvar gameMinor = string.Join(\u0022.\u0022, gameVersion.Split(\u0027.\u0027).Take(2)) \u002B \u0022.\u0022;\n\nvar input = Globals.Variables.TryGetValue(\u0022ModIds\u0022, out var value) ? Convert.ToString(value) : \u0022\u0022;\nvar queue = new Queue\u003C(string Id, bool Dependency)\u003E(input.Split(new[] { \u0027 \u0027, \u0027,\u0027, \u0027;\u0027, \u0027\\r\u0027, \u0027\\n\u0027, \u0027\\t\u0027 }, StringSplitOptions.RemoveEmptyEntries).Select(i =\u003E (i, false)));\nif (queue.Count == 0) foreach (var mod in InstalledMods()) queue.Enqueue((mod.Id, false));\nif (queue.Count == 0) throw new Exception(\u0022No mods are installed yet. Enter the id of a mod, for example carryon.\u0022);\n\nvar done = new HashSet\u003Cstring\u003E(StringComparer.OrdinalIgnoreCase);\nvar failed = 0;\nvar changed = 0;\nJToken allMods = null;\n\n// Copies a downloaded mod into the mods folder and removes the older files of the same mod.\nconst string placeMod = @\u0022set -e\nfolder=$1 source=$2 name=$3\nshift 3\nmkdir -p \u0022\u0022$folder\u0022\u0022\ntrap \u0027rm -f \u0022\u0022$folder/$name.tmp\u0022\u0022\u0027 EXIT\ncp --remove-destination -T \u0022\u0022$source\u0022\u0022 \u0022\u0022$folder/$name.tmp\u0022\u0022\nmv -fT \u0022\u0022$folder/$name.tmp\u0022\u0022 \u0022\u0022$folder/$name\u0022\u0022\nfor old; do\n  if [ \u0022\u0022$old\u0022\u0022 != \u0022\u0022$folder/$name\u0022\u0022 ]; then rm -f \u0022\u0022$old\u0022\u0022; fi\ndone\u0022;\n\n// Mods are downloaded and checked in a folder outside the service folder.\nvar work = CreateWorkFolder();\ntry\n{\n    using (var http = new HttpClient())\n    {\n        while (queue.Count \u003E 0)\n        {\n            var item = queue.Dequeue();\n            try\n            {\n                foreach (var dependency in await Install(http, item.Id)) queue.Enqueue((dependency, true));\n            }\n            catch (Exception ex) when (ex is not OperationCanceledException)\n            {\n                failed\u002B\u002B;\n                ScriptConsole.WriteLine((object)(item.Id \u002B (item.Dependency ? \u0022 (needed by another mod)\u0022 : \u0022\u0022) \u002B \u0022: \u0022 \u002B ex.Message));\n            }\n        }\n    }\n}\nfinally\n{\n    Directory.Delete(work, true);\n}\nif (changed \u003E 0) ScriptConsole.WriteLine((object)\u0022Restart the server to load the changes.\u0022);\nif (failed \u003E 0) throw new Exception(failed \u002B (failed == 1 ? \u0022 mod was\u0022 : \u0022 mods were\u0022) \u002B \u0022 not installed. See the lines above.\u0022);\n\nasync Task\u003CIEnumerable\u003Cstring\u003E\u003E Install(HttpClient http, string id)\n{\n    var none = Enumerable.Empty\u003Cstring\u003E();\n    var mod = await FindMod(http, id);\n    if ((string)mod[\u0022side\u0022] == \u0022client\u0022) throw new Exception(\u0022this mod only runs on the players\u0027 computers, not on a server.\u0022);\n\n    // One page can hold several mods, so a mod asked for by its own id only matches releases of that id.\n    var releases = mod[\u0022releases\u0022].Where(r =\u003E ((string)r[\u0022filename\u0022] ?? \u0022\u0022).EndsWith(\u0022.zip\u0022, StringComparison.OrdinalIgnoreCase)).ToList();\n    if (releases.Any(r =\u003E SameId((string)r[\u0022modidstr\u0022], id))) releases = releases.Where(r =\u003E SameId((string)r[\u0022modidstr\u0022], id)).ToList();\n    // A release lists the game versions it was made for. Take the newest one for this version, else for the same series\n    // (1.22.x). Test versions (2.0.0-rc.1) come last, unless one is installed already.\n    var hasTestVersion = InstalledMods().Any(m =\u003E m.Version.Contains(\u0027-\u0027) \u0026\u0026 releases.Any(r =\u003E SameId((string)r[\u0022modidstr\u0022], m.Id)));\n    var release = releases.Where(r =\u003E r[\u0022tags\u0022].Any(t =\u003E ((string)t).StartsWith(gameMinor)))\n        .OrderBy(r =\u003E !hasTestVersion \u0026\u0026 ((string)r[\u0022modversion\u0022]).Contains(\u0027-\u0027))\n        .ThenBy(r =\u003E !r[\u0022tags\u0022].Any(t =\u003E (string)t == gameVersion)).FirstOrDefault();\n    if (release == null) throw new Exception(\u0022there is no release for Vintage Story \u0022 \u002B gameVersion \u002B \u0022.\u0022);\n\n    var modId = (string)release[\u0022modidstr\u0022];\n    var version = (string)release[\u0022modversion\u0022];\n    if (!done.Add(modId)) return none;\n    var installed = InstalledMods().Where(m =\u003E SameId(m.Id, modId)).ToList();\n    if (installed.Count == 1 \u0026\u0026 installed[0].Version == version)\n    {\n        ScriptConsole.WriteLine((object)(modId \u002B \u0022 \u0022 \u002B version \u002B \u0022 is up to date.\u0022));\n        return installed[0].Dependencies;\n    }\n\n    var url = new Uri((string)release[\u0022mainfile\u0022]);\n    if (url.Scheme != \u0022https\u0022 || !url.Host.EndsWith(\u0022.vintagestory.at\u0022)) throw new Exception(\u0022unexpected download address \u0022 \u002B url.Host \u002B \u0022.\u0022);\n    var name = Regex.Replace(Path.GetFileName((string)release[\u0022filename\u0022]), @\u0022[^\\w.\\- ()\u002B]\u0022, \u0022_\u0022);\n    var file = Path.Combine(work, name);\n    using (var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ThisCancellationToken))\n    {\n        response.EnsureSuccessStatusCode();\n        RequireSpace(work, response.Content.Headers.ContentLength ?? 0);\n        using (var stream = File.Create(file)) await response.Content.CopyToAsync(stream, ThisCancellationToken);\n    }\n    var downloaded = ReadMod(file);\n    if (!SameId(downloaded.Id, modId)) throw new Exception(\u0022the downloaded file is not this mod.\u0022);\n    AsServiceUser(placeMod, new[] { modsFolder, file, name }.Concat(installed.Select(m =\u003E m.File)).ToArray());\n    changed\u002B\u002B;\n    ScriptConsole.WriteLine((object)(\u0022Installed \u0022 \u002B (string)mod[\u0022name\u0022] \u002B \u0022 (\u0022 \u002B modId \u002B \u0022) \u0022 \u002B version \u002B \u0022.\u0022));\n    return downloaded.Dependencies;\n}\n\n// Accepts a mod id (carryon) or the link of the mod\u0027s page.\nasync Task\u003CJToken\u003E FindMod(HttpClient http, string id)\n{\n    var link = Regex.Match(id, @\u0022^https?://mods\\.vintagestory\\.at/(show/mod/)?([\\w\\-]\u002B)\u0022, RegexOptions.IgnoreCase);\n    if (!link.Success \u0026\u0026 !Regex.IsMatch(id, @\u0022^[\\w\\-]\u002B$\u0022)) throw new Exception(\u0022this is not a mod id or a link to mods.vintagestory.at.\u0022);\n    var key = link.Success ? link.Groups[2].Value : id;\n    if (link.Success)\n    {\n        // Links hold the page name or number, which can differ from the mod id.\n        allMods ??= JObject.Parse(await http.GetStringAsync(\u0022https://mods.vintagestory.at/api/mods\u0022, ThisCancellationToken))[\u0022mods\u0022];\n        var page = allMods.FirstOrDefault(m =\u003E link.Groups[1].Success ? (string)m[\u0022assetid\u0022] == key : SameId((string)m[\u0022urlalias\u0022], key));\n        if (page != null) key = (string)page[\u0022modid\u0022];\n    }\n    var result = JObject.Parse(await http.GetStringAsync(\u0022https://mods.vintagestory.at/api/mod/\u0022 \u002B key, ThisCancellationToken));\n    if ((string)result[\u0022statuscode\u0022] != \u0022200\u0022) throw new Exception(\u0022there is no mod with this id on mods.vintagestory.at.\u0022);\n    return result[\u0022mod\u0022];\n}\n\nbool SameId(string a, string b) { return string.Equals(a, b, StringComparison.OrdinalIgnoreCase); }\n\nList\u003C(string File, string Id, string Version, List\u003Cstring\u003E Dependencies)\u003E InstalledMods()\n{\n    var mods = new List\u003C(string, string, string, List\u003Cstring\u003E)\u003E();\n    if (!Directory.Exists(modsFolder)) return mods;\n    foreach (var file in Directory.GetFiles(modsFolder, \u0022*.zip\u0022))\n    {\n        try { mods.Add(ReadMod(file)); }\n        catch (Exception ex) { ScriptConsole.WriteLine((object)(Path.GetFileName(file) \u002B \u0022 is skipped: \u0022 \u002B ex.Message)); }\n    }\n    return mods;\n}\n\n(string File, string Id, string Version, List\u003Cstring\u003E Dependencies) ReadMod(string file)\n{\n    using (var zip = ZipFile.OpenRead(file))\n    {\n        var entry = zip.Entries.FirstOrDefault(e =\u003E SameId(e.FullName, \u0022modinfo.json\u0022)) ?? throw new Exception(\u0022it has no modinfo.json.\u0022);\n        using (var reader = new StreamReader(entry.Open()))\n        {\n            // The size in a zip can be wrong, so stop reading at 1 MB: a crafted file must not fill the memory.\n            var text = new char[1000000];\n            var length = reader.ReadBlock(text, 0, text.Length);\n            if (length == text.Length) throw new Exception(\u0022its modinfo.json is larger than 1 MB.\u0022);\n            var info = JObject.Parse(new string(text, 0, length));\n            string Text(string key) { return (string)info.GetValue(key, StringComparison.OrdinalIgnoreCase); }\n            // The game derives a missing mod id from the name in the same way.\n            var id = Text(\u0022modid\u0022) ?? Regex.Replace((Text(\u0022name\u0022) ?? \u0022\u0022).ToLowerInvariant(), \u0022[^a-z0-9]\u0022, \u0022\u0022);\n            var needs = info.GetValue(\u0022dependencies\u0022, StringComparison.OrdinalIgnoreCase) as JObject;\n            var names = needs == null ? new List\u003Cstring\u003E() : needs.Properties().Select(p =\u003E p.Name).Where(n =\u003E n != \u0022game\u0022 \u0026\u0026 n != \u0022survival\u0022 \u0026\u0026 n != \u0022creative\u0022).ToList();\n            return (file, id, Text(\u0022version\u0022) ?? \u0022\u0022, names);\n        }\n    }\n}\n\n\n// A folder of root outside the service folder. The service user can read it but not change it.\nstring CreateWorkFolder()\n{\n    var folder = Directory.CreateTempSubdirectory(\u0022vintagestory-\u0022).FullName;\n    if (!System.OperatingSystem.IsWindows())\n        File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute);\n    return folder;\n}\n\nvoid RequireSpace(string folder, long bytes)\n{\n    var free = new DriveInfo(folder).AvailableFreeSpace;\n    if (free \u003C bytes) throw new Exception(\u0022There is not enough free disk space in \u0022 \u002B folder \u002B \u0022: \u0022 \u002B (bytes / 1048576 \u002B 1) \u002B \u0022 MB is needed, \u0022 \u002B free / 1048576 \u002B \u0022 MB is free. Nothing was changed.\u0022);\n}\n\n// C# scripts run as root on Linux and the service folder belongs to the customer, who can replace any file or folder in\n// it with a link at any moment. Root therefore never writes there: this runs a fixed shell script as the service\u0027s own\n// user. Paths and names are only passed as arguments ($1, $2, ...). It throws when the script cannot start or fails.\nstring AsServiceUser(string script, params string[] args)\n{\n    var user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName;\n    if (string.IsNullOrEmpty(user)) throw new Exception(\u0022The user of this service is unknown. Nothing was changed.\u0022);\n    var start = new System.Diagnostics.ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, script, \u0022sh\u0022 }.Concat(args))\n    {\n        UserName = user, WorkingDirectory = \u0022/\u0022, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true\n    };\n    // The monitor\u0027s own environment is not for the customer\u0027s user.\n    start.Environment.Clear();\n    start.Environment[\u0022PATH\u0022] = \u0022/usr/local/bin:/usr/bin:/bin\u0022;\n    using (var process = System.Diagnostics.Process.Start(start))\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        var output = process.StandardOutput.ReadToEnd();\n        process.WaitForExit();\n        if (process.ExitCode != 0) throw new Exception(\u0022Changing the files of the service failed: \u0022 \u002B error.Result.Trim());\n        return output.Trim();\n    }\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 4,
+        "icon": "\u003Cpath d=\u0022M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z\u0022/\u003E",
+        "scriptInputVariables": [
+          {
+            "variable": {
+              "identifier": "92b14fdb-a428-4dea-a3c9-da6ccc00bcad",
+              "name": "ModIds",
+              "defaultValue": "",
+              "required": false,
+              "requiredMessage": "",
+              "scriptParameter": true,
+              "commandlineParameter": false,
+              "saveScriptParameter": false,
+              "syncCommandlineParameter": false,
+              "template": "${ModIds}",
+              "editor": {
+                "maxLength": 0,
+                "lines": 1,
+                "denyCharacters": [],
+                "regExValidation": "",
+                "inputType": 0,
+                "id": "ModIds",
+                "defaultValue": "",
+                "label": "Mods",
+                "description": "Ids or links from mods.vintagestory.at, separated by commas, for example carryon. Leave empty to update all installed mods.",
+                "required": false,
+                "valueType": "string",
+                "requiredMessage": "Value is required",
+                "parentId": null,
+                "parentValue": null,
+                "controlType": "DynamicTextBox",
+                "sm": 6,
+                "xs": 12,
+                "requiresAnyVisible": []
+              },
+              "createdDate": "2026-12-26T00:08:33.492486",
+              "modifiedDate": null,
+              "metadata": {},
+              "variableRoles": [
+                {
+                  "roleId": 2
+                },
+                {
+                  "roleId": 3
+                }
+              ]
+            },
+            "variableId": 6444
+          }
+        ],
+        "scriptRoles": [
+          {
+            "roleId": 3
+          },
+          {
+            "roleId": 2
+          }
+        ],
+        "editor": [],
+        "translations": [],
+        "identifier": "3f0342a4-4266-5832-9038-f3b5dd34d1bc"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "CustomServiceIcon"
+        ],
+        "name": "Remove a mod",
+        "description": "Deletes a mod from data/Mods.",
+        "code": "//refAssemblies: TCAdmin.Monitor.SDK.dll, System.Diagnostics.Process.dll\nusing System;\nusing System.IO;\nusing System.Linq;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\nvar name = Globals.Variables.TryGetValue(\u0022ModFile\u0022, out var value) ? Convert.ToString(value) : \u0022\u0022;\nif (string.IsNullOrWhiteSpace(name)) throw new Exception(\u0022Choose the mod to remove.\u0022);\nif (name != Path.GetFileName(name) || name.Contains(\u0027\\\\\u0027) || name.StartsWith(\u0022.\u0022)) throw new Exception(\u0022This is not the name of a mod file.\u0022);\nvar root = (string)ThisService.RootDirectory;\nvar file = Path.Combine(root, \u0022data\u0022, \u0022Mods\u0022, name);\nif (!File.Exists(file)) throw new Exception(name \u002B \u0022 is not in data/Mods.\u0022);\nAsServiceUser(\u0022rm \\\u0022$1\\\u0022\u0022, file);\nScriptConsole.WriteLine((object)(\u0022Removed \u0022 \u002B name \u002B \u0022. Restart the server to unload it. Blocks and items of the mod disappear from the world.\u0022));\n\n\n// C# scripts run as root on Linux and the service folder belongs to the customer, who can replace any file or folder in\n// it with a link at any moment. Root therefore never writes there: this runs a fixed shell script as the service\u0027s own\n// user. Paths and names are only passed as arguments ($1, $2, ...). It throws when the script cannot start or fails.\nstring AsServiceUser(string script, params string[] args)\n{\n    var user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName;\n    if (string.IsNullOrEmpty(user)) throw new Exception(\u0022The user of this service is unknown. Nothing was changed.\u0022);\n    var start = new System.Diagnostics.ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, script, \u0022sh\u0022 }.Concat(args))\n    {\n        UserName = user, WorkingDirectory = \u0022/\u0022, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true\n    };\n    // The monitor\u0027s own environment is not for the customer\u0027s user.\n    start.Environment.Clear();\n    start.Environment[\u0022PATH\u0022] = \u0022/usr/local/bin:/usr/bin:/bin\u0022;\n    using (var process = System.Diagnostics.Process.Start(start))\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        var output = process.StandardOutput.ReadToEnd();\n        process.WaitForExit();\n        if (process.ExitCode != 0) throw new Exception(\u0022Changing the files of the service failed: \u0022 \u002B error.Result.Trim());\n        return output.Trim();\n    }\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 5,
+        "icon": "\u003Cpath d=\u0022M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z\u0022/\u003E",
+        "scriptInputVariables": [
+          {
+            "variable": {
+              "identifier": "7dc9c2d7-e289-4f91-a328-4bf746f3d175",
+              "name": "ModFile",
+              "defaultValue": "",
+              "required": true,
+              "requiredMessage": "",
+              "scriptParameter": true,
+              "commandlineParameter": false,
+              "saveScriptParameter": false,
+              "syncCommandlineParameter": false,
+              "template": "${ModFile}",
+              "editor": {
+                "items": [],
+                "itemSource": "FileSystem",
+                "fileSystemSource": {
+                  "filterType": "Files",
+                  "filter": "data/Mods/*.zip;data/Mods/*.dll;data/Mods/*.cs",
+                  "excludeFilter": "",
+                  "includeSubDirectories": false,
+                  "itemValue": "Name",
+                  "itemDisplay": "Name",
+                  "displayRegex": null,
+                  "displayReplacement": null
+                },
+                "id": "ModFile",
+                "defaultValue": "",
+                "label": "Mod",
+                "description": "",
+                "required": true,
+                "valueType": "string",
+                "requiredMessage": "",
+                "parentId": null,
+                "parentValue": null,
+                "controlType": "DynamicComboBox",
+                "sm": 6,
+                "xs": 12,
+                "requiresAnyVisible": []
+              },
+              "createdDate": "2026-12-26T00:08:33.492499",
+              "modifiedDate": null,
+              "metadata": {},
+              "variableRoles": [
+                {
+                  "roleId": 2
+                },
+                {
+                  "roleId": 3
+                }
+              ]
+            },
+            "variableId": 6445
+          }
+        ],
+        "scriptRoles": [
+          {
+            "roleId": 3
+          },
+          {
+            "roleId": 2
+          }
+        ],
+        "editor": [],
+        "translations": [],
+        "identifier": "9f268ee4-28a4-5764-9048-4dd7c6f0f856"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Linux"
+        ],
+        "scriptEvents": [
+          "CustomQueryProtocol"
+        ],
+        "name": "Vintage Story query",
+        "description": "Reports the server online while its game port is listening and counts the connected players. Vintage Story has no server query.",
+        "code": "//refAssemblies: TCAdmin.Web.Shared.dll, System.Net.NetworkInformation.dll, System.Net.Primitives.dll\nusing System;\nusing System.Linq;\nusing System.Net;\nusing System.Net.NetworkInformation;\nusing TCAdmin.SDK.Hubs.Models.GameQuery;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// Vintage Story has no server query (the server answers one with \u0022Query complete\u0022 and nothing else), and bad packets\n// are written to its console. This runs on the machine that hosts the service, so it looks at the machine\u0027s own socket\n// list instead: online = the game port is listening, players = clients connected to it.\nstring address = Convert.ToString(Dynamic.Address);\nif (string.IsNullOrEmpty(address)) address = ThisService.IPAddress;\nint port = ThisService.GamePort;\n\ntry\n{\n    IPAddress.TryParse(address, out var ip);\n    var network = IPGlobalProperties.GetIPGlobalProperties();\n    var listening = network.GetActiveTcpListeners()\n        .Any(l =\u003E l.Port == port \u0026\u0026 (ip == null || l.Address.Equals(ip) || l.Address.Equals(IPAddress.Any) || l.Address.Equals(IPAddress.IPv6Any)));\n    var players = !listening ? 0 : network.GetActiveTcpConnections()\n        .Count(c =\u003E c.State == TcpState.Established \u0026\u0026 c.LocalEndPoint.Port == port \u0026\u0026 (ip == null || c.LocalEndPoint.Address.Equals(ip)));\n    Globals.ReturnValue = listening\n        ? new GameQueryResponse\n        {\n            Success = true,\n            Status = \u0022online\u0022,\n            Protocol = \u0022custom_script\u0022,\n            Address = address,\n            Hostname = $\u0022{address}:{port}\u0022,\n            Name = ThisService.Name,\n            GameType = \u0022Vintage Story\u0022,\n            Map = \u0022\u0022,\n            NumPlayers = Math.Min(players, ThisService.Slots),\n            MaxPlayers = ThisService.Slots,\n            NumSpectators = 0,\n            MaxSpectators = 0,\n            Retries = 0\n        }\n        : GameQueryResponse.DefaultOfflineResponse(address, \u0022custom_script\u0022, $\u0022Nothing is listening on {address}:{port}.\u0022);\n}\ncatch (Exception ex)\n{\n    Globals.ReturnValue = GameQueryResponse.DefaultOfflineResponse(address, \u0022custom_script\u0022, ex.Message);\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": true,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 6,
+        "icon": "\u003Cpath d=\u0022M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "21462efb-a896-5192-a4cc-520dfa9e0f37"
+      }
+    }
+  ],
+  "customModProviderConfigs": [],
+  "gamesCustomLinks": [],
+  "updates": [],
+  "createdDate": "2026-12-26T00:08:33.426088",
+  "modifiedDate": null,
+  "metadata": {},
+  "backupConfig": {
+    "enabled": true,
+    "backupType": "Full",
+    "compressBackup": true,
+    "stopServiceBeforeBackup": true,
+    "includedPaths": [
+      "data/Saves/**/*",
+      "data/Playerdata/**/*",
+      "data/Mods/**/*",
+      "data/ModConfig/**/*",
+      "data/ModData/**/*",
+      "data/serverconfig.json"
+    ],
+    "excludedPaths": [],
+    "maxBackupCount": null,
+    "maxBackupSpace": null
+  },
+  "rolePermissions": [
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    }
+  ],
+  "mods": [],
+  "queryMonitoringConfig": {
+    "enabled": true,
+    "checkInterval": "00:05:00",
+    "startupGracePeriod": "00:10:00",
+    "retryDelay": "00:00:30",
+    "failureThreshold": 3,
+    "failureAction": "Restart",
+    "maxFailureAction": "None",
+    "failureEmailTemplateKey": null,
+    "maxFailureEmailTemplateKey": null,
+    "logActivityOnFailure": true,
+    "autoRestartOnExit": true,
+    "autoRestartDelay": "00:00:05",
+    "autoRestartMaxAttempts": 3,
+    "autoRestartWindow": "00:05:00",
+    "logUnexpectedExit": true,
+    "slotDetectionEnabled": true,
+    "slotDetectionAction": "Stop",
+    "slotDetectionEmailTemplateKey": null,
+    "additionalAllowedSlots": 0,
+    "privateDetectionEnabled": true,
+    "privateDetectionAction": "Stop",
+    "privateDetectionEmailTemplateKey": null,
+    "brandDetectionEnabled": true,
+    "brandDetectionAction": "Stop",
+    "brandDetectionEmailTemplateKey": null,
+    "brandedText": "",
+    "brandedTextAtEnd": false,
+    "brandedTextAddSpace": false,
+    "brandRegex": "",
+    "brandRegexCaseInsensitive": false,
+    "rules": []
+  },
+  "fastDLConfig": {
+    "enabled": false,
+    "relativeRoot": "",
+    "urlExpression": "${FastDownloadBaseUrl}",
+    "includePatterns": [],
+    "excludePatterns": [],
+    "syncOnServiceCreate": false,
+    "autoSyncOnFileChange": true,
+    "compression": "None",
+    "maxCompressSizeKB": null,
+    "diskQuotaMB": null,
+    "requiresHttps": false,
+    "stripPaths": [
+      "addons/"
+    ]
+  },
+  "environmentVariables": [
+    {
+      "id": 217,
+      "blueprintId": 222,
+      "identifier": "b61c6dc6-870b-433e-acd7-f5ef4aad6ff0",
+      "name": "DOTNET_ROOT",
+      "value": "${ThisService.RootDirectory}/dotnet",
+      "valueType": "Template"
+    },
+    {
+      "id": 218,
+      "blueprintId": 222,
+      "identifier": "f122c798-7c45-4f62-9dbb-7d92bdec4e23",
+      "name": "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT",
+      "value": "0",
+      "valueType": "Static"
+    }
+  ]
+}
