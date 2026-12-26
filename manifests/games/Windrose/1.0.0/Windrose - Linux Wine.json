@@ -1,0 +1,2017 @@
+{
+  "__TCA:ExportVersion": "3.27.10.36415",
+  "__TCA:ExportedAt": "2026-12-26T17:41:26.1440088Z",
+  "name": "Windrose (Linux / Wine)",
+  "shortName": "Windrose",
+  "description": "",
+  "aiCustomPrompt": null,
+  "operatingSystem": "Windows",
+  "iconImage": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3041230/f8ae552a1c3eb4a6d3015867a6a4a64c02b9cd8d.jpg",
+  "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3041230/f83b7aa29874e6e57fd20ab0642269536723ac1a/ss_f83b7aa29874e6e57fd20ab0642269536723ac1a.1920x1080.jpg",
+  "minSlots": 1,
+  "maxSlots": 10,
+  "defaultSlots": 4,
+  "startedUntilResponding": false,
+  "startingTimeout": "00:00:00",
+  "defaultDiskSpace": null,
+  "categoryId": 1,
+  "editableExtensions": [
+    ".json",
+    ".ini",
+    ".txt"
+  ],
+  "logExtensions": [
+    "R5*.log"
+  ],
+  "maxEditableSize": null,
+  "maxConcurrentScriptRuns": 5,
+  "restartNeededNotice": "Banner",
+  "createDatabaseOnServiceCreate": false,
+  "queryRconProtocolConfig": {
+    "queryProtocol": "custom_script",
+    "rconProtocol": "",
+    "privateRule": "",
+    "privateRuleValue": "",
+    "hiddenRules": [],
+    "eosClientId": "",
+    "eosClientSecret": "",
+    "eosDeploymentId": "",
+    "eosGrantType": ""
+  },
+  "consoleConfig": {
+    "enabled": true,
+    "outputSource": "LogFile",
+    "logFile": "R5/Saved/Logs/R5.log",
+    "inputSource": "None",
+    "printRconResponse": false,
+    "outputFilters": "",
+    "stopCommand": "",
+    "waitAfterStopCommand": 30000,
+    "screenCaptureTitleBar": false,
+    "screenCaptureQuality": 25,
+    "screenCaptureFPS": 10,
+    "screenCaptureAllowMouse": false,
+    "screenCaptureAllowKeys": false,
+    "screenCaptureMouseHardware": true
+  },
+  "ipPortAllocationConfig": {
+    "usePrimaryIpOnly": true,
+    "useDefaultPortsOnly": false,
+    "supportsIpv6": false,
+    "uniquePort": "Server",
+    "customPorts": [
+      {
+        "id": "GamePort",
+        "port": 7777,
+        "expression": "",
+        "description": "Game (TCP and UDP)",
+        "uriTemplate": null
+      },
+      {
+        "id": "QueryPort",
+        "port": 7777,
+        "expression": "GamePort",
+        "description": "Status check, always the game port",
+        "uriTemplate": null
+      }
+    ],
+    "portIncrement": 10
+  },
+  "fileAndDirectoryConfig": {
+    "relativeExecutable": "R5/Binaries/Win64/WindroseServer-Win64-Shipping.exe",
+    "relativeWorkingDirectory": "",
+    "autoSetupFolderName": "windrose-wine",
+    "failOnMissingExecutable": true,
+    "externalDownloadEnable": false,
+    "externalDownloadUrl": "",
+    "externalDownloadFileName": null
+  },
+  "steamConfig": {
+    "steamUpdate": true,
+    "appId": 4129620,
+    "runAsServiceUser": false,
+    "branch": "public",
+    "branchPassword": null,
+    "storeId": 3041230,
+    "extraParameters": "",
+    "steamUsername": "anonymous",
+    "steamPassword": "",
+    "steamDownloadRetries": 5,
+    "updateAfterCreateOrReinstall": false,
+    "verifyAll": false,
+    "steamTool": "DepotDownloader"
+  },
+  "gameCommandlineConfig": {
+    "privateCommandline": "",
+    "privateCustomCommandline": ""
+  },
+  "commandlineConfig": {
+    "enableSelection": false,
+    "defaultCommandline": "-log -MULTIHOME=${IPAddress}",
+    "defaultCustomCommandline": "-log -MULTIHOME=${IPAddress}",
+    "predefinedCommandlines": []
+  },
+  "runAsConfig": {
+    "runAs": "TCAGame",
+    "specificUsername": "",
+    "specificPassword": "",
+    "interactWithDesktop": false,
+    "elevated": false
+  },
+  "identifier": "14854c78-30ae-508a-b7f3-26adbeb1687e",
+  "hostingConfig": {
+    "role": "None",
+    "hostedGameIds": [],
+    "pendingHostedGames": [],
+    "maxHostedServices": 0
+  },
+  "hostedGames": [],
+  "hostedGameNames": [],
+  "gameVariables": [
+    {
+      "identifier": "7b23c916-9f7c-48a4-a0ad-be4a736c9847",
+      "name": "UseDirectConnection",
+      "defaultValue": "true",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${UseDirectConnection}",
+      "editor": {
+        "items": [
+          {
+            "text": "IP address and port",
+            "value": "true"
+          },
+          {
+            "text": "Invite code",
+            "value": "false"
+          }
+        ],
+        "itemSource": "CustomList",
+        "fileSystemSource": null,
+        "id": "UseDirectConnection",
+        "defaultValue": "true",
+        "label": "Join with",
+        "description": "The game offers one of the two at a time.",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.477667",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "cd7305c6-260c-4b10-ad15-bb2ff4b004d5",
+      "name": "InviteCode",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${InviteCode}",
+      "editor": {
+        "maxLength": 32,
+        "lines": 1,
+        "denyCharacters": [],
+        "regExValidation": "^([A-Za-z0-9]{6,32})?$",
+        "inputType": 0,
+        "id": "InviteCode",
+        "defaultValue": "",
+        "label": "Invite code",
+        "description": "At least 6 letters or numbers, case sensitive. Leave empty and the server makes one at its next start.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "Value is required",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.491585",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "cb9bbb24-3a65-4982-80dc-ccf52992aa4d",
+      "name": "Region",
+      "defaultValue": "",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${Region}",
+      "editor": {
+        "items": [
+          {
+            "text": "Automatic",
+            "value": ""
+          },
+          {
+            "text": "Europe and North America",
+            "value": "EU"
+          },
+          {
+            "text": "CIS",
+            "value": "CIS"
+          },
+          {
+            "text": "South East Asia",
+            "value": "SEA"
+          }
+        ],
+        "itemSource": "CustomList",
+        "fileSystemSource": null,
+        "id": "Region",
+        "defaultValue": "",
+        "label": "Invite code region",
+        "description": "Connection service used with an invite code.",
+        "required": false,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.495573",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "8430f1b1-46f5-48d7-b393-34fe2aec1880",
+      "name": "Difficulty",
+      "defaultValue": "Medium",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${Difficulty}",
+      "editor": {
+        "items": [
+          {
+            "text": "Easy",
+            "value": "Easy"
+          },
+          {
+            "text": "Medium",
+            "value": "Medium"
+          },
+          {
+            "text": "Hard",
+            "value": "Hard"
+          },
+          {
+            "text": "Custom",
+            "value": "Custom"
+          }
+        ],
+        "itemSource": "CustomList",
+        "fileSystemSource": null,
+        "id": "Difficulty",
+        "defaultValue": "Medium",
+        "label": "Difficulty",
+        "description": "Applied when the server starts. A new world gets it at its second start.",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": null,
+        "parentValue": null,
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.49565",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "fe5985f0-63b5-4c12-9afe-2e19c576d69b",
+      "name": "CombatDifficulty",
+      "defaultValue": "Normal",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${CombatDifficulty}",
+      "editor": {
+        "items": [
+          {
+            "text": "Easy",
+            "value": "Easy"
+          },
+          {
+            "text": "Normal",
+            "value": "Normal"
+          },
+          {
+            "text": "Hard",
+            "value": "Hard"
+          }
+        ],
+        "itemSource": "CustomList",
+        "fileSystemSource": null,
+        "id": "CombatDifficulty",
+        "defaultValue": "Normal",
+        "label": "Combat difficulty",
+        "description": "Boss fights and how aggressive enemies are.",
+        "required": true,
+        "valueType": "string",
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicComboBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.495676",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "e249f234-ba90-4fc8-9155-8b08d96a5138",
+      "name": "MobHealth",
+      "defaultValue": "1",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${MobHealth}",
+      "editor": {
+        "decimals": 2,
+        "step": 0.1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 0.2,
+        "maxValue": 5,
+        "id": "MobHealth",
+        "defaultValue": "1",
+        "label": "Enemy health",
+        "description": "Multiplier, 0.2 to 5.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.495701",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "9e2e6347-1509-4b8d-a704-de2cceee3020",
+      "name": "MobDamage",
+      "defaultValue": "1",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${MobDamage}",
+      "editor": {
+        "decimals": 2,
+        "step": 0.1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 0.2,
+        "maxValue": 5,
+        "id": "MobDamage",
+        "defaultValue": "1",
+        "label": "Enemy damage",
+        "description": "Multiplier, 0.2 to 5.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.500408",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "42d58971-1538-473b-af8e-d74cc40321e6",
+      "name": "ShipsHealth",
+      "defaultValue": "1",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${ShipsHealth}",
+      "editor": {
+        "decimals": 2,
+        "step": 0.1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 0.4,
+        "maxValue": 5,
+        "id": "ShipsHealth",
+        "defaultValue": "1",
+        "label": "Enemy ship health",
+        "description": "Multiplier, 0.4 to 5.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.500451",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "62d38a89-d3e0-4cee-ba95-c343174a6021",
+      "name": "ShipsDamage",
+      "defaultValue": "1",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${ShipsDamage}",
+      "editor": {
+        "decimals": 2,
+        "step": 0.1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 0.2,
+        "maxValue": 2.5,
+        "id": "ShipsDamage",
+        "defaultValue": "1",
+        "label": "Enemy ship damage",
+        "description": "Multiplier, 0.2 to 2.5.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.500484",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "f6e62cf8-9ce0-4abb-9aaf-1cf0ea200ba4",
+      "name": "BoardingDifficulty",
+      "defaultValue": "1",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${BoardingDifficulty}",
+      "editor": {
+        "decimals": 2,
+        "step": 0.1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 0.2,
+        "maxValue": 5,
+        "id": "BoardingDifficulty",
+        "defaultValue": "1",
+        "label": "Boarding difficulty",
+        "description": "How many sailors to defeat in a boarding, 0.2 to 5.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.500505",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "ae14934e-415c-4a7a-9bcb-b27f4ade76e5",
+      "name": "CoopEnemyScaling",
+      "defaultValue": "1",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${CoopEnemyScaling}",
+      "editor": {
+        "decimals": 2,
+        "step": 0.1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 0,
+        "maxValue": 2,
+        "id": "CoopEnemyScaling",
+        "defaultValue": "1",
+        "label": "Enemy scaling per player",
+        "description": "How much more health enemies get with more players, 0 to 2.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.500525",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "33cc127c-ee9e-43dd-8052-9b6355b5e820",
+      "name": "CoopShipScaling",
+      "defaultValue": "0",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${CoopShipScaling}",
+      "editor": {
+        "decimals": 2,
+        "step": 0.1,
+        "spinner": true,
+        "valueType": "double",
+        "minValue": 0,
+        "maxValue": 2,
+        "id": "CoopShipScaling",
+        "defaultValue": "0",
+        "label": "Enemy ship scaling per player",
+        "description": "How much more health enemy ships get with more players, 0 to 2.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicNumericTextBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.50054",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "58ca27b7-8298-4131-869f-3d85e81102c4",
+      "name": "SharedQuests",
+      "defaultValue": "true",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${SharedQuests}",
+      "editor": {
+        "valueType": "bool",
+        "checkedValue": "true",
+        "uncheckedValue": "false",
+        "id": "SharedQuests",
+        "defaultValue": "true",
+        "label": "Shared co-op quests",
+        "description": "A finished co-op quest counts for every player who has it active.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicCheckBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.500553",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    },
+    {
+      "identifier": "12d231f3-2fc5-4e33-8667-ec3a5265b3d6",
+      "name": "ImmersiveExploration",
+      "defaultValue": "false",
+      "required": false,
+      "requiredMessage": "",
+      "scriptParameter": false,
+      "commandlineParameter": false,
+      "saveScriptParameter": false,
+      "syncCommandlineParameter": false,
+      "template": "${ImmersiveExploration}",
+      "editor": {
+        "valueType": "bool",
+        "checkedValue": "true",
+        "uncheckedValue": "false",
+        "id": "ImmersiveExploration",
+        "defaultValue": "false",
+        "label": "Immersive exploration",
+        "description": "Hides the map markers of points of interest.",
+        "required": false,
+        "requiredMessage": "",
+        "parentId": "Difficulty",
+        "parentValue": "Custom",
+        "controlType": "DynamicCheckBox",
+        "sm": 6,
+        "xs": 12,
+        "requiresAnyVisible": []
+      },
+      "createdDate": "2026-12-26T01:28:42.503978",
+      "modifiedDate": null,
+      "metadata": {},
+      "variableRoles": [
+        {
+          "roleId": 2
+        },
+        {
+          "roleId": 3
+        }
+      ]
+    }
+  ],
+  "configFiles": [
+    {
+      "id": 519,
+      "identifier": "9adba03f-d29b-400d-961c-bea88a9be2ea",
+      "relativePath": "R5/ServerDescription.json",
+      "description": "Server settings (ServerDescription.json)",
+      "template": "{\n\t\u0022Version\u0022: 1,\n\t\u0022ServerDescription_Persistent\u0022:\n\t{\n\t\t\u0022InviteCode\u0022: \u0022${InviteCode}\u0022,\n\t\t\u0022IsPasswordProtected\u0022: false,\n\t\t\u0022Password\u0022: \u0022${PrivatePassword}\u0022,\n\t\t\u0022ServerName\u0022: \u0022${Hostname}\u0022,\n\t\t\u0022MaxPlayerCount\u0022: ${Slots},\n\t\t\u0022UserSelectedRegion\u0022: \u0022${Region}\u0022,\n\t\t\u0022UseDirectConnection\u0022: ${UseDirectConnection},\n\t\t\u0022DirectConnectionServerPort\u0022: ${GamePort},\n\t\t\u0022DirectConnectionProxyAddress\u0022: \u0022${IPAddress}\u0022,\n\t\t\u0022AutoLoadLatestBackupIfHasBroken\u0022: true\n\t}\n}\n",
+      "order": 1,
+      "enableEditor": true,
+      "editor": [
+        {
+          "icon": null,
+          "id": "Header_Server",
+          "defaultValue": null,
+          "label": "Server",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicHeader",
+          "sm": 12,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "maxLength": 64,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "^[^\u0022\\\\\\x00-\\x1f]*$",
+          "inputType": 0,
+          "id": "Hostname",
+          "defaultValue": "",
+          "label": "Server name",
+          "description": "No double quotes or backslashes.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "maxLength": 30,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "^[^\u0022\\\\\\x00-\\x1f]*$",
+          "inputType": 0,
+          "id": "PrivatePassword",
+          "defaultValue": "",
+          "label": "Join password",
+          "description": "Leave empty for an open server. No double quotes or backslashes.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "icon": null,
+          "id": "Header_Join",
+          "defaultValue": null,
+          "label": "How players join",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicHeader",
+          "sm": 12,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "items": [
+            {
+              "text": "IP address and port",
+              "value": "true"
+            },
+            {
+              "text": "Invite code",
+              "value": "false"
+            }
+          ],
+          "itemSource": "CustomList",
+          "fileSystemSource": null,
+          "id": "UseDirectConnection",
+          "defaultValue": "true",
+          "label": "Join with",
+          "description": "The game offers one of the two at a time.",
+          "required": true,
+          "valueType": "string",
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicComboBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "maxLength": 32,
+          "lines": 1,
+          "denyCharacters": [],
+          "regExValidation": "^([A-Za-z0-9]{6,32})?$",
+          "inputType": 0,
+          "id": "InviteCode",
+          "defaultValue": "",
+          "label": "Invite code",
+          "description": "At least 6 letters or numbers, case sensitive. Leave empty and the server makes one at its next start.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "items": [
+            {
+              "text": "Automatic",
+              "value": ""
+            },
+            {
+              "text": "Europe and North America",
+              "value": "EU"
+            },
+            {
+              "text": "CIS",
+              "value": "CIS"
+            },
+            {
+              "text": "South East Asia",
+              "value": "SEA"
+            }
+          ],
+          "itemSource": "CustomList",
+          "fileSystemSource": null,
+          "id": "Region",
+          "defaultValue": "",
+          "label": "Invite code region",
+          "description": "Connection service used with an invite code.",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicComboBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        }
+      ]
+    },
+    {
+      "id": 520,
+      "identifier": "14dac73e-b0c4-4988-8c52-4ef02e644a22",
+      "relativePath": "WorldSettings.json",
+      "description": "World settings (difficulty)",
+      "template": "{\n\t\u0022Difficulty\u0022: \u0022${Difficulty}\u0022,\n\t\u0022Custom\u0022:\n\t{\n\t\t\u0022CombatDifficulty\u0022: \u0022${CombatDifficulty}\u0022,\n\t\t\u0022MobHealthMultiplier\u0022: ${MobHealth},\n\t\t\u0022MobDamageMultiplier\u0022: ${MobDamage},\n\t\t\u0022ShipsHealthMultiplier\u0022: ${ShipsHealth},\n\t\t\u0022ShipsDamageMultiplier\u0022: ${ShipsDamage},\n\t\t\u0022BoardingDifficultyMultiplier\u0022: ${BoardingDifficulty},\n\t\t\u0022Coop.StatsCorrectionModifier\u0022: ${CoopEnemyScaling},\n\t\t\u0022Coop.ShipStatsCorrectionModifier\u0022: ${CoopShipScaling},\n\t\t\u0022Coop.SharedQuests\u0022: ${SharedQuests},\n\t\t\u0022EasyExplore\u0022: ${ImmersiveExploration}\n\t}\n}\n",
+      "order": 2,
+      "enableEditor": true,
+      "editor": [
+        {
+          "icon": null,
+          "id": "Header_World",
+          "defaultValue": null,
+          "label": "World",
+          "description": "",
+          "required": false,
+          "valueType": "string",
+          "requiredMessage": "Value is required",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicHeader",
+          "sm": 12,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "items": [
+            {
+              "text": "Easy",
+              "value": "Easy"
+            },
+            {
+              "text": "Medium",
+              "value": "Medium"
+            },
+            {
+              "text": "Hard",
+              "value": "Hard"
+            },
+            {
+              "text": "Custom",
+              "value": "Custom"
+            }
+          ],
+          "itemSource": "CustomList",
+          "fileSystemSource": null,
+          "id": "Difficulty",
+          "defaultValue": "Medium",
+          "label": "Difficulty",
+          "description": "Applied when the server starts. A new world gets it at its second start.",
+          "required": true,
+          "valueType": "string",
+          "requiredMessage": "",
+          "parentId": null,
+          "parentValue": null,
+          "controlType": "DynamicComboBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "items": [
+            {
+              "text": "Easy",
+              "value": "Easy"
+            },
+            {
+              "text": "Normal",
+              "value": "Normal"
+            },
+            {
+              "text": "Hard",
+              "value": "Hard"
+            }
+          ],
+          "itemSource": "CustomList",
+          "fileSystemSource": null,
+          "id": "CombatDifficulty",
+          "defaultValue": "Normal",
+          "label": "Combat difficulty",
+          "description": "Boss fights and how aggressive enemies are.",
+          "required": true,
+          "valueType": "string",
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicComboBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "decimals": 2,
+          "step": 0.1,
+          "spinner": true,
+          "valueType": "double",
+          "minValue": 0.2,
+          "maxValue": 5,
+          "id": "MobHealth",
+          "defaultValue": "1",
+          "label": "Enemy health",
+          "description": "Multiplier, 0.2 to 5.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicNumericTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "decimals": 2,
+          "step": 0.1,
+          "spinner": true,
+          "valueType": "double",
+          "minValue": 0.2,
+          "maxValue": 5,
+          "id": "MobDamage",
+          "defaultValue": "1",
+          "label": "Enemy damage",
+          "description": "Multiplier, 0.2 to 5.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicNumericTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "decimals": 2,
+          "step": 0.1,
+          "spinner": true,
+          "valueType": "double",
+          "minValue": 0.4,
+          "maxValue": 5,
+          "id": "ShipsHealth",
+          "defaultValue": "1",
+          "label": "Enemy ship health",
+          "description": "Multiplier, 0.4 to 5.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicNumericTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "decimals": 2,
+          "step": 0.1,
+          "spinner": true,
+          "valueType": "double",
+          "minValue": 0.2,
+          "maxValue": 2.5,
+          "id": "ShipsDamage",
+          "defaultValue": "1",
+          "label": "Enemy ship damage",
+          "description": "Multiplier, 0.2 to 2.5.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicNumericTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "decimals": 2,
+          "step": 0.1,
+          "spinner": true,
+          "valueType": "double",
+          "minValue": 0.2,
+          "maxValue": 5,
+          "id": "BoardingDifficulty",
+          "defaultValue": "1",
+          "label": "Boarding difficulty",
+          "description": "How many sailors to defeat in a boarding, 0.2 to 5.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicNumericTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "decimals": 2,
+          "step": 0.1,
+          "spinner": true,
+          "valueType": "double",
+          "minValue": 0,
+          "maxValue": 2,
+          "id": "CoopEnemyScaling",
+          "defaultValue": "1",
+          "label": "Enemy scaling per player",
+          "description": "How much more health enemies get with more players, 0 to 2.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicNumericTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "decimals": 2,
+          "step": 0.1,
+          "spinner": true,
+          "valueType": "double",
+          "minValue": 0,
+          "maxValue": 2,
+          "id": "CoopShipScaling",
+          "defaultValue": "0",
+          "label": "Enemy ship scaling per player",
+          "description": "How much more health enemy ships get with more players, 0 to 2.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicNumericTextBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "valueType": "bool",
+          "checkedValue": "true",
+          "uncheckedValue": "false",
+          "id": "SharedQuests",
+          "defaultValue": "true",
+          "label": "Shared co-op quests",
+          "description": "A finished co-op quest counts for every player who has it active.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicCheckBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        },
+        {
+          "valueType": "bool",
+          "checkedValue": "true",
+          "uncheckedValue": "false",
+          "id": "ImmersiveExploration",
+          "defaultValue": "false",
+          "label": "Immersive exploration",
+          "description": "Hides the map markers of points of interest.",
+          "required": false,
+          "requiredMessage": "",
+          "parentId": "Difficulty",
+          "parentValue": "Custom",
+          "controlType": "DynamicCheckBox",
+          "sm": 6,
+          "xs": 12,
+          "requiresAnyVisible": []
+        }
+      ]
+    }
+  ],
+  "fileSystemPermissions": [
+    {
+      "roleId": 2,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "additionalPermissions": [],
+        "customRootFolder": null
+      }
+    },
+    {
+      "roleId": 3,
+      "rootPermission": {
+        "permissionMode": "Basic",
+        "defaultPermissions": "Write, Read, Delete",
+        "additionalPermissions": [],
+        "customRootFolder": null
+      }
+    }
+  ],
+  "gamesScripts": [
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "BeforeServiceCreated",
+          "BeforeServiceReinstalled",
+          "AfterServiceCreated",
+          "AfterServiceReinstalled"
+        ],
+        "name": "Install Wine",
+        "description": "Installs Wine and the tools the panel needs to run this Windows server on the host, and creates the Wine folder of the service.",
+        "code": "//refAssemblies: System.Diagnostics.Process.dll, TCAdmin.Monitor.SDK.dll\nusing System;\nusing System.Diagnostics;\nusing System.IO;\nusing System.Linq;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// Installs what the panel needs to run this Windows server on Linux - Wine, winetricks, Xvfb and xdotool - with apt\n// (Debian, Ubuntu) or dnf/yum (Red Hat). Anything already there is skipped. Runs before the create or reinstall, so the\n// panel\u0027s own check passes, and after it to prepare the Wine folder of the service.\nconst int MaxFileSize = 1024;\nvar tools = new (string Command, string[] Apt, string[] Rpm)[]\n{\n    (\u0022wine\u0022, new[] { \u0022wine\u0022, \u0022wine64\u0022 }, new[] { \u0022wine\u0022 }),\n    (\u0022wineserver\u0022, new[] { \u0022wine\u0022, \u0022wine64\u0022 }, new[] { \u0022wine\u0022 }),\n    (\u0022winetricks\u0022, new[] { \u0022winetricks\u0022 }, new[] { \u0022winetricks\u0022 }),\n    (\u0022Xvfb\u0022, new[] { \u0022xvfb\u0022 }, new[] { \u0022xorg-x11-server-Xvfb\u0022 }),\n    (\u0022xdotool\u0022, new[] { \u0022xdotool\u0022 }, new[] { \u0022xdotool\u0022 }),\n};\nvar apt = Shell(\u0022command -v apt-get\u0022);\nvar installer = apt ? \u0022DEBIAN_FRONTEND=noninteractive apt-get install -y \u0022 : Shell(\u0022command -v dnf\u0022) ? \u0022dnf install -y \u0022 : \u0022yum install -y \u0022;\nvar updated = false;\nforeach (var tool in tools)\n{\n    if (Shell(\u0022command -v \u0022 \u002B tool.Command)) continue;\n    var names = apt ? tool.Apt : tool.Rpm;\n    ScriptConsole.WriteLine((object)(tool.Command \u002B \u0022 is missing on this host; installing \u0022 \u002B string.Join(\u0022 or \u0022, names) \u002B \u0022.\u0022));\n    if (apt \u0026\u0026 !updated) updated = Shell(\u0022DEBIAN_FRONTEND=noninteractive apt-get update\u0022);\n    if (!names.Any(p =\u003E Shell(installer \u002B p)) || !Shell(\u0022command -v \u0022 \u002B tool.Command))\n        throw new Exception(tool.Command \u002B \u0022 is missing and could not be installed. Install one of these packages on the host: \u0022 \u002B string.Join(\u0022, \u0022, names));\n}\n\n// Before a create there is no service user and no file yet.\nvar root = Path.GetFullPath((string)ThisService.RootDirectory).TrimEnd(\u0027/\u0027);\nstring user = null;\ntry { user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName; }\ncatch (FileNotFoundException) { }\nif (string.IsNullOrEmpty(user) || !File.Exists(Path.Combine(root, \u0022R5\u0022, \u0022Binaries\u0022, \u0022Win64\u0022, \u0022WindroseServer-Win64-Shipping.exe\u0022)))\n{\n    ScriptConsole.WriteLine((object)\u0022Wine is installed. Its folder in the service is prepared after the files are installed.\u0022);\n    return;\n}\n\n// The first start of Wine takes about a minute, longer than the panel waits for the server to start, so its folder is\n// made here, with the settings the panel uses. The panel skips it when it finds the marker file.\nvar output = AsServiceUser(null, @\u0022\nprefix=\u0022\u0022$1/.wine\u0022\u0022; marker=\u0022\u0022$prefix/.tcadmin-initialized\u0022\u0022\n[ -f \u0022\u0022$marker\u0022\u0022 ] \u0026\u0026 exit 0\nexport HOME=\u0022\u0022$1\u0022\u0022 WINEPREFIX=\u0022\u0022$prefix\u0022\u0022 WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES=\u0027mscoree=;mshtml=\u0027\ncd \u0022\u0022$1\u0022\u0022 || exit 1\ntimeout 300 wineboot -u \u003E/dev/null 2\u003E\u00261 || { echo \u0027wineboot failed\u0027 \u003E\u00262; exit 1; }\ntimeout 60 wineserver -w\ndate -u \u002B%Y-%m-%dT%H:%M:%SZ \u003E \u0022\u0022$marker\u0022\u0022 || exit 1\necho created\u0022, root);\nif (output.Length \u003E 0) ScriptConsole.WriteLine((object)\u0022The Wine folder of the service is ready.\u0022);\n\nbool Shell(string command)\n{\n    using (var process = Process.Start(new ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, command }) { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false }))\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        process.StandardOutput.ReadToEnd();\n        process.WaitForExit();\n        return process.ExitCode == 0 \u0026\u0026 error.Result != null;\n    }\n}\n\n// C# scripts run as root on Linux and the service folder belongs to the customer, who can replace any file or folder in\n// it with a link at any moment. Root therefore never opens anything there: this runs a fixed shell script as the\n// service\u0027s own user. Paths are only passed as arguments ($1, $2), content through the standard input and output. It\n// throws when the script cannot start or fails.\nbyte[] AsServiceUser(byte[] input, string script, params string[] args)\n{\n    var user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName;\n    if (string.IsNullOrEmpty(user)) throw new Exception(\u0022The user of this service is unknown. Nothing was changed.\u0022);\n    var start = new System.Diagnostics.ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, script, \u0022sh\u0022 }.Concat(args))\n    {\n        UserName = user, WorkingDirectory = \u0022/\u0022, UseShellExecute = false,\n        RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true\n    };\n    // The monitor\u0027s own environment is not for the customer\u0027s user.\n    start.Environment.Clear();\n    start.Environment[\u0022PATH\u0022] = \u0022/usr/local/bin:/usr/bin:/bin\u0022;\n    using (var process = System.Diagnostics.Process.Start(start))\n    using (var output = new MemoryStream())\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        // The scripts read all of their input before they write anything, so this cannot block.\n        try { using (process.StandardInput) process.StandardInput.BaseStream.Write(input ?? Array.Empty\u003Cbyte\u003E()); }\n        catch (IOException) { } // it failed before it read everything; the exit code tells\n        process.StandardOutput.BaseStream.CopyTo(output);\n        process.WaitForExit();\n        if (process.ExitCode != 0) throw new Exception(\u0022The files of the service could not be read or changed: \u0022 \u002B error.Result.Trim());\n        return output.ToArray();\n    }\n}\n\n// The content of a file, or null when there is none.\nbyte[] ReadServiceFile(string path)\n{\n    var data = AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ]; then echo; timeout 60 head -c \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; fi\u0022, path, (MaxFileSize \u002B 1).ToString());\n    if (data.Length \u003E MaxFileSize \u002B 1) throw new Exception(Path.GetFileName(path) \u002B \u0022 is too large.\u0022);\n    return data.Length == 0 ? null : data.AsSpan(1).ToArray();\n}\n\n// Writes next to the file and swaps it in, so a failure never leaves half a file behind.\nvoid WriteServiceFile(string path, byte[] data)\n{\n    AsServiceUser(data, \u0022set -e; rm -f \\\u0022$1.tmp\\\u0022; cat \u003E \\\u0022$1.tmp\\\u0022; mv -fT \\\u0022$1.tmp\\\u0022 \\\u0022$1\\\u0022\u0022, path);\n}\n\n// The newest file with this ending, or null.\nstring NewestServiceFile(string folder, string ending)\n{\n    var name = System.Text.Encoding.UTF8.GetString(AsServiceUser(null, \u0022cd \\\u0022$1\\\u0022 2\u003E/dev/null || exit 0; ls -t | grep -F -e \\\u0022$2\\\u0022 | head -n 1\u0022, folder, ending)).Trim();\n    return name == \u0022\u0022 ? null : Path.Combine(folder, Path.GetFileName(name));\n}\n\nbool ServiceFileContains(string path, string text)\n{\n    return AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ] \u0026\u0026 timeout 30 grep -qaF -e \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; then echo yes; fi\u0022, path, text).Length \u003E 0;\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 1,
+        "icon": "\u003Cpath d=\u0022M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "0cf1edd0-bbfb-5822-be32-bf19346abfa2"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "BeforeServiceStarted"
+        ],
+        "name": "Check the server settings",
+        "description": "Before a start: turns password protection on or off to match the join password, and writes the address, port and slots of the service to ServerDescription.json.",
+        "code": "//refAssemblies: System.Text.Json.dll, System.Diagnostics.Process.dll, TCAdmin.Monitor.SDK.dll\nusing System;\nusing System.IO;\nusing System.Linq;\nusing System.Text.Encodings.Web;\nusing System.Text.Json;\nusing System.Text.Json.Nodes;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// The game has two settings for one password: Password, and IsPasswordProtected, which must agree with it. The panel\n// edits only the first, so the second is set here. The address, port and slots of the service are put back as well.\nconst int MaxFileSize = 1024 * 1024;\nvar file = Path.Combine((string)ThisService.RootDirectory, \u0022R5\u0022, \u0022ServerDescription.json\u0022);\nvar data = ReadServiceFile(file);\nif (data == null) return;\nJsonNode json;\ntry { json = JsonNode.Parse(new MemoryStream(data)); }\ncatch (JsonException ex) { throw new Exception(\u0022R5/ServerDescription.json is not valid JSON, so the server would replace it with default settings. Fix it in the file editor. \u0022 \u002B ex.Message); }\nif (json?[\u0022ServerDescription_Persistent\u0022] is not JsonObject s) return;\nvar before = json.ToJsonString();\ns[\u0022IsPasswordProtected\u0022] = !string.IsNullOrEmpty((string)s[\u0022Password\u0022]);\ns[\u0022MaxPlayerCount\u0022] = Convert.ToInt32(ThisService.Slots);\ns[\u0022DirectConnectionServerPort\u0022] = Convert.ToInt32(ThisService.GamePort);\ns[\u0022DirectConnectionProxyAddress\u0022] = Convert.ToString(ThisService.IPAddress);\nif (json.ToJsonString() == before) return;\nWriteServiceFile(file, JsonSerializer.SerializeToUtf8Bytes(json, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));\nScriptConsole.WriteLine((object)\u0022Updated ServerDescription.json.\u0022);\n\n// C# scripts run as root on Linux and the service folder belongs to the customer, who can replace any file or folder in\n// it with a link at any moment. Root therefore never opens anything there: this runs a fixed shell script as the\n// service\u0027s own user. Paths are only passed as arguments ($1, $2), content through the standard input and output. It\n// throws when the script cannot start or fails.\nbyte[] AsServiceUser(byte[] input, string script, params string[] args)\n{\n    var user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName;\n    if (string.IsNullOrEmpty(user)) throw new Exception(\u0022The user of this service is unknown. Nothing was changed.\u0022);\n    var start = new System.Diagnostics.ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, script, \u0022sh\u0022 }.Concat(args))\n    {\n        UserName = user, WorkingDirectory = \u0022/\u0022, UseShellExecute = false,\n        RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true\n    };\n    // The monitor\u0027s own environment is not for the customer\u0027s user.\n    start.Environment.Clear();\n    start.Environment[\u0022PATH\u0022] = \u0022/usr/local/bin:/usr/bin:/bin\u0022;\n    using (var process = System.Diagnostics.Process.Start(start))\n    using (var output = new MemoryStream())\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        // The scripts read all of their input before they write anything, so this cannot block.\n        try { using (process.StandardInput) process.StandardInput.BaseStream.Write(input ?? Array.Empty\u003Cbyte\u003E()); }\n        catch (IOException) { } // it failed before it read everything; the exit code tells\n        process.StandardOutput.BaseStream.CopyTo(output);\n        process.WaitForExit();\n        if (process.ExitCode != 0) throw new Exception(\u0022The files of the service could not be read or changed: \u0022 \u002B error.Result.Trim());\n        return output.ToArray();\n    }\n}\n\n// The content of a file, or null when there is none.\nbyte[] ReadServiceFile(string path)\n{\n    var data = AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ]; then echo; timeout 60 head -c \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; fi\u0022, path, (MaxFileSize \u002B 1).ToString());\n    if (data.Length \u003E MaxFileSize \u002B 1) throw new Exception(Path.GetFileName(path) \u002B \u0022 is too large.\u0022);\n    return data.Length == 0 ? null : data.AsSpan(1).ToArray();\n}\n\n// Writes next to the file and swaps it in, so a failure never leaves half a file behind.\nvoid WriteServiceFile(string path, byte[] data)\n{\n    AsServiceUser(data, \u0022set -e; rm -f \\\u0022$1.tmp\\\u0022; cat \u003E \\\u0022$1.tmp\\\u0022; mv -fT \\\u0022$1.tmp\\\u0022 \\\u0022$1\\\u0022\u0022, path);\n}\n\n// The newest file with this ending, or null.\nstring NewestServiceFile(string folder, string ending)\n{\n    var name = System.Text.Encoding.UTF8.GetString(AsServiceUser(null, \u0022cd \\\u0022$1\\\u0022 2\u003E/dev/null || exit 0; ls -t | grep -F -e \\\u0022$2\\\u0022 | head -n 1\u0022, folder, ending)).Trim();\n    return name == \u0022\u0022 ? null : Path.Combine(folder, Path.GetFileName(name));\n}\n\nbool ServiceFileContains(string path, string text)\n{\n    return AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ] \u0026\u0026 timeout 30 grep -qaF -e \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; then echo yes; fi\u0022, path, text).Length \u003E 0;\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 2,
+        "icon": "\u003Cpath d=\u0022M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "b15f79af-44fd-50ae-a6bb-8c741f07c57c"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "BeforeServiceStarted"
+        ],
+        "name": "Apply the world settings",
+        "description": "Before a start: writes the difficulty from WorldSettings.json to the world the server loads.",
+        "code": "//refAssemblies: System.Text.Json.dll, System.IO.Compression.dll, System.Diagnostics.Process.dll, TCAdmin.Monitor.SDK.dll\nusing System;\nusing System.IO;\nusing System.IO.Compression;\nusing System.Linq;\nusing System.Text.Encodings.Web;\nusing System.Text.Json;\nusing System.Text.Json.Nodes;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// The game keeps the difficulty inside the save archive of each world and reads it back from there at every start.\n// This copies WorldSettings.json (the World settings page) into the archive of the world the server loads, which is\n// what the game\u0027s own R5WorldDescriptionUpdater.exe does. The archive is only touched when a setting changed.\nconst int MaxFileSize = 256 * 1024 * 1024;\nvar root = (string)ThisService.RootDirectory;\nvar server = ReadServiceFile(Path.Combine(root, \u0022R5\u0022, \u0022ServerDescription.json\u0022));\nvar settings = ReadServiceFile(Path.Combine(root, \u0022WorldSettings.json\u0022));\nif (server == null || settings == null) return;\nvar worldId = (string)JsonNode.Parse(new MemoryStream(server))?[\u0022ServerDescription_Persistent\u0022]?[\u0022WorldIslandId\u0022] ?? \u0022\u0022;\nvar archive = worldId != \u0022\u0022 \u0026\u0026 worldId.All(char.IsAsciiLetterOrDigit)\n    ? NewestServiceFile(Path.Combine(root, \u0022R5\u0022, \u0022Saved\u0022, \u0022SaveProfiles\u0022, \u0022Default\u0022, \u0022RocksDB_v2_Backups\u0022, \u0022Worlds\u0022, worldId), \u0022_Latest.zip\u0022) : null;\nif (archive == null)\n{\n    ScriptConsole.WriteLine((object)\u0022There is no saved world yet. The world settings are applied at the next start.\u0022);\n    return;\n}\n\nvar wanted = JsonNode.Parse(new MemoryStream(settings));\nvar preset = (string)wanted[\u0022Difficulty\u0022];\nif (preset is not (\u0022Easy\u0022 or \u0022Medium\u0022 or \u0022Hard\u0022 or \u0022Custom\u0022)) throw new Exception(\u0022WorldSettings.json: Difficulty must be Easy, Medium, Hard or Custom.\u0022);\nconst string EntryName = \u0022AdditionalRecordFiles/WorldDescription.json\u0022;\nstring Key(string name) =\u003E \u0022{\\\u0022TagName\\\u0022: \\\u0022WDS.Parameter.\u0022 \u002B name \u002B \u0022\\\u0022}\u0022;\n\nvar save = new MemoryStream();\nsave.Write(ReadServiceFile(archive));\nJsonNode json;\nusing (var zip = new ZipArchive(save, ZipArchiveMode.Read, true))\n{\n    var entry = zip.GetEntry(EntryName) ?? throw new Exception(Path.GetFileName(archive) \u002B \u0022 has no \u0022 \u002B EntryName \u002B \u0022.\u0022);\n    if (entry.Length \u003E 1024 * 1024) throw new Exception(EntryName \u002B \u0022 in \u0022 \u002B Path.GetFileName(archive) \u002B \u0022 is too large.\u0022);\n    using (var stream = entry.Open()) json = JsonNode.Parse(stream);\n}\nvar world = json[\u0022WorldDescription\u0022].AsObject();\nvar current = world[\u0022WorldSettings\u0022];\nvar bools = new JsonObject(); var floats = new JsonObject(); var tags = new JsonObject();\nvar changed = (string)world[\u0022WorldPresetType\u0022] != preset;\n// A preset has fixed values, so its lists stay empty: the game fills them in.\nif (preset == \u0022Custom\u0022)\n{\n    var custom = wanted[\u0022Custom\u0022];\n    foreach (var name in new[] { \u0022Coop.SharedQuests\u0022, \u0022EasyExplore\u0022 })\n    {\n        var value = (bool)custom[name];\n        bools[Key(name)] = value;\n        changed |= (bool?)current?[\u0022BoolParameters\u0022]?[Key(name)] != value;\n    }\n    foreach (var name in new[] { \u0022MobHealthMultiplier\u0022, \u0022MobDamageMultiplier\u0022, \u0022ShipsHealthMultiplier\u0022, \u0022ShipsDamageMultiplier\u0022, \u0022BoardingDifficultyMultiplier\u0022, \u0022Coop.StatsCorrectionModifier\u0022, \u0022Coop.ShipStatsCorrectionModifier\u0022 })\n    {\n        var value = (double)custom[name];\n        floats[Key(name)] = value;\n        changed |= !((double?)current?[\u0022FloatParameters\u0022]?[Key(name)] is double old \u0026\u0026 Math.Abs(old - value) \u003C 0.0001);\n    }\n    var combat = \u0022WDS.Parameter.CombatDifficulty.\u0022 \u002B (string)custom[\u0022CombatDifficulty\u0022];\n    tags[Key(\u0022CombatDifficulty\u0022)] = new JsonObject { [\u0022TagName\u0022] = combat };\n    changed |= (string)current?[\u0022TagParameters\u0022]?[Key(\u0022CombatDifficulty\u0022)]?[\u0022TagName\u0022] != combat;\n}\nif (!changed) return;\nworld[\u0022WorldPresetType\u0022] = preset;\nworld[\u0022WorldSettings\u0022] = new JsonObject { [\u0022BoolParameters\u0022] = bools, [\u0022FloatParameters\u0022] = floats, [\u0022TagParameters\u0022] = tags };\n\nusing (var zip = new ZipArchive(save, ZipArchiveMode.Update, true))\n{\n    zip.GetEntry(EntryName).Delete();\n    using (var writer = new StreamWriter(zip.CreateEntry(EntryName, CompressionLevel.NoCompression).Open()))\n        writer.Write(json.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));\n}\nWriteServiceFile(archive, save.ToArray());\nScriptConsole.WriteLine((object)(\u0022Set the world to \u0022 \u002B preset \u002B \u0022 difficulty.\u0022));\n\n// C# scripts run as root on Linux and the service folder belongs to the customer, who can replace any file or folder in\n// it with a link at any moment. Root therefore never opens anything there: this runs a fixed shell script as the\n// service\u0027s own user. Paths are only passed as arguments ($1, $2), content through the standard input and output. It\n// throws when the script cannot start or fails.\nbyte[] AsServiceUser(byte[] input, string script, params string[] args)\n{\n    var user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName;\n    if (string.IsNullOrEmpty(user)) throw new Exception(\u0022The user of this service is unknown. Nothing was changed.\u0022);\n    var start = new System.Diagnostics.ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, script, \u0022sh\u0022 }.Concat(args))\n    {\n        UserName = user, WorkingDirectory = \u0022/\u0022, UseShellExecute = false,\n        RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true\n    };\n    // The monitor\u0027s own environment is not for the customer\u0027s user.\n    start.Environment.Clear();\n    start.Environment[\u0022PATH\u0022] = \u0022/usr/local/bin:/usr/bin:/bin\u0022;\n    using (var process = System.Diagnostics.Process.Start(start))\n    using (var output = new MemoryStream())\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        // The scripts read all of their input before they write anything, so this cannot block.\n        try { using (process.StandardInput) process.StandardInput.BaseStream.Write(input ?? Array.Empty\u003Cbyte\u003E()); }\n        catch (IOException) { } // it failed before it read everything; the exit code tells\n        process.StandardOutput.BaseStream.CopyTo(output);\n        process.WaitForExit();\n        if (process.ExitCode != 0) throw new Exception(\u0022The files of the service could not be read or changed: \u0022 \u002B error.Result.Trim());\n        return output.ToArray();\n    }\n}\n\n// The content of a file, or null when there is none.\nbyte[] ReadServiceFile(string path)\n{\n    var data = AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ]; then echo; timeout 60 head -c \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; fi\u0022, path, (MaxFileSize \u002B 1).ToString());\n    if (data.Length \u003E MaxFileSize \u002B 1) throw new Exception(Path.GetFileName(path) \u002B \u0022 is too large.\u0022);\n    return data.Length == 0 ? null : data.AsSpan(1).ToArray();\n}\n\n// Writes next to the file and swaps it in, so a failure never leaves half a file behind.\nvoid WriteServiceFile(string path, byte[] data)\n{\n    AsServiceUser(data, \u0022set -e; rm -f \\\u0022$1.tmp\\\u0022; cat \u003E \\\u0022$1.tmp\\\u0022; mv -fT \\\u0022$1.tmp\\\u0022 \\\u0022$1\\\u0022\u0022, path);\n}\n\n// The newest file with this ending, or null.\nstring NewestServiceFile(string folder, string ending)\n{\n    var name = System.Text.Encoding.UTF8.GetString(AsServiceUser(null, \u0022cd \\\u0022$1\\\u0022 2\u003E/dev/null || exit 0; ls -t | grep -F -e \\\u0022$2\\\u0022 | head -n 1\u0022, folder, ending)).Trim();\n    return name == \u0022\u0022 ? null : Path.Combine(folder, Path.GetFileName(name));\n}\n\nbool ServiceFileContains(string path, string text)\n{\n    return AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ] \u0026\u0026 timeout 30 grep -qaF -e \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; then echo yes; fi\u0022, path, text).Length \u003E 0;\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": false,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 3,
+        "icon": "\u003Cpath d=\u0022M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "419d14ba-5ed3-5b23-ac88-a63406db328c"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "BeforeServiceStopped"
+        ],
+        "name": "Save and shut down",
+        "description": "Asks the server to save the world and exit (Ctrl\u002BC) before the panel stops it.",
+        "code": "//refAssemblies: System.Diagnostics.Process.dll, TCAdmin.Monitor.SDK.dll\nusing System;\nusing System.IO;\nusing System.Linq;\nusing System.Threading.Tasks;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// Graceful stop: ONE Ctrl\u002BC makes the server save the world, write its save archive and exit; a second one would\n// force it to quit. Wine turns a SIGINT to the game\u0027s own process into that Ctrl\u002BC.\nconst int MaxFileSize = 1024 * 1024;\nconst int maxWaitSeconds = 90;\nvar root = Path.GetFullPath((string)ThisService.RootDirectory).TrimEnd(\u0027/\u0027);\n\n// The process id of the game, or 0. Wine shows the program as Z:\\\u003Croot\u003E\\...\\\u003Cname\u003E.exe in the command line. The panel\n// starts it through start.exe, which has the same arguments and is skipped.\nint ServerPid()\n{\n    var found = 0;\n    foreach (var dir in Directory.EnumerateDirectories(\u0022/proc\u0022))\n    {\n        if (!int.TryParse(Path.GetFileName(dir), out var pid)) continue;\n        try\n        {\n            var args = File.ReadAllText(dir \u002B \u0022/cmdline\u0022).Replace(\u0027\\0\u0027, \u0027 \u0027).Replace(\u0027\\\\\u0027, \u0027/\u0027);\n            if (args.Contains(\u0022WindroseServer-Win64-Shipping.exe\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026 args.Contains(root \u002B \u0022/\u0022, StringComparison.Ordinal)\n                \u0026\u0026 !args.Contains(\u0022start.exe\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026 (found == 0 || pid \u003C found))\n                found = pid;\n        }\n        catch { } // gone meanwhile\n    }\n    return found;\n}\n\n// Sent as the user of the service, so it never reaches a process of anybody else.\nbool Signal(string signal, int pid)\n{\n    try { AsServiceUser(null, \u0022kill -s \\\u0022$1\\\u0022 \\\u0022$2\\\u0022\u0022, signal, pid.ToString()); return true; }\n    catch (Exception ex) { ScriptConsole.WriteLine((object)(\u0022Could not signal the server: \u0022 \u002B ex.Message)); return false; }\n}\n\nvar server = ServerPid();\nif (server == 0)\n{\n    ScriptConsole.WriteLine((object)\u0022The server is not running.\u0022);\n    return;\n}\nif (!Signal(\u0022INT\u0022, server)) return;\nScriptConsole.WriteLine((object)\u0022Asked the server to save and shut down.\u0022);\n\n// The game sometimes hangs in the last step of its exit. \u0022Preparing to exit\u0022 is logged after the world is saved and its\n// database is closed, so from then on nothing is lost when the process is ended.\nvar log = Path.Combine(root, \u0022R5\u0022, \u0022Saved\u0022, \u0022Logs\u0022, \u0022R5.log\u0022);\nvar savedFor = 0;\nfor (var second = 1; second \u003C= maxWaitSeconds; second\u002B\u002B)\n{\n    await Task.Delay(1000, ThisCancellationToken);\n    if (ServerPid() != server)\n    {\n        ScriptConsole.WriteLine((object)(\u0022The server shut down after \u0022 \u002B second \u002B \u0022 s.\u0022));\n        return;\n    }\n    if (!ServiceFileContains(log, \u0022LogExit: Preparing to exit\u0022) || \u002B\u002BsavedFor \u003C 10) continue;\n    if (Signal(\u0022KILL\u0022, server)) ScriptConsole.WriteLine((object)\u0022The server saved the world but did not close, so it was ended.\u0022);\n    return;\n}\nScriptConsole.WriteLine((object)(\u0022The server did not exit within \u0022 \u002B maxWaitSeconds \u002B \u0022 s; the panel stops it now.\u0022));\n\n// C# scripts run as root on Linux and the service folder belongs to the customer, who can replace any file or folder in\n// it with a link at any moment. Root therefore never opens anything there: this runs a fixed shell script as the\n// service\u0027s own user. Paths are only passed as arguments ($1, $2), content through the standard input and output. It\n// throws when the script cannot start or fails.\nbyte[] AsServiceUser(byte[] input, string script, params string[] args)\n{\n    var user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName;\n    if (string.IsNullOrEmpty(user)) throw new Exception(\u0022The user of this service is unknown. Nothing was changed.\u0022);\n    var start = new System.Diagnostics.ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, script, \u0022sh\u0022 }.Concat(args))\n    {\n        UserName = user, WorkingDirectory = \u0022/\u0022, UseShellExecute = false,\n        RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true\n    };\n    // The monitor\u0027s own environment is not for the customer\u0027s user.\n    start.Environment.Clear();\n    start.Environment[\u0022PATH\u0022] = \u0022/usr/local/bin:/usr/bin:/bin\u0022;\n    using (var process = System.Diagnostics.Process.Start(start))\n    using (var output = new MemoryStream())\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        // The scripts read all of their input before they write anything, so this cannot block.\n        try { using (process.StandardInput) process.StandardInput.BaseStream.Write(input ?? Array.Empty\u003Cbyte\u003E()); }\n        catch (IOException) { } // it failed before it read everything; the exit code tells\n        process.StandardOutput.BaseStream.CopyTo(output);\n        process.WaitForExit();\n        if (process.ExitCode != 0) throw new Exception(\u0022The files of the service could not be read or changed: \u0022 \u002B error.Result.Trim());\n        return output.ToArray();\n    }\n}\n\n// The content of a file, or null when there is none.\nbyte[] ReadServiceFile(string path)\n{\n    var data = AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ]; then echo; timeout 60 head -c \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; fi\u0022, path, (MaxFileSize \u002B 1).ToString());\n    if (data.Length \u003E MaxFileSize \u002B 1) throw new Exception(Path.GetFileName(path) \u002B \u0022 is too large.\u0022);\n    return data.Length == 0 ? null : data.AsSpan(1).ToArray();\n}\n\n// Writes next to the file and swaps it in, so a failure never leaves half a file behind.\nvoid WriteServiceFile(string path, byte[] data)\n{\n    AsServiceUser(data, \u0022set -e; rm -f \\\u0022$1.tmp\\\u0022; cat \u003E \\\u0022$1.tmp\\\u0022; mv -fT \\\u0022$1.tmp\\\u0022 \\\u0022$1\\\u0022\u0022, path);\n}\n\n// The newest file with this ending, or null.\nstring NewestServiceFile(string folder, string ending)\n{\n    var name = System.Text.Encoding.UTF8.GetString(AsServiceUser(null, \u0022cd \\\u0022$1\\\u0022 2\u003E/dev/null || exit 0; ls -t | grep -F -e \\\u0022$2\\\u0022 | head -n 1\u0022, folder, ending)).Trim();\n    return name == \u0022\u0022 ? null : Path.Combine(folder, Path.GetFileName(name));\n}\n\nbool ServiceFileContains(string path, string text)\n{\n    return AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ] \u0026\u0026 timeout 30 grep -qaF -e \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; then echo yes; fi\u0022, path, text).Length \u003E 0;\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": true,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 4,
+        "icon": "\u003Cpath d=\u0022M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "4db69101-6730-5b1c-93e6-2b8c21e35baf"
+      }
+    },
+    {
+      "script": {
+        "allGames": false,
+        "global": false,
+        "scriptEngine": "CSharp",
+        "operatingSystem": [
+          "Windows"
+        ],
+        "scriptEvents": [
+          "CustomQueryProtocol"
+        ],
+        "name": "Server status",
+        "description": "Reports the server online while its game port is open. The game has no query and does not tell how many players are online.",
+        "code": "//refAssemblies: TCAdmin.Web.Shared.dll, System.Net.NetworkInformation.dll, System.Net.Primitives.dll, System.Text.Json.dll, System.Diagnostics.Process.dll, TCAdmin.Monitor.SDK.dll\nusing System;\nusing System.IO;\nusing System.Linq;\nusing System.Net;\nusing System.Net.NetworkInformation;\nusing System.Text.Json;\nusing TCAdmin.SDK.Hubs.Models.GameQuery;\n\nvar Globals = new TCAdmin.Scripting.Engines.Addons.CSharpGameGlobals(); // DO NOT MODIFY THIS LINE\n\n// Windrose answers no server query. The query runs on the server that hosts the service and reports it online while the\n// game port is open. With an invite code there is no port, so the server log is checked for its \u0022ready\u0022 line instead.\n// The game tells nobody how many players are online: the 0 players below mean \u0022not known\u0022.\nconst int MaxFileSize = 1024 * 1024;\nvar root = (string)ThisService.RootDirectory;\nstring address = Convert.ToString(Dynamic.Address);\nif (string.IsNullOrEmpty(address)) address = ThisService.IPAddress;\nint port = Convert.ToInt32(ThisService.GamePort);\n\ntry\n{\n    var name = \u0022\u0022; var direct = true;\n    using (var doc = JsonDocument.Parse(new MemoryStream(ReadServiceFile(Path.Combine(root, \u0022R5\u0022, \u0022ServerDescription.json\u0022)) ?? throw new Exception(\u0022There is no ServerDescription.json.\u0022))))\n    {\n        var s = doc.RootElement.GetProperty(\u0022ServerDescription_Persistent\u0022);\n        name = s.GetProperty(\u0022ServerName\u0022).GetString();\n        direct = s.GetProperty(\u0022UseDirectConnection\u0022).GetBoolean();\n    }\n    IPAddress.TryParse(address, out var ip);\n    var online = direct\n        ? IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Where(l =\u003E l.Port == port)\n            .Select(l =\u003E l.Address.IsIPv4MappedToIPv6 ? l.Address.MapToIPv4() : l.Address) // Wine opens IPv4 ports this way\n            .Any(a =\u003E ip == null || a.Equals(ip) || a.Equals(IPAddress.Any))\n        : ServiceFileContains(Path.Combine(root, \u0022R5\u0022, \u0022Saved\u0022, \u0022Logs\u0022, \u0022R5.log\u0022), \u0022Host server is ready for owner to connect\u0022);\n    if (!online)\n    {\n        Globals.ReturnValue = GameQueryResponse.DefaultOfflineResponse(address, \u0022custom_script\u0022, direct ? $\u0022Nothing is listening on {address}:{port}.\u0022 : \u0022The server is still loading.\u0022);\n        return;\n    }\n    Globals.ReturnValue = new GameQueryResponse\n    {\n        Success = true, Status = \u0022online\u0022, Protocol = \u0022custom_script\u0022, Address = address, Hostname = $\u0022{address}:{port}\u0022,\n        Name = string.IsNullOrWhiteSpace(name) ? ThisService.Name : name, GameType = \u0022Windrose\u0022, Map = \u0022\u0022,\n        NumPlayers = 0, MaxPlayers = ThisService.Slots\n    };\n}\ncatch (Exception ex)\n{\n    Globals.ReturnValue = GameQueryResponse.DefaultOfflineResponse(address, \u0022custom_script\u0022, ex.Message);\n}\n\n// C# scripts run as root on Linux and the service folder belongs to the customer, who can replace any file or folder in\n// it with a link at any moment. Root therefore never opens anything there: this runs a fixed shell script as the\n// service\u0027s own user. Paths are only passed as arguments ($1, $2), content through the standard input and output. It\n// throws when the script cannot start or fails.\nbyte[] AsServiceUser(byte[] input, string script, params string[] args)\n{\n    var user = ServiceManagerService.GetServiceCredential(ThisService.ServiceId)?.UserName;\n    if (string.IsNullOrEmpty(user)) throw new Exception(\u0022The user of this service is unknown. Nothing was changed.\u0022);\n    var start = new System.Diagnostics.ProcessStartInfo(\u0022/bin/sh\u0022, new[] { \u0022-c\u0022, script, \u0022sh\u0022 }.Concat(args))\n    {\n        UserName = user, WorkingDirectory = \u0022/\u0022, UseShellExecute = false,\n        RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true\n    };\n    // The monitor\u0027s own environment is not for the customer\u0027s user.\n    start.Environment.Clear();\n    start.Environment[\u0022PATH\u0022] = \u0022/usr/local/bin:/usr/bin:/bin\u0022;\n    using (var process = System.Diagnostics.Process.Start(start))\n    using (var output = new MemoryStream())\n    {\n        var error = process.StandardError.ReadToEndAsync();\n        // The scripts read all of their input before they write anything, so this cannot block.\n        try { using (process.StandardInput) process.StandardInput.BaseStream.Write(input ?? Array.Empty\u003Cbyte\u003E()); }\n        catch (IOException) { } // it failed before it read everything; the exit code tells\n        process.StandardOutput.BaseStream.CopyTo(output);\n        process.WaitForExit();\n        if (process.ExitCode != 0) throw new Exception(\u0022The files of the service could not be read or changed: \u0022 \u002B error.Result.Trim());\n        return output.ToArray();\n    }\n}\n\n// The content of a file, or null when there is none.\nbyte[] ReadServiceFile(string path)\n{\n    var data = AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ]; then echo; timeout 60 head -c \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; fi\u0022, path, (MaxFileSize \u002B 1).ToString());\n    if (data.Length \u003E MaxFileSize \u002B 1) throw new Exception(Path.GetFileName(path) \u002B \u0022 is too large.\u0022);\n    return data.Length == 0 ? null : data.AsSpan(1).ToArray();\n}\n\n// Writes next to the file and swaps it in, so a failure never leaves half a file behind.\nvoid WriteServiceFile(string path, byte[] data)\n{\n    AsServiceUser(data, \u0022set -e; rm -f \\\u0022$1.tmp\\\u0022; cat \u003E \\\u0022$1.tmp\\\u0022; mv -fT \\\u0022$1.tmp\\\u0022 \\\u0022$1\\\u0022\u0022, path);\n}\n\n// The newest file with this ending, or null.\nstring NewestServiceFile(string folder, string ending)\n{\n    var name = System.Text.Encoding.UTF8.GetString(AsServiceUser(null, \u0022cd \\\u0022$1\\\u0022 2\u003E/dev/null || exit 0; ls -t | grep -F -e \\\u0022$2\\\u0022 | head -n 1\u0022, folder, ending)).Trim();\n    return name == \u0022\u0022 ? null : Path.Combine(folder, Path.GetFileName(name));\n}\n\nbool ServiceFileContains(string path, string text)\n{\n    return AsServiceUser(null, \u0022if [ -f \\\u0022$1\\\u0022 ] \u0026\u0026 timeout 30 grep -qaF -e \\\u0022$2\\\u0022 \\\u0022$1\\\u0022; then echo yes; fi\u0022, path, text).Length \u003E 0;\n}\n",
+        "runImpersonated": false,
+        "stopService": false,
+        "ignoreErrors": true,
+        "runInBackground": false,
+        "inputTimeoutMinutes": 15,
+        "maxConcurrentRuns": 1,
+        "logApiExecutions": false,
+        "order": 5,
+        "icon": "\u003Cpath d=\u0022M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z\u0022/\u003E",
+        "scriptInputVariables": [],
+        "scriptRoles": [],
+        "editor": [],
+        "translations": [],
+        "identifier": "26ba4fa1-00f1-52bf-92dc-3e3da86ab066"
+      }
+    }
+  ],
+  "customModProviderConfigs": [],
+  "gamesCustomLinks": [],
+  "updates": [],
+  "createdDate": "2026-12-26T01:28:42.442514",
+  "modifiedDate": null,
+  "metadata": {},
+  "backupConfig": {
+    "enabled": true,
+    "backupType": "Full",
+    "compressBackup": true,
+    "stopServiceBeforeBackup": true,
+    "includedPaths": [
+      "R5/Saved/SaveProfiles/**/*",
+      "R5/ServerDescription.json"
+    ],
+    "excludedPaths": [],
+    "maxBackupCount": null,
+    "maxBackupSpace": null
+  },
+  "rolePermissions": [
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 2,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PredefCmdlines",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomCmdlines",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CpuStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FileManager",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FTP",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "LiveStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Logs",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "MemoryStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Mods",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "PlayerStats",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ScheduledTasks",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "SteamUpdate",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Console",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-CreateFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Compress",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SendCommand",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-WebRequest",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Control",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-Extract",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ConfigFiles",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "CustomScripts",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-ServiceControl",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Backups",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "KillService",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFolder",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DeleteFile",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-DiscordWebhook",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceActivity",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-FtpUpload",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "NetworkStats",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Databases",
+      "moduleData": "",
+      "granted": true
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Block-SetVariable",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Create",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Delete",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Detach",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "FastDL",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Reinstall",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Repair",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "ServiceSettings",
+      "moduleData": "",
+      "granted": false
+    },
+    {
+      "roleId": 3,
+      "module": "BpFeature",
+      "permission": "Updates",
+      "moduleData": "",
+      "granted": false
+    }
+  ],
+  "mods": [],
+  "queryMonitoringConfig": {
+    "enabled": true,
+    "checkInterval": "00:05:00",
+    "startupGracePeriod": "00:10:00",
+    "retryDelay": "00:00:30",
+    "failureThreshold": 3,
+    "failureAction": "Restart",
+    "maxFailureAction": "None",
+    "failureEmailTemplateKey": null,
+    "maxFailureEmailTemplateKey": null,
+    "logActivityOnFailure": true,
+    "autoRestartOnExit": true,
+    "autoRestartDelay": "00:00:05",
+    "autoRestartMaxAttempts": 3,
+    "autoRestartWindow": "00:05:00",
+    "logUnexpectedExit": true,
+    "slotDetectionEnabled": true,
+    "slotDetectionAction": "Stop",
+    "slotDetectionEmailTemplateKey": null,
+    "additionalAllowedSlots": 0,
+    "privateDetectionEnabled": true,
+    "privateDetectionAction": "Stop",
+    "privateDetectionEmailTemplateKey": null,
+    "brandDetectionEnabled": true,
+    "brandDetectionAction": "Stop",
+    "brandDetectionEmailTemplateKey": null,
+    "brandedText": "",
+    "brandedTextAtEnd": false,
+    "brandedTextAddSpace": false,
+    "brandRegex": "",
+    "brandRegexCaseInsensitive": false,
+    "rules": []
+  },
+  "fastDLConfig": {
+    "enabled": false,
+    "relativeRoot": "",
+    "urlExpression": "${FastDownloadBaseUrl}",
+    "includePatterns": [],
+    "excludePatterns": [],
+    "syncOnServiceCreate": false,
+    "autoSyncOnFileChange": true,
+    "compression": "None",
+    "maxCompressSizeKB": null,
+    "diskQuotaMB": null,
+    "requiresHttps": false,
+    "stripPaths": [
+      "addons/"
+    ]
+  },
+  "environmentVariables": []
+}

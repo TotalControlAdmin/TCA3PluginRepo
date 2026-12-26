@@ -1,0 +1,48 @@
+identifier: "Community.Games.Windrose"
+name: "Windrose"
+version: "1.0.0"
+minimumApplicationVersion: "3.23"
+author: "TCAdmin"
+shortDescription: "Windrose dedicated server (Windows / Linux with Wine) with config editor, world difficulty settings, direct or invite code connection, join password, graceful save-and-stop, player limit from the slots and backups; starts out of the box"
+longDescription: |
+  # Windrose
+  
+  ## Description
+  Windrose dedicated server (Steam app 4129620, anonymous download, about 3 GB). There is no Linux version of the server, so the Linux config runs the Windows server with Wine.
+  
+  ## Key Features
+  - **Windows and Linux (Wine)** configs.
+  - **Starts out of the box** with a direct connection on the IP and port of the service. On Linux a script installs Wine and its tools (apt, dnf or yum).
+  - **Config editor:** server name, join password, connection by IP and port or by invite code, invite code and region.
+  - **World settings:** Easy, Medium, Hard or Custom with separate values for enemies, ships, boarding and co-op.
+  - **Player limit from the slots** of the service, 1 to 10.
+  - **Graceful stop:** the server closes normally and saves the world.
+  - **Status:** the panel shows the server online while its game port is open. The game has no query of its own.
+  - **Backups** of the worlds and the server settings. The server is stopped first.
+  - **Console and log viewer** (output only, the game takes no console commands).
+  
+  ## Ports
+  - Game 7777 (TCP and UDP). On Windows it is bound to the service IP. With Wine the UDP port covers all addresses of the network card, so the Linux config uses the primary IP only and gives every server its own port.
+  - The query port always equals the game port. The game does not open it; the panel needs it to tell servers on the same IP apart.
+  - With an invite code the server uses no public port.
+  
+  ## Instructions
+  - Change the settings in Configuration Files, then restart the server.
+  - A Linux server needs about a minute to show as online.
+  - A new world starts on Medium. Other world settings apply from its second start.
+  - **The number of players is not known.** The game does not report it, so administrators always see 0 players, and customers do not see the player count on the service page.
+  - For the same reason, "If players are connected" in a scheduled task cannot protect players: the task runs as if the server were empty.
+  - The game has no RCON and no Steam Workshop.
+  
+icon: "https://shared.fastly.steamstatic.com/community_assets/images/apps/3041230/f8ae552a1c3eb4a6d3015867a6a4a64c02b9cd8d.jpg"
+images:
+  - "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3041230/f83b7aa29874e6e57fd20ab0642269536723ac1a/ss_f83b7aa29874e6e57fd20ab0642269536723ac1a.1920x1080.jpg"
+tags:
+  - "Game"
+  - "Windows"
+  - "Wine"
+files:
+  - path: "Windrose - Windows.json"
+    type: "GameConfig"
+  - path: "Windrose - Linux Wine.json"
+    type: "GameConfig"
